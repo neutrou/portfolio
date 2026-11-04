@@ -1,7 +1,6 @@
 import { Inter } from 'next/font/google';
 import { ReactNode } from 'react';
 import './globals.css';
-import MouseGlow from './components/MouseGlow';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -25,9 +24,8 @@ interface RootLayoutProps {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="en" className={`size-full ${inter.className} no-scrollbar`}>
-      <body className="width-full min-h-full h-fit flex bg-primary">
-        <MouseGlow />
+    <html lang="en" className={`h-screen w-screen ${inter.className} no-scrollbar`}>
+      <body className="size-full flex bg-background p-4 sm:p-10">
         {children}
       </body>
     </html>
