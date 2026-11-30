@@ -39,7 +39,8 @@
     "enabled": true,
     "domains": {
       "next": "recommended",
-      "react": "recommended"
+      "react": "recommended",
+      "playwright": "recommended"
     },
     "rules": {
       "preset": "recommended",
@@ -55,6 +56,9 @@
       },
       "performance": {
         "noBarrelFile": "error"
+      },
+      "complexity": {
+        "useLiteralKeys": "off"
       },
       "nursery": {
         "useTailwindSortedClasses": "error"
