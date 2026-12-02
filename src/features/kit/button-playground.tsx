@@ -67,7 +67,7 @@ export function ButtonPlayground() {
 
   return (
     <div className="border-line-subtle grid gap-8 border p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-      <form className="grid grid-cols-2 gap-4" onSubmit={(event) => event.preventDefault()}>
+      <form className="grid min-w-0 grid-cols-2 gap-4" onSubmit={(event) => event.preventDefault()}>
         <label className={FIELD}>
           Variant
           <select
@@ -150,7 +150,7 @@ export function ButtonPlayground() {
         </label>
       </form>
 
-      <div className="flex flex-col gap-6">
+      <div className="flex min-w-0 flex-col gap-6">
         <section
           aria-label="Preview"
           className="border-line-subtle bg-hud flex min-h-40 items-center justify-center border p-8"
@@ -165,7 +165,7 @@ export function ButtonPlayground() {
             </Button>
           )}
         </section>
-        <pre className="border-line-subtle bg-surface text-12 text-fg-muted overflow-x-auto border p-4 font-mono">
+        <pre className="border-line-subtle bg-surface text-12 text-fg-muted border p-4 font-mono break-words whitespace-pre-wrap">
           <code>{snippet}</code>
         </pre>
       </div>

@@ -18,7 +18,7 @@ type PanelProps = {
   tone?: keyof typeof TONE;
   className?: string;
   children: ReactNode;
-} & Pick<HTMLAttributes<HTMLElement>, 'id' | 'aria-labelledby' | 'aria-label'>;
+} & Pick<HTMLAttributes<HTMLElement>, 'id' | 'aria-labelledby' | 'aria-label' | 'aria-hidden'>;
 
 export function Panel({
   as: Element = 'div',

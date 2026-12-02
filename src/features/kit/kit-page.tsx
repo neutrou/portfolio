@@ -4,6 +4,7 @@ import { KitCaption, KitGroup, KitSection } from './kit-section';
 import { animations, colorGroups, fontFamilies, textSizes, trackings } from './kit-tokens';
 import { MotionPreview } from './motion-preview';
 import { PrimitivesSection } from './primitives-section';
+import { ScanHudSection } from './scan-hud-section';
 
 const SECTIONS = [
   { id: 'colors', title: 'Colors' },
@@ -13,6 +14,7 @@ const SECTIONS = [
   { id: 'motion', title: 'Motion' },
   { id: 'buttons', title: 'Buttons' },
   { id: 'primitives', title: 'Primitives' },
+  { id: 'scan-hud', title: 'ScanHud' },
 ] as const;
 
 /** Exercises every glyph family the site needs, French included. */
@@ -46,6 +48,7 @@ export function KitPage() {
       <MotionSection />
       <ButtonSection />
       <PrimitivesSection />
+      <ScanHudSection />
     </main>
   );
 }
@@ -202,28 +205,19 @@ function MotionSection() {
                 {shape === 'dot' ? (
                   <span
                     data-testid={className}
-                    className={cx(
-                      'size-2.5 rounded-full bg-signal in-data-[motion=reduced]:animate-none',
-                      className,
-                    )}
+                    className={cx('size-2.5 rounded-full bg-signal', className)}
                   />
                 ) : null}
                 {shape === 'square' ? (
                   <span
                     data-testid={className}
-                    className={cx(
-                      'size-10 border border-signal in-data-[motion=reduced]:animate-none',
-                      className,
-                    )}
+                    className={cx('size-10 border border-signal', className)}
                   />
                 ) : null}
                 {shape === 'glyph' ? (
                   <span
                     data-testid={className}
-                    className={cx(
-                      'font-mono text-16 text-accent in-data-[motion=reduced]:animate-none',
-                      className,
-                    )}
+                    className={cx('font-mono text-16 text-accent', className)}
                   >
                     ●
                   </span>

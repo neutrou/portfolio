@@ -3,8 +3,8 @@
 import { type ReactNode, useState } from 'react';
 
 /**
- * Wraps the animation demos with a "Reduce motion" toggle. Demos stop through
- * `in-data-[motion=reduced]:animate-none`, mirroring the global
+ * Wraps animated demos with a "Reduce motion" toggle. When on, every element
+ * inside stops (`**:animate-none`), mirroring the global
  * prefers-reduced-motion rule (utilities.css), which also applies here when
  * the OS setting is on.
  */
@@ -12,7 +12,10 @@ export function MotionPreview({ children }: { children: ReactNode }) {
   const [reduced, setReduced] = useState(false);
 
   return (
-    <div data-motion={reduced ? 'reduced' : 'full'}>
+    <div
+      data-motion={reduced ? 'reduced' : 'full'}
+      className="data-[motion=reduced]:**:animate-none"
+    >
       <button
         type="button"
         aria-pressed={reduced}

@@ -19,8 +19,18 @@ test('kit renders, is noindex and has no WCAG A/AA violations', async ({
   expect(results.violations).toEqual([]);
 });
 
+test('the page never scrolls sideways (wide demos scroll inside their own box)', async ({
+  page,
+}) => {
+  const { scrollWidth, innerWidth } = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    innerWidth: window.innerWidth,
+  }));
+  expect(scrollWidth).toBeLessThanOrEqual(innerWidth);
+});
+
 test('the reduce-motion toggle stops every animation demo', async ({ page }) => {
-  const toggle = page.getByRole('button', { name: /reduce motion/i });
+  const toggle = page.locator('#motion').getByRole('button', { name: /reduce motion/i });
   const demos = page.locator('[data-testid^="animate-"]');
   await expect(demos).toHaveCount(13);
   await expect(toggle).toHaveAttribute('aria-pressed', 'false');
@@ -123,5 +133,46 @@ test.describe('primitives', () => {
     await page.getByLabel('Size (--corner)').selectOption('28');
     await expect(preview.locator('[data-corner="top-right"]')).toHaveCSS('width', '28px');
     await expect(page.locator('#primitives pre')).toContainText('className="[--corner:28px]"');
+  });
+});
+
+test.describe('scan hud', () => {
+  const parts = (page: import('@playwright/test').Page) =>
+    page.locator('#scan-hud [class*="animate-"]:not([data-motion])');
+
+  test('every part moves, with the design keyframes', async ({ page }) => {
+    await expect(parts(page)).toHaveCount(12);
+    const names = await parts(page).evaluateAll((elements) =>
+      elements.map((element) => getComputedStyle(element).animationName),
+    );
+    expect(new Set(names)).toEqual(new Set(['blink', 'spin-forward', 'spin-reverse', 'hud-pulse']));
+  });
+
+  test('reduced motion stops every animated part', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect(parts(page)).toHaveCount(12);
+    for (const part of await parts(page).all()) {
+      await expect(part).toHaveCSS('animation-name', 'none');
+    }
+  });
+
+  test('the kit toggle previews reduced motion', async ({ page }) => {
+    await page
+      .locator('#scan-hud')
+      .getByRole('button', { name: /reduce motion/i })
+      .click();
+    for (const part of await parts(page).all()) {
+      await expect(part).toHaveCSS('animation-name', 'none');
+    }
+  });
+
+  test('bottom-right shows the current Luxembourg UTC offset', async ({ page }) => {
+    const expected = await page.evaluate(() =>
+      new Intl.DateTimeFormat('en', { timeZone: 'Europe/Luxembourg', timeZoneName: 'shortOffset' })
+        .formatToParts(new Date())
+        .find((part) => part.type === 'timeZoneName')
+        ?.value.replace(/^GMT/, 'UTC'),
+    );
+    await expect(page.locator('#scan-hud')).toContainText(expected ?? 'UTC');
   });
 });

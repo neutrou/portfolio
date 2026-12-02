@@ -22,8 +22,8 @@ export function CornerBracketsPlayground() {
 
   return (
     <div className="border-line-subtle grid gap-8 border p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-      <form className="grid grid-cols-2 gap-4" onSubmit={(event) => event.preventDefault()}>
-        <fieldset className="col-span-2 flex flex-wrap gap-x-6 gap-y-3">
+      <form className="grid min-w-0 grid-cols-2 gap-4" onSubmit={(event) => event.preventDefault()}>
+        <fieldset className="col-span-2 flex min-w-0 flex-wrap gap-x-6 gap-y-3">
           <legend className={`${FIELD} mb-3`}>Corners</legend>
           {ALL_CORNERS.map((corner) => (
             <label key={corner} className="text-13 flex min-h-11 items-center gap-3 font-mono">
@@ -64,7 +64,7 @@ export function CornerBracketsPlayground() {
         </label>
       </form>
 
-      <div className="flex flex-col gap-6">
+      <div className="flex min-w-0 flex-col gap-6">
         <section aria-label="Corner brackets preview" className="bg-bg flex justify-center p-8">
           <Panel className="h-40 w-full max-w-md">
             <span style={{ '--corner': `${size}px` } as CSSProperties} className="contents">
@@ -72,7 +72,7 @@ export function CornerBracketsPlayground() {
             </span>
           </Panel>
         </section>
-        <pre className="border-line-subtle bg-surface text-12 text-fg-muted overflow-x-auto border p-4 font-mono">
+        <pre className="border-line-subtle bg-surface text-12 text-fg-muted border p-4 font-mono break-words whitespace-pre-wrap">
           <code>{snippet}</code>
         </pre>
       </div>
