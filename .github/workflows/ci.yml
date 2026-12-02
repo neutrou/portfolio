@@ -73,8 +73,23 @@ jobs:
       - name: E2E tests
         run: npm run e2e
 
+      # Report-only until redesign is finished
+      - name: Visual tests (report-only)
+        id: visual
+        continue-on-error: true
+        run: npx playwright test --project=visual
+
+      - name: Summarize visual diffs
+        if: steps.visual.outcome == 'failure'
+        run: |
+          {
+            echo "### Visual diffs (report-only)"
+            echo "Screenshots differ from the committed baselines. Download the \`playwright-report\` artifact to see them."
+            echo "If the change is intended, run \`npm run e2e:update\` and commit the new baselines."
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Upload Playwright report
-        if: failure()
+        if: failure() || steps.visual.outcome == 'failure'
         uses: actions/upload-artifact@v7
         with:
           name: playwright-report

@@ -16,7 +16,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "check": "npm run typecheck && npm run lint && npm run test",
-    "e2e": "playwright test"
+    "e2e": "playwright test --project=desktop --project=mobile",
+    "e2e:visual": "node scripts/playwright-docker.mjs",
+    "e2e:update": "node scripts/playwright-docker.mjs --update-snapshots"
   },
   "dependencies": {
     "next": "16.4.6",

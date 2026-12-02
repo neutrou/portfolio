@@ -1,0 +1,150 @@
+/*
+ * Design tokens: the single source of truth, extracted from /design (never
+ * chosen). Tailwind's defaults are wiped for every group below, so only design
+ * values compile: `bg-red-500`, `text-sm` or `animate-bounce` don't exist.
+ *
+ * Colors are mirrored in tokens.ts for next/og (which can't read CSS); a unit
+ * test keeps the two equal.
+ */
+
+@theme {
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --tracking-*: initial;
+  --leading-*: initial;
+  --animate-*: initial;
+
+  /* Colors. Alpha variants use modifiers (`bg-signal/8`), never new values. */
+  --color-bg: #0a0b10;
+  --color-surface: #10121a;
+  --color-surface-2: #151823;
+  --color-surface-3: #181b26;
+  --color-surface-disabled: #12141c;
+  --color-hud: #0d0f15;
+
+  --color-line: #2a2e3d;
+  --color-line-subtle: #1e2130;
+  --color-line-strong: #4a5068;
+
+  --color-fg: #e8e6e3;
+  --color-fg-muted: #b4b9c7;
+  --color-fg-subtle: #9096a8;
+  --color-fg-disabled: #7a8094;
+  --color-fg-faint: #5a6075;
+
+  --color-accent: #f5e50a;
+  --color-accent-hover: #fff25a;
+  --color-accent-active: #d9cb08;
+  --color-accent-muted: #d8cc4a;
+
+  --color-signal: #2de2e6;
+  --color-signal-muted: #7ccfd2;
+  --color-signal-hover: #102d32;
+  --color-signal-active: #123f43;
+
+  --color-alert: #ff4d6d;
+
+  /* Font sizes used by /design (px). Line height and tracking are set separately. */
+  --text-10: 10px;
+  --text-11: 11px;
+  --text-12: 12px;
+  --text-13: 13px;
+  --text-15: 15px;
+  --text-16: 16px;
+  --text-17: 17px;
+  --text-18: 18px;
+  --text-20: 20px;
+  --text-22: 22px;
+  --text-24: 24px;
+  --text-26: 26px;
+  --text-28: 28px;
+  --text-30: 30px;
+  --text-32: 32px;
+  --text-34: 34px;
+  --text-36: 36px;
+  --text-42: 42px;
+  --text-46: 46px;
+  --text-48: 48px;
+  --text-62: 62px;
+
+  /* Letter spacing used by /design, named in hundredths of an em. */
+  --tracking-tight: -0.01em;
+  --tracking-2: 0.02em;
+  --tracking-4: 0.04em;
+  --tracking-6: 0.06em;
+  --tracking-8: 0.08em;
+  --tracking-10: 0.1em;
+
+  /* Layout */
+  --container-page: 1280px;
+  --grid-cell: 48px;
+  --grid-cell-mobile: 40px;
+
+  /* Motion. Disabled globally under prefers-reduced-motion (utilities.css). */
+  --animate-pulse-ring: pulse-ring 2s infinite;
+  --animate-spin-5: spin-forward 5s linear infinite;
+  --animate-spin-8: spin-forward 8s linear infinite;
+  --animate-spin-10: spin-forward 10s linear infinite;
+  --animate-spin-30: spin-forward 30s linear infinite;
+  --animate-spin-40: spin-forward 40s linear infinite;
+  --animate-spin-60: spin-forward 60s linear infinite;
+  --animate-spin-reverse-12: spin-reverse 12s linear infinite;
+  --animate-spin-reverse-16: spin-reverse 16s linear infinite;
+  --animate-spin-reverse-24: spin-reverse 24s linear infinite;
+  --animate-spin-reverse-30: spin-reverse 30s linear infinite;
+  --animate-hud-pulse: hud-pulse 2.4s ease-in-out infinite;
+  --animate-blink: blink 1.2s steps(2, start) infinite;
+
+  @keyframes pulse-ring {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-signal) 55%, transparent);
+    }
+    70% {
+      box-shadow: 0 0 0 8px color-mix(in srgb, var(--color-signal) 0%, transparent);
+    }
+    100% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-signal) 0%, transparent);
+    }
+  }
+
+  @keyframes spin-forward {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes spin-reverse {
+    to {
+      transform: rotate(-360deg);
+    }
+  }
+
+  @keyframes hud-pulse {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.08);
+      opacity: 0.75;
+    }
+  }
+
+  @keyframes blink {
+    to {
+      visibility: hidden;
+    }
+  }
+}
+
+/*
+ * Font families point at the variables next/font sets on <html> (app/fonts.ts).
+ * `inline` makes utilities use those variables directly.
+ */
+@theme inline {
+  --font-display: var(--font-chakra-petch);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
+}
