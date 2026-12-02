@@ -76,6 +76,9 @@
     background-color: var(--color-bg);
     color: var(--color-fg);
     -webkit-font-smoothing: antialiased;
+    /* The design sets no line height on body, so text without one uses the
+       browser's `normal`; Tailwind's preflight would make it 1.5. */
+    line-height: normal;
   }
 
   a {

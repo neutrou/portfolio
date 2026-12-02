@@ -3,6 +3,7 @@ import { ButtonSection } from './button-section';
 import { KitCaption, KitGroup, KitSection } from './kit-section';
 import { animations, colorGroups, fontFamilies, textSizes, trackings } from './kit-tokens';
 import { MotionPreview } from './motion-preview';
+import { PrimitivesSection } from './primitives-section';
 
 const SECTIONS = [
   { id: 'colors', title: 'Colors' },
@@ -11,6 +12,7 @@ const SECTIONS = [
   { id: 'utilities', title: 'Shapes & utilities' },
   { id: 'motion', title: 'Motion' },
   { id: 'buttons', title: 'Buttons' },
+  { id: 'primitives', title: 'Primitives' },
 ] as const;
 
 /** Exercises every glyph family the site needs, French included. */
@@ -43,6 +45,7 @@ export function KitPage() {
       <UtilitiesSection />
       <MotionSection />
       <ButtonSection />
+      <PrimitivesSection />
     </main>
   );
 }

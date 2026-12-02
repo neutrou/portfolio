@@ -10,7 +10,9 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/');
 });
 
-test('body uses the design background, text color, Inter and antialiasing', async ({ page }) => {
+test('body uses the design background, text color, Inter, antialiasing and normal line height', async ({
+  page,
+}) => {
   const body = await page.evaluate(() => {
     const style = getComputedStyle(document.body);
     return {
@@ -18,6 +20,7 @@ test('body uses the design background, text color, Inter and antialiasing', asyn
       color: style.color,
       font: style.fontFamily,
       smoothing: style.getPropertyValue('-webkit-font-smoothing'),
+      lineHeight: style.lineHeight,
     };
   });
   expect(body).toEqual({
@@ -25,6 +28,7 @@ test('body uses the design background, text color, Inter and antialiasing', asyn
     color: FG,
     font: expect.stringMatching(/^"?Inter"?,/),
     smoothing: 'antialiased',
+    lineHeight: 'normal',
   });
 });
 

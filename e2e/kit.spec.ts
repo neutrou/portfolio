@@ -95,8 +95,33 @@ test.describe('buttons', () => {
     await page.getByLabel('Variant').selectOption('secondary');
     await expect(preview.getByRole('button', { name: 'Write an email' })).toBeVisible();
     await page.getByLabel(/Height/).fill('56');
-    await expect(page.locator('pre')).toContainText('className="[--btn-h:56px]"');
+    await expect(page.locator('#buttons pre')).toContainText('className="[--btn-h:56px]"');
     await page.getByLabel(/Disabled/).check();
     await expect(preview.getByRole('button')).toBeDisabled();
+  });
+});
+
+test.describe('primitives', () => {
+  test('corner brackets: 3px lines sitting 1px outside the panel, sized by --corner', async ({
+    page,
+  }) => {
+    const section = page.locator('#primitives');
+    const hero = section.locator('[data-corner="top-left"]').first();
+    await expect(hero).toHaveCSS('width', '28px');
+    await expect(hero).toHaveCSS('border-top-width', '3px');
+    await expect(hero).toHaveCSS('border-left-width', '3px');
+    await expect(hero).toHaveCSS('border-top-color', 'rgb(245, 229, 10)');
+    await expect(hero).toHaveCSS('top', '-1px');
+    await expect(hero).toHaveCSS('left', '-1px');
+  });
+
+  test('the corner brackets playground draws the chosen corners', async ({ page }) => {
+    const preview = page.getByRole('region', { name: 'Corner brackets preview' });
+    await expect(preview.locator('[data-corner]')).toHaveCount(2);
+    await page.getByRole('checkbox', { name: 'top-right' }).check();
+    await expect(preview.locator('[data-corner]')).toHaveCount(3);
+    await page.getByLabel('Size (--corner)').selectOption('28');
+    await expect(preview.locator('[data-corner="top-right"]')).toHaveCSS('width', '28px');
+    await expect(page.locator('#primitives pre')).toContainText('className="[--corner:28px]"');
   });
 });
