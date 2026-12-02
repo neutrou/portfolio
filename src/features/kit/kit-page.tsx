@@ -1,4 +1,5 @@
 import { cx } from '@/lib/cx';
+import { ButtonSection } from './button-section';
 import { KitCaption, KitGroup, KitSection } from './kit-section';
 import { animations, colorGroups, fontFamilies, textSizes, trackings } from './kit-tokens';
 import { MotionPreview } from './motion-preview';
@@ -9,6 +10,7 @@ const SECTIONS = [
   { id: 'layout', title: 'Layout' },
   { id: 'utilities', title: 'Shapes & utilities' },
   { id: 'motion', title: 'Motion' },
+  { id: 'buttons', title: 'Buttons' },
 ] as const;
 
 /** Exercises every glyph family the site needs, French included. */
@@ -40,6 +42,7 @@ export function KitPage() {
       <LayoutSection />
       <UtilitiesSection />
       <MotionSection />
+      <ButtonSection />
     </main>
   );
 }

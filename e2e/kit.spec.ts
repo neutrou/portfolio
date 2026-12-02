@@ -35,3 +35,68 @@ test('the reduce-motion toggle stops every animation demo', async ({ page }) => 
     await expect(demo).toHaveCSS('animation-name', 'none');
   }
 });
+
+test.describe('buttons', () => {
+  const ACCENT = 'rgb(245, 229, 10)';
+  const ACCENT_HOVER = 'rgb(255, 242, 90)';
+  const LINE = 'rgb(42, 46, 61)';
+  const SHIFTED = 'matrix(1, 0, 0, 1, 2, -2)';
+
+  const inCell = (page: import('@playwright/test').Page, cell: string) =>
+    page.getByTestId(`button-${cell}`).getByRole('button');
+  /** The primary's clipped inner layer, which carries the fill. */
+  const face = (button: import('@playwright/test').Locator) => button.locator('> span');
+
+  test('primary: real hover matches the forced hover (mouse only)', async ({ page, isMobile }) => {
+    const real = inCell(page, 'primary-default');
+    await real.hover();
+    if (isMobile) {
+      // Touch devices get no hover style (no sticky hover after a tap).
+      await expect(face(real)).toHaveCSS('background-color', ACCENT);
+      await expect(real).toHaveCSS('transform', 'none');
+    } else {
+      await expect(face(real)).toHaveCSS('background-color', ACCENT_HOVER);
+      await expect(real).toHaveCSS('transform', SHIFTED);
+    }
+    const forced = inCell(page, 'primary-hover');
+    await expect(face(forced)).toHaveCSS('background-color', ACCENT_HOVER);
+    await expect(forced).toHaveCSS('transform', SHIFTED);
+  });
+
+  test('primary: hovering a disabled button changes nothing', async ({ page }) => {
+    const disabled = inCell(page, 'primary-disabled');
+    await disabled.hover({ force: true });
+    await expect(face(disabled)).toHaveCSS('background-color', LINE);
+    await expect(disabled).toHaveCSS('transform', 'none');
+  });
+
+  test('keyboard focus ring: 4px on primary and tertiary, 6px on secondary', async ({ page }) => {
+    for (const [variant, offset] of [
+      ['primary', '4px'],
+      ['secondary', '6px'],
+      ['tertiary', '4px'],
+    ] as const) {
+      const button = inCell(page, `${variant}-default`);
+      await button.focus();
+      await page.keyboard.press('Shift+Tab');
+      await page.keyboard.press('Tab');
+      await expect(button).toBeFocused();
+      await expect(button).toHaveCSS('outline-style', 'solid');
+      await expect(button).toHaveCSS('outline-offset', offset);
+      // The ring is drawn on an unclipped element, so it is actually visible.
+      await expect(button).toHaveCSS('clip-path', 'none');
+      await expect(inCell(page, `${variant}-focus`)).toHaveCSS('outline-offset', offset);
+    }
+  });
+
+  test('the playground updates the preview from its controls', async ({ page }) => {
+    const preview = page.getByRole('region', { name: 'Preview' });
+    await page.getByLabel('Label').fill('Write an email');
+    await page.getByLabel('Variant').selectOption('secondary');
+    await expect(preview.getByRole('button', { name: 'Write an email' })).toBeVisible();
+    await page.getByLabel(/Height/).fill('56');
+    await expect(page.locator('pre')).toContainText('className="[--btn-h:56px]"');
+    await page.getByLabel(/Disabled/).check();
+    await expect(preview.getByRole('button')).toBeDisabled();
+  });
+});

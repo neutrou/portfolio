@@ -3,7 +3,22 @@
  * tokens.css only (`--theme(--color-x / 7%)` = the design's rgba values).
  */
 
-/* Cut-corner shape of primary buttons: 14px (standard) or 16px (56px-tall CTAs). */
+/*
+ * Cut-corner shape of primary buttons: 14px (standard) or 16px (56px-tall CTAs).
+ * `clip-notch` reads --notch (default 14px), so a component can expose it as a
+ * variable; `clip-notch-14` / `clip-notch-16` fix the size.
+ */
+@utility clip-notch {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--notch, 14px)) 0,
+    100% var(--notch, 14px),
+    100% 100%,
+    var(--notch, 14px) 100%,
+    0 calc(100% - var(--notch, 14px))
+  );
+}
+
 @utility clip-notch-* {
   --notch: calc(--value(integer) * 1px);
   clip-path: polygon(
@@ -67,8 +82,11 @@
     color: var(--color-fg);
   }
 
-  a:hover {
-    color: var(--color-accent);
+  /* Hover only where a pointer can hover, like Tailwind's hover: variant (no sticky hover after a tap). */
+  @media (hover: hover) {
+    a:hover {
+      color: var(--color-accent);
+    }
   }
 
   /* Global keyboard focus ring. Components override the offset or width where the design does. */

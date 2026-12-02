@@ -28,7 +28,7 @@ test('body uses the design background, text color, Inter and antialiasing', asyn
   });
 });
 
-test('links are fg, and accent on hover', async ({ page }) => {
+test('links are fg, and accent on hover (mouse only)', async ({ page, isMobile }) => {
   await page.evaluate(() => {
     const link = document.createElement('a');
     link.href = '#';
@@ -39,7 +39,8 @@ test('links are fg, and accent on hover', async ({ page }) => {
   const link = page.locator('#probe');
   await expect(link).toHaveCSS('color', FG);
   await link.hover();
-  await expect(link).toHaveCSS('color', ACCENT);
+  // Touch devices get no hover style (no sticky hover after a tap).
+  await expect(link).toHaveCSS('color', isMobile ? FG : ACCENT);
 });
 
 test('keyboard focus shows the 2px signal ring, offset 4px', async ({ page }) => {

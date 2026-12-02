@@ -27,6 +27,12 @@ describe('shape utilities (Buttons board)', () => {
     );
   });
 
+  it('clip-notch reads --notch, 14px by default (components expose it as a variable)', () => {
+    expect(ruleFor('clip-notch')).toContain(
+      'clip-path: polygon(0 0, calc(100% - var(--notch, 14px)) 0, 100% var(--notch, 14px), 100% 100%, var(--notch, 14px) 100%, 0 calc(100% - var(--notch, 14px)))',
+    );
+  });
+
   it('clip-hex is the secondary button hexagon', () => {
     expect(ruleFor('clip-hex')).toContain(
       'clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0 50%)',
