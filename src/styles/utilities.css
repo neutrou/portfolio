@@ -1,0 +1,90 @@
+/*
+ * Shared utilities and base styles, reproduced from /design. Colors come from
+ * tokens.css only (`--theme(--color-x / 7%)` = the design's rgba values).
+ */
+
+/* Cut-corner shape of primary buttons: 14px (standard) or 16px (56px-tall CTAs). */
+@utility clip-notch-* {
+  --notch: calc(--value(integer) * 1px);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--notch)) 0,
+    100% var(--notch),
+    100% 100%,
+    var(--notch) 100%,
+    0 calc(100% - var(--notch))
+  );
+}
+
+/* Hexagon shape of secondary buttons. */
+@utility clip-hex {
+  clip-path: polygon(
+    16px 0,
+    calc(100% - 16px) 0,
+    100% 50%,
+    calc(100% - 16px) 100%,
+    16px 100%,
+    0 50%
+  );
+}
+
+/* Blueprint grid: 40px cells on mobile, 48px from md up. */
+@utility grid-bg {
+  background-image:
+    linear-gradient(--theme(--color-fg-subtle / 7%) 1px, transparent 1px),
+    linear-gradient(90deg, --theme(--color-fg-subtle / 7%) 1px, transparent 1px);
+  background-size: --theme(--grid-cell-mobile) --theme(--grid-cell-mobile);
+
+  @variant md {
+    background-size: --theme(--grid-cell) --theme(--grid-cell);
+  }
+}
+
+/* Diagonal hatching of screenshot placeholders. */
+@utility hatch {
+  background-image: repeating-linear-gradient(
+    135deg,
+    --theme(--color-fg-subtle / 6%) 0 2px,
+    transparent 2px 14px
+  );
+}
+
+/* Mono uppercase label above titles ("01 · Who I am"). Size and color vary: set them with text-* classes. */
+@utility eyebrow {
+  font-family: --theme(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: --theme(--tracking-10);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: var(--color-fg);
+  }
+
+  a:hover {
+    color: var(--color-accent);
+  }
+
+  /* Global keyboard focus ring. Components override the offset or width where the design does. */
+  :where(a, button, [tabindex]:not(main)):focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 4px;
+  }
+}
+
+/*
+ * Reduced motion: every animate-* token stops. Unlayered and !important so it
+ * beats any utility or variant (`md:animate-spin-5`).
+ */
+@media (prefers-reduced-motion: reduce) {
+  [class*="animate-"] {
+    /* biome-ignore lint/complexity/noImportantStyles: must beat every animate-* utility and variant, whatever its layer or specificity */
+    animation: none !important;
+  }
+}

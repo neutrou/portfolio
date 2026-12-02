@@ -1,19 +1,12 @@
 // @vitest-environment node
 import { readFile } from 'node:fs/promises';
-import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { compile } from 'tailwindcss';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { compileGlobals, selectorFor } from '../../test/compile-tailwind';
 import { colors } from './tokens';
 
 const stylesDir = dirname(fileURLToPath(import.meta.url));
-const require = createRequire(import.meta.url);
-
-async function loadStylesheet(id: string, base: string) {
-  const path = id === 'tailwindcss' ? require.resolve('tailwindcss/index.css') : resolve(base, id);
-  return { path, base: dirname(path), content: await readFile(path, 'utf8') };
-}
 
 describe('tokens.ts mirrors tokens.css', () => {
   it('has exactly the same color tokens and values', async () => {
@@ -33,17 +26,11 @@ describe('Tailwind compiles only design tokens', () => {
   let build: (candidates: string[]) => string;
 
   beforeAll(async () => {
-    const compiler = await compile('@import "tailwindcss";\n@import "./tokens.css";', {
-      base: stylesDir,
-      loadStylesheet,
-    });
-    build = (candidates) => compiler.build(candidates);
+    build = await compileGlobals();
   });
 
-  const compiles = (candidate: string) => {
-    const selector = `.${candidate.replace(/[/.]/g, '\\$&')}`;
-    return build([candidate]).includes(`${selector} {`);
-  };
+  const compiles = (candidate: string) =>
+    build([candidate]).includes(`${selectorFor(candidate)} {`);
 
   it.each([
     'bg-bg',

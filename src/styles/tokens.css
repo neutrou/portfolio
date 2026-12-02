@@ -83,12 +83,12 @@
 
   /* Motion. Disabled globally under prefers-reduced-motion (utilities.css). */
   --animate-pulse-ring: pulse-ring 2s infinite;
-  --animate-spin-5: spin 5s linear infinite;
-  --animate-spin-8: spin 8s linear infinite;
-  --animate-spin-10: spin 10s linear infinite;
-  --animate-spin-30: spin 30s linear infinite;
-  --animate-spin-40: spin 40s linear infinite;
-  --animate-spin-60: spin 60s linear infinite;
+  --animate-spin-5: spin-forward 5s linear infinite;
+  --animate-spin-8: spin-forward 8s linear infinite;
+  --animate-spin-10: spin-forward 10s linear infinite;
+  --animate-spin-30: spin-forward 30s linear infinite;
+  --animate-spin-40: spin-forward 40s linear infinite;
+  --animate-spin-60: spin-forward 60s linear infinite;
   --animate-spin-reverse-12: spin-reverse 12s linear infinite;
   --animate-spin-reverse-16: spin-reverse 16s linear infinite;
   --animate-spin-reverse-24: spin-reverse 24s linear infinite;
@@ -108,7 +108,7 @@
     }
   }
 
-  @keyframes spin {
+  @keyframes spin-forward {
     to {
       transform: rotate(360deg);
     }
