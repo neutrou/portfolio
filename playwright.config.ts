@@ -16,6 +16,21 @@ export default defineConfig({
     baseURL,
     trace: 'retain-on-failure',
   },
+  // Visual baselines are committed under e2e/__screenshots__ with no platform
+  // suffix: they're always generated and compared inside the Playwright Docker
+  // image (CI, or `npm run e2e:update` / `e2e:visual` locally), so they're stable.
+  snapshotPathTemplate: '{testDir}/__screenshots__/{testFilePath}/{arg}{ext}',
+  expect: {
+    toHaveScreenshot: {
+      animations: 'disabled',
+      caret: 'hide',
+      scale: 'css',
+      // No pixel may differ: rendering is deterministic in the pinned Docker
+      // image, and a ratio would hide small regressions (a broken clip-path is
+      // a few hundred pixels on a multi-million-pixel page).
+      maxDiffPixels: 0,
+    },
+  },
   projects: [
     {
       name: 'desktop',
@@ -32,6 +47,16 @@ export default defineConfig({
         deviceScaleFactor: 3,
         isMobile: true,
         hasTouch: true,
+      },
+    },
+    {
+      // Screenshot comparisons (*.visual.ts). Report-only in CI until step 32.
+      // Each test picks its viewport; desktop is the default.
+      name: 'visual',
+      testMatch: /.*\.visual\.ts$/,
+      use: {
+        ...devices['Desktop Chrome'],
+        viewport: { width: 1440, height: 900 },
       },
     },
   ],
