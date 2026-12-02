@@ -1,0 +1,39 @@
+/*
+ * Metric-matched fallback faces: local Arial resized so it takes up the same
+ * space as each web font. Text shown before the web fonts arrive then has the
+ * same line breaks and heights, so the swap causes no layout shift.
+ *
+ * next/font's `adjustFontFallback` should generate these, but Turbopack
+ * (Next 16.4.6) doesn't emit them. The values are exactly the ones next/font
+ * computes (copied from a `next build --webpack` output). They depend only on
+ * the font files, so they only need updating if a font itself changes.
+ *
+ * Referenced from the `fallback` lists in src/app/fonts.ts.
+ */
+
+@font-face {
+  font-family: "Chakra Petch Fallback";
+  src: local("Arial");
+  ascent-override: 96.77%;
+  descent-override: 30.05%;
+  line-gap-override: 0%;
+  size-adjust: 102.51%;
+}
+
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial");
+  ascent-override: 90.44%;
+  descent-override: 22.52%;
+  line-gap-override: 0%;
+  size-adjust: 107.12%;
+}
+
+@font-face {
+  font-family: "JetBrains Mono Fallback";
+  src: local("Arial");
+  ascent-override: 75.79%;
+  descent-override: 22.29%;
+  line-gap-override: 0%;
+  size-adjust: 134.59%;
+}
