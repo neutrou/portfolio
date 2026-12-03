@@ -22,7 +22,7 @@ const SAMPLE = 'Victor Algranti · Àéèêç œ « » 0123';
 
 export function KitPage() {
   return (
-    <main id="main" tabIndex={-1} className="max-w-page mx-auto px-6 py-16">
+    <main id="main" tabIndex={-1} className="max-w-page mx-auto w-full px-6 py-16">
       <header>
         <p className="eyebrow text-13 text-signal">Dev only · 404 in production</p>
         <h1 className="font-display text-48 mt-3 font-bold uppercase">Kit</h1>

@@ -1,4 +1,6 @@
+import { SkipLink } from '@/components/layout/skip-link';
 import { locales } from '@/i18n/config';
+import { getDictionary } from '@/i18n/get-dictionary';
 import { localeParam } from '@/i18n/locale-param';
 import { fontVariables } from '../fonts';
 import '../globals.css';
@@ -19,7 +21,11 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
 
   return (
     <html lang={locale} className={fontVariables}>
-      <body>{children}</body>
+      {/* The boards' page wrapper: full height, header / main / footer stacked. */}
+      <body className="flex min-h-screen flex-col">
+        <SkipLink label={getDictionary(locale).skipLink} />
+        {children}
+      </body>
     </html>
   );
 }

@@ -8,4 +8,7 @@ export const fr = {
     projects: 'Projets',
     about: 'À propos',
   },
+  footer: {
+    email: 'E-mail',
+  },
 } satisfies Dictionary;

@@ -12,6 +12,9 @@ export const en = {
     projects: 'Projects',
     about: 'About',
   },
+  footer: {
+    email: 'Email',
+  },
 };
 
 /** Same keys as `en`, any string values. */

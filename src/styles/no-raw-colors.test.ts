@@ -15,7 +15,7 @@ const srcDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ALLOWED = new Set([
   'styles/tokens.css', // the tokens themselves
   'styles/tokens.ts', // their mirror for next/og
-  'features/not-found/skyline.tsx', // the 404 skyline illustration (step 32)
+  'features/not-found/skyline.tsx', // the 404 skyline illustration
 ]);
 /** Tests hold colors as fixtures; next/og (opengraph-image) can't read CSS variables. */
 const isAllowed = (path: string) =>

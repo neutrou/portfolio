@@ -40,6 +40,7 @@ const _missingKey = {
   skipLink: 'Aller au contenu',
   // @ts-expect-error: `about` is missing, so this isn't a Dictionary.
   nav: { label: 'Principale', home: 'Accueil', projects: 'Projets' },
+  footer: fr.footer,
 } satisfies Dictionary;
 
 const _extraKey = {

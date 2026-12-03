@@ -1,3 +1,4 @@
+import { Footer } from '@/components/layout/footer';
 import { Header } from '@/components/layout/header';
 import { localeParam } from '@/i18n/locale-param';
 
@@ -6,7 +7,11 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
   return (
     <>
       <Header locale={locale} current="home" />
-      <main>Victor Algranti</main>
+      <main id="main" tabIndex={-1} className="flex-1">
+        Victor Algranti
+      </main>
+      {/* Same footer as Projects: no top border. */}
+      <Footer locale={locale} border={false} />
     </>
   );
 }
