@@ -12,6 +12,12 @@ export const en = {
     projects: 'Projects',
     about: 'About',
   },
+  language: {
+    /** Names the language links (desktop) and the menu (mobile). */
+    label: 'Language',
+    /** The mobile globe button: names the current language. */
+    button: 'Language: English',
+  },
   footer: {
     email: 'Email',
   },

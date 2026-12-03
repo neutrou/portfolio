@@ -6,6 +6,9 @@ export type Locale = (typeof locales)[number];
 /** Used when neither the NEXT_LOCALE cookie nor Accept-Language picks a locale. */
 export const defaultLocale: Locale = 'en';
 
+/** Each locale's name in its own language, for the switcher. */
+export const localeNames: Record<Locale, string> = { en: 'English', fr: 'Français' };
+
 export function isLocale(value: unknown): value is Locale {
   return typeof value === 'string' && (locales as readonly string[]).includes(value);
 }

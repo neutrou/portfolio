@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { Locale } from '@/i18n/config';
 import { getDictionary } from '@/i18n/get-dictionary';
 import { cx } from '@/lib/cx';
+import { LocaleSwitcher } from './locale-switcher';
 import { Logo } from './logo';
 
 /*
@@ -9,9 +10,11 @@ import { Logo } from './logo';
  * Rendered by each page, not the layout, so it stays a server component and
  * still knows which link is current (aria-current).
  *
- * Mobile: logo mark only (the link is named "Home"), 48px-tall nav links.
+ * Mobile: logo mark only (the link is named "Home"), 48px-tall nav links
+ * 2px apart, then the language globe.
  * Desktop (md): mark + name, the 1216px content column, 28px between links,
- * hover → fg. The current link is accent and keeps it on hover/focus.
+ * hover → fg, then the FR / EN links. The current link is accent and keeps it
+ * on hover/focus.
  */
 
 export type HeaderPage = 'home' | 'projects' | 'about';
@@ -57,7 +60,7 @@ export function Header({ locale, current }: HeaderProps) {
         <span className="sr-only md:hidden">{t.nav.home}</span>
       </Link>
 
-      <nav aria-label={t.nav.label} className="flex items-center gap-2 md:flex-wrap md:gap-7">
+      <nav aria-label={t.nav.label} className="flex items-center gap-0.5 md:flex-wrap md:gap-7">
         {links.map(({ page, href, label }) => (
           <Link
             key={page}
@@ -69,6 +72,7 @@ export function Header({ locale, current }: HeaderProps) {
             {label}
           </Link>
         ))}
+        <LocaleSwitcher locale={locale} labels={t.language} />
       </nav>
     </header>
   );

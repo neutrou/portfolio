@@ -22,6 +22,8 @@ function painted(page: Page, color: string) {
   }, color);
 }
 const nav = (page: Page) => page.getByRole('navigation', { name: 'Main' });
+/** The current page link (the language links have their own aria-current). */
+const currentPage = (page: Page) => nav(page).locator('[aria-current="page"]');
 
 test('navigates between pages, keeping aria-current on the right link', async ({ page }) => {
   await page.goto('/en');
@@ -35,7 +37,7 @@ test('navigates between pages, keeping aria-current on the right link', async ({
   await nav(page).getByRole('link', { name: 'About' }).click();
   await expect(page).toHaveURL('/en/about');
   await expect(current).toHaveText('About');
-  await expect(nav(page).locator('[aria-current]')).toHaveCount(1);
+  await expect(currentPage(page)).toHaveCount(1);
 
   await banner(page).getByRole('link').first().click();
   await expect(page).toHaveURL('/en');
@@ -46,7 +48,7 @@ test('stays in French on /fr pages', async ({ page }) => {
   await page.goto('/fr/about');
   await expect(nav(page)).toHaveCount(0); // labelled "Principale" in French
   const frNav = page.getByRole('navigation', { name: 'Principale' });
-  await expect(frNav.getByRole('link')).toHaveText(['Accueil', 'Projets', 'À propos']);
+  await expect(frNav.locator(':scope > a')).toHaveText(['Accueil', 'Projets', 'À propos']);
   await expect(frNav.locator('[aria-current="page"]')).toHaveText('À propos');
   await frNav.getByRole('link', { name: 'Projets' }).click();
   await expect(page).toHaveURL('/fr/projects');

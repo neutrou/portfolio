@@ -8,6 +8,11 @@ export const fr = {
     projects: 'Projets',
     about: 'À propos',
   },
+  language: {
+    label: 'Langue',
+    // Non-breaking space before the colon (French typography).
+    button: 'Langue\u00a0: Français',
+  },
   footer: {
     email: 'E-mail',
   },

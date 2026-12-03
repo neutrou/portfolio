@@ -1,9 +1,19 @@
 import { render, screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { Header } from './header';
 
+// The language switcher inside the header is a client component using the router.
+vi.mock('next/navigation', () => ({
+  usePathname: () => '/en',
+  useRouter: () => ({ push: vi.fn() }),
+}));
+
 const nav = () => screen.getByRole('navigation');
-const navLinks = () => within(nav()).getAllByRole('link');
+/** The page links (the language links sit in their own group at the end). */
+const navLinks = () =>
+  within(nav())
+    .getAllByRole('link')
+    .filter((link) => !link.closest('[role="group"]'));
 
 describe('Header', () => {
   it('is the banner landmark with a labelled main nav', () => {
@@ -28,6 +38,19 @@ describe('Header', () => {
     expect(current[0]).toHaveAttribute('href', page === 'home' ? '/en' : `/en/${page}`);
     // The others carry no aria-current at all (not even "false").
     expect(navLinks().filter((link) => link.hasAttribute('aria-current'))).toHaveLength(1);
+  });
+
+  it('ends the nav with the language switcher (links on desktop, globe on mobile)', () => {
+    render(<Header locale="fr" />);
+    const group = within(nav()).getByRole('group', { name: 'Langue' });
+    expect(
+      within(group)
+        .getAllByRole('link')
+        .map((link) => link.textContent),
+    ).toEqual(['FR', 'EN']);
+    expect(
+      within(nav()).getByRole('button', { name: 'Langue\u00a0: Français' }),
+    ).toBeInTheDocument();
   });
 
   it('marks nothing as current when no page matches (404)', () => {

@@ -1,7 +1,9 @@
+import type { Locale } from '@/i18n/config';
 import { cx } from '@/lib/cx';
 import { ButtonSection } from './button-section';
 import { KitCaption, KitGroup, KitSection } from './kit-section';
 import { animations, colorGroups, fontFamilies, textSizes, trackings } from './kit-tokens';
+import { LocaleSwitcherSection } from './locale-switcher-section';
 import { MotionPreview } from './motion-preview';
 import { PrimitivesSection } from './primitives-section';
 import { ScanHudSection } from './scan-hud-section';
@@ -15,12 +17,13 @@ const SECTIONS = [
   { id: 'buttons', title: 'Buttons' },
   { id: 'primitives', title: 'Primitives' },
   { id: 'scan-hud', title: 'ScanHud' },
+  { id: 'locale-switcher', title: 'Language switcher' },
 ] as const;
 
 /** Exercises every glyph family the site needs, French included. */
 const SAMPLE = 'Victor Algranti · Àéèêç œ « » 0123';
 
-export function KitPage() {
+export function KitPage({ locale }: { locale: Locale }) {
   return (
     <main id="main" tabIndex={-1} className="max-w-page mx-auto w-full px-6 py-16">
       <header>
@@ -49,6 +52,7 @@ export function KitPage() {
       <ButtonSection />
       <PrimitivesSection />
       <ScanHudSection />
+      <LocaleSwitcherSection locale={locale} />
     </main>
   );
 }

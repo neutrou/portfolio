@@ -14,6 +14,7 @@
   --tracking-*: initial;
   --leading-*: initial;
   --animate-*: initial;
+  --shadow-*: initial;
 
   /* Colors. Alpha variants use modifiers (`bg-signal/8`), never new values. */
   --color-bg: #0a0b10;
@@ -75,6 +76,9 @@
   --tracking-6: 0.06em;
   --tracking-8: 0.08em;
   --tracking-10: 0.1em;
+
+  /* Shadows. Black isn't a palette color: the language menu's shadow is the only one. */
+  --shadow-menu: 0 12px 32px rgb(0 0 0 / 50%);
 
   /* Layout */
   --container-page: 1280px;
