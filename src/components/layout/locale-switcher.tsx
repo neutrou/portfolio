@@ -178,7 +178,8 @@ function DesktopLink({
         scroll={false}
         lang={target}
         hrefLang={target}
-        aria-label={localeNames[target]}
+        // Starts with the visible text ("FR Français"), so "click FR" works by voice (WCAG 2.5.3).
+        aria-label={`${target.toUpperCase()} ${localeNames[target]}`}
         {...(current && { 'aria-current': 'true' as const })}
         data-locale-focus={focusKey}
         onClick={(event) => onSwitch(target, focusKey, event)}

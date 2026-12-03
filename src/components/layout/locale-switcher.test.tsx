@@ -29,19 +29,19 @@ describe('desktop: FR / EN links', () => {
     render(<LocaleSwitcher locale="en" labels={EN} variant="desktop" />);
     expect(links().map((link) => link.textContent)).toEqual(['FR', 'EN']);
     const [fr, en] = links();
-    expect(fr).toHaveAccessibleName('Français');
+    expect(fr).toHaveAccessibleName('FR Français');
     expect(fr).toHaveAttribute('href', '/fr/about');
     expect(fr).toHaveAttribute('lang', 'fr');
     expect(fr).toHaveAttribute('hreflang', 'fr');
     expect(fr).not.toHaveAttribute('aria-current');
-    expect(en).toHaveAccessibleName('English');
+    expect(en).toHaveAccessibleName('EN English');
     expect(en).toHaveAttribute('href', '/en/about');
     expect(en).toHaveAttribute('aria-current', 'true');
   });
 
   it('switches client-side, keeping query and hash, and remembers the choice', async () => {
     render(<LocaleSwitcher locale="en" labels={EN} variant="desktop" />);
-    await userEvent.click(screen.getByRole('link', { name: 'Français' }));
+    await userEvent.click(screen.getByRole('link', { name: 'FR Français' }));
     expect(router.push).toHaveBeenCalledWith('/fr/about?category=web-app#contact', {
       scroll: false,
     });
@@ -54,14 +54,14 @@ describe('desktop: FR / EN links', () => {
 
   it('does nothing for the current language', async () => {
     render(<LocaleSwitcher locale="en" labels={EN} variant="desktop" />);
-    await userEvent.click(screen.getByRole('link', { name: 'English' }));
+    await userEvent.click(screen.getByRole('link', { name: 'EN English' }));
     expect(router.push).not.toHaveBeenCalled();
     expect(document.cookie).not.toContain('NEXT_LOCALE=');
   });
 
   it('lets a modified click open the full URL elsewhere, without a hand-off', () => {
     render(<LocaleSwitcher locale="en" labels={EN} variant="desktop" />);
-    const fr = screen.getByRole('link', { name: 'Français' });
+    const fr = screen.getByRole('link', { name: 'FR Français' });
     fireEvent.click(fr, { ctrlKey: true });
     expect(router.push).not.toHaveBeenCalled();
     expect(fr).toHaveAttribute('href', '/fr/about?category=web-app#contact');

@@ -21,23 +21,23 @@ test.describe('desktop: FR / EN links', () => {
     await markDocument(page);
     const group = page.getByRole('group', { name: 'Language' });
     await expect(group.getByRole('link')).toHaveText(['FR', 'EN']);
-    await expect(group.getByRole('link', { name: 'English' })).toHaveAttribute(
+    await expect(group.getByRole('link', { name: 'EN English' })).toHaveAttribute(
       'aria-current',
       'true',
     );
 
-    await group.getByRole('link', { name: 'Français' }).focus();
+    await group.getByRole('link', { name: 'FR Français' }).focus();
     await page.keyboard.press('Enter');
 
     await expect(page).toHaveURL('/fr/about?category=web-app#main');
     await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
     expect(await sameDocument(page)).toBe(true);
     const frGroup = page.getByRole('group', { name: 'Langue' });
-    await expect(frGroup.getByRole('link', { name: 'Français' })).toHaveAttribute(
+    await expect(frGroup.getByRole('link', { name: 'FR Français' })).toHaveAttribute(
       'aria-current',
       'true',
     );
-    await expect(frGroup.getByRole('link', { name: 'Français' })).toBeFocused();
+    await expect(frGroup.getByRole('link', { name: 'FR Français' })).toBeFocused();
     expect(await localeCookie(page)).toMatchObject({ value: 'fr', path: '/', sameSite: 'Lax' });
 
     // The cookie now wins over the browser language for unprefixed URLs.
@@ -60,7 +60,7 @@ test.describe('desktop: FR / EN links', () => {
     // A click that doesn't scroll the link into view first.
     await page
       .locator('#locale-switcher')
-      .getByRole('link', { name: 'Français' })
+      .getByRole('link', { name: 'FR Français' })
       .evaluate((link: HTMLElement) => link.click());
 
     await expect(page).toHaveURL('/fr/kit');
@@ -75,8 +75,8 @@ test.describe('desktop: FR / EN links', () => {
   test('colors and divider as designed', async ({ page }) => {
     await page.goto('/en');
     const group = page.getByRole('group', { name: 'Language' });
-    const fr = group.getByRole('link', { name: 'Français' });
-    await expect(group.getByRole('link', { name: 'English' })).toHaveCSS(
+    const fr = group.getByRole('link', { name: 'FR Français' });
+    await expect(group.getByRole('link', { name: 'EN English' })).toHaveCSS(
       'color',
       'rgb(232, 230, 227)',
     );
