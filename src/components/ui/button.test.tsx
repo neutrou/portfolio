@@ -25,11 +25,11 @@ describe('Button: element', () => {
 
   it.each(VARIANTS)('%s renders a link to a site page with href', (variant) => {
     render(
-      <Button variant={variant} href="/kit">
+      <Button variant={variant} href="/en/kit">
         Open kit
       </Button>,
     );
-    expect(screen.getByRole('link', { name: 'Open kit' })).toHaveAttribute('href', '/kit');
+    expect(screen.getByRole('link', { name: 'Open kit' })).toHaveAttribute('href', '/en/kit');
     expect(screen.queryByRole('button')).toBeNull();
   });
 

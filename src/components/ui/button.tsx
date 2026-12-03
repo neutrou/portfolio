@@ -43,22 +43,26 @@ type CommonProps = {
   forceState?: ButtonForcedState;
 };
 
-type LinkTarget =
+/**
+ * `T` is the literal href, inferred at the call site like next/link does: a
+ * bare `Route` only matches static routes, and every page is under /[locale].
+ */
+type LinkTarget<T extends string> =
   /** A page of the site: rendered with next/link (typed routes). */
-  | { href: Route; download?: never }
+  | { href: Route<T>; download?: never }
   /** External page, email, or an anchor on the same page: plain <a>. */
   | { href: ExternalHref; download?: never }
   /** A static file to download (e.g. /cv/…pdf): <a download>. */
   | { href: `/${string}`; download: string | true };
 
-export type ButtonAsLink = CommonProps &
-  LinkTarget &
+export type ButtonAsLink<T extends string = string> = CommonProps &
+  LinkTarget<T> &
   Pick<ComponentPropsWithoutRef<'a'>, 'target' | 'rel' | 'aria-label' | 'id'>;
 
 export type ButtonAsButton = CommonProps &
   Omit<ComponentPropsWithoutRef<'button'>, keyof CommonProps | 'href'> & { href?: never };
 
-export type ButtonProps = ButtonAsLink | ButtonAsButton;
+export type ButtonProps<T extends string = string> = ButtonAsLink<T> | ButtonAsButton;
 
 const BASE = 'cursor-pointer disabled:cursor-not-allowed';
 
@@ -170,13 +174,13 @@ function Content({ variant, children }: { variant: ButtonVariant; children: Reac
 const isPlainAnchor = (href: string, download: unknown) =>
   download !== undefined || /^(https?:|mailto:|#)/.test(href);
 
-export function Button(props: ButtonProps) {
+export function Button<T extends string>(props: ButtonProps<T>) {
   const { variant, children, className, forceState, ...rest } = props;
   const classes = cx(BASE, ROOT[variant], FORCED_FOCUS, className);
   const content = <Content variant={variant}>{children}</Content>;
 
   if (rest.href !== undefined) {
-    const { href, download, ...anchorProps } = rest as ButtonAsLink;
+    const { href, download, ...anchorProps } = rest as ButtonAsLink<T>;
     const shared = { ...anchorProps, className: classes, 'data-state': forceState };
     if (isPlainAnchor(href, download)) {
       return (
@@ -186,7 +190,7 @@ export function Button(props: ButtonProps) {
       );
     }
     return (
-      <Link href={href as Route} {...shared}>
+      <Link href={href as Route<T>} {...shared}>
         {content}
       </Link>
     );

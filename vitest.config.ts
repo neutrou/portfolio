@@ -5,6 +5,8 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
+      // The real package throws outside React Server Components.
+      'server-only': fileURLToPath(new URL('./test/server-only.ts', import.meta.url)),
     },
   },
   test: {

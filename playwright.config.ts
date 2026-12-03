@@ -66,7 +66,9 @@ export default defineConfig({
     command: isCI
       ? `npm run start -- --port ${PORT}`
       : `npm run build && npm run start -- --port ${PORT}`,
-    url: baseURL,
+    // Readiness probe: must answer 2xx/3xx. `/` has no page of its own (every
+    // route is under /[locale]), so probe a real page.
+    url: `${baseURL}/en`,
     reuseExistingServer: !isCI,
     timeout: 180_000,
   },

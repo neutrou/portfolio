@@ -7,7 +7,7 @@ const ACCENT = 'rgb(245, 229, 10)';
 const SIGNAL = 'rgb(45, 226, 230)';
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/en');
 });
 
 test('body uses the design background, text color, Inter, antialiasing and normal line height', async ({

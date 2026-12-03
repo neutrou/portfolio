@@ -1,7 +1,7 @@
 import { expect, test } from './fixtures';
 
 test.beforeEach(async ({ page }) => {
-  const response = await page.goto('/kit');
+  const response = await page.goto('/en/kit');
   expect(response?.status()).toBe(200);
 });
 

@@ -1,0 +1,16 @@
+/**
+ * UI strings, English. This object is the source shape: every other locale
+ * must match it key for key (`satisfies Dictionary`), so a missing or extra
+ * key fails `tsc`. Copy is taken from /design as written.
+ */
+export const en = {
+  skipLink: 'Skip to content',
+  nav: {
+    home: 'Home',
+    projects: 'Projects',
+    about: 'About',
+  },
+};
+
+/** Same keys as `en`, any string values. */
+export type Dictionary = typeof en;
