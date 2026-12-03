@@ -1,7 +1,7 @@
 import { expect, test } from './fixtures';
 
 test('kit', async ({ page }) => {
-  await page.goto('/kit');
+  await page.goto('/en/kit');
   await page.evaluate(() => document.fonts.ready);
   await expect(page).toHaveScreenshot('kit.png', { fullPage: true });
 });
@@ -15,7 +15,7 @@ test.describe('mobile', () => {
   });
 
   test('scan hud', async ({ page }) => {
-    await page.goto('/kit');
+    await page.goto('/en/kit');
     await page.evaluate(() => document.fonts.ready);
     await expect(page.locator('#scan-hud [aria-hidden="true"]').first()).toHaveScreenshot(
       'scan-hud-mobile.png',

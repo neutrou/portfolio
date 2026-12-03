@@ -13,9 +13,13 @@ type LogoProps = {
   nameClassName?: string;
 };
 
-export function LogoMark({ className }: { className?: string | undefined }) {
+/**
+ * `className` sets the size and replaces the 36px default (`cx` doesn't
+ * resolve conflicts, so a default `size-9` would beat a passed `size-8`).
+ */
+export function LogoMark({ className = 'size-9' }: { className?: string | undefined }) {
   return (
-    <svg viewBox="0 0 32 32" aria-hidden="true" className={cx('block size-9 flex-none', className)}>
+    <svg viewBox="0 0 32 32" aria-hidden="true" className={cx('block flex-none', className)}>
       <polygon points="0,0 32,0 32,22.4 22.4,32 0,32" className="fill-accent" />
       <polygon
         points="6.73,6.3 12.24,6.3 15.5,16.85 18.76,6.3 24.27,6.3 18.68,24.3 12.32,24.3"

@@ -15,7 +15,7 @@ test('fonts are self-hosted, preloaded selectively, and have metric-matched fall
   const requests: string[] = [];
   page.on('request', (request) => requests.push(request.url()));
 
-  await page.goto('/');
+  await page.goto('/en');
 
   const preloads = await page
     .locator('link[rel="preload"][as="font"]')

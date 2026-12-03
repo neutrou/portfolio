@@ -50,7 +50,7 @@ export default defineConfig({
       },
     },
     {
-      // Screenshot comparisons (*.visual.ts). Report-only in CI until step 32.
+      // Screenshot comparisons (*.visual.ts). Report-only in CI for now.
       // Each test picks its viewport; desktop is the default.
       name: 'visual',
       testMatch: /.*\.visual\.ts$/,
@@ -66,7 +66,9 @@ export default defineConfig({
     command: isCI
       ? `npm run start -- --port ${PORT}`
       : `npm run build && npm run start -- --port ${PORT}`,
-    url: baseURL,
+    // Readiness probe: must answer 2xx/3xx. `/` has no page of its own (every
+    // route is under /[locale]), so probe a real page.
+    url: `${baseURL}/en`,
     reuseExistingServer: !isCI,
     timeout: 180_000,
   },

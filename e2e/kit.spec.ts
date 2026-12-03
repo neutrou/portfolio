@@ -1,7 +1,7 @@
 import { expect, test } from './fixtures';
 
 test.beforeEach(async ({ page }) => {
-  const response = await page.goto('/kit');
+  const response = await page.goto('/en/kit');
   expect(response?.status()).toBe(200);
 });
 
@@ -118,6 +118,8 @@ test.describe('primitives', () => {
     const section = page.locator('#primitives');
     const hero = section.locator('[data-corner="top-left"]').first();
     await expect(hero).toHaveCSS('width', '28px');
+    // Content-box, as on the boards: the 3px lines add to the 28px.
+    expect((await hero.boundingBox())?.width).toBe(31);
     await expect(hero).toHaveCSS('border-top-width', '3px');
     await expect(hero).toHaveCSS('border-left-width', '3px');
     await expect(hero).toHaveCSS('border-top-color', 'rgb(245, 229, 10)');
