@@ -6,6 +6,8 @@
 export const en = {
   skipLink: 'Skip to content',
   nav: {
+    /** Accessible name of the main <nav> ("Main navigation"). */
+    label: 'Main',
     home: 'Home',
     projects: 'Projects',
     about: 'About',

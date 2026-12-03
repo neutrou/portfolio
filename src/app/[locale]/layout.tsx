@@ -1,5 +1,5 @@
-import { notFound } from 'next/navigation';
-import { isLocale, locales } from '@/i18n/config';
+import { locales } from '@/i18n/config';
+import { localeParam } from '@/i18n/locale-param';
 import { fontVariables } from '../fonts';
 import '../globals.css';
 
@@ -15,8 +15,7 @@ export function generateStaticParams() {
 export const dynamicParams = false;
 
 export default async function LocaleLayout({ children, params }: LayoutProps<'/[locale]'>) {
-  const { locale } = await params;
-  if (!isLocale(locale)) notFound();
+  const locale = await localeParam(params);
 
   return (
     <html lang={locale} className={fontVariables}>
