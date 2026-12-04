@@ -14,7 +14,7 @@ const entry = (overrides: Record<string, unknown> = {}) => ({
 
 describe('experienceSchema', () => {
   it('accepts valid entries, including an ongoing one', () => {
-    const ongoing = entry({ id: 'school', start: '2024-02', end: 'present' });
+    const { end: _, ...ongoing } = entry({ id: 'school', start: '2024-02' });
     const sameMonth = entry({ id: 'short', start: '2025-01', end: '2025-01' });
     expect(issuePaths(experienceSchema, [entry(), ongoing, sameMonth])).toEqual([]);
   });
@@ -23,6 +23,7 @@ describe('experienceSchema', () => {
     ['an end before the start', [entry({ start: '2026-09', end: '2026-04' })], '0.end'],
     ['a month that is not YYYY-MM', [entry({ start: '2026-4' })], '0.start'],
     ['month 13', [entry({ end: '2026-13' })], '0.end'],
+    ['a word instead of a month', [entry({ end: 'present' })], '0.end'],
     ['a duplicate id', [entry(), entry()], '1.id'],
     ['a missing French role', [entry({ role: { en: 'Intern' } })], '0.role.fr'],
     ['an unclosed highlight', [entry({ summary: l('Learned [[Angular.', 'Ok.') })], '0.summary.en'],

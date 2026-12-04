@@ -7,7 +7,6 @@ export const projectCategories = ['web-app', 'interface', 'open-source'] as cons
 export const projectSchema = z
   .strictObject({
     slug,
-    /** Shown as "01", "02"… on the card. */
     number: z.int().positive(),
     category: z.enum(projectCategories),
     title: localized(text),
@@ -15,16 +14,9 @@ export const projectSchema = z
     stack: z.array(text).min(1),
     liveUrl: webUrl.optional(),
     sourceUrl: webUrl.optional(),
-    image: staticImage,
+    image: staticImage.optional(),
   })
   .superRefine((project, ctx) => {
-    if (!project.liveUrl && !project.sourceUrl) {
-      ctx.addIssue({
-        code: 'custom',
-        path: ['liveUrl'],
-        message: 'a project needs a liveUrl, a sourceUrl, or both',
-      });
-    }
     checkUnique(
       ctx,
       project.stack,

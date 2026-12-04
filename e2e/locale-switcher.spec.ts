@@ -137,14 +137,14 @@ test.describe('mobile: globe menu', () => {
 
     await expect(page).toHaveURL('/fr/projects?category=web-app');
     expect(await sameDocument(page)).toBe(true);
-    await expect(globe(page, 'Langue : Français')).toBeFocused();
-    await expect(globe(page, 'Langue : Français')).toHaveAttribute('aria-expanded', 'false');
+    await expect(globe(page, 'Langue : Français')).toBeFocused();
+    await expect(globe(page, 'Langue : Français')).toHaveAttribute('aria-expanded', 'false');
     expect(await localeCookie(page)).toMatchObject({ value: 'fr' });
   });
 
   test('the menu, open, has no WCAG A/AA violations', async ({ page, makeAxeBuilder }) => {
     await page.goto('/fr');
-    await globe(page, 'Langue : Français').click();
+    await globe(page, 'Langue : Français').click();
     await expect(menu(page, 'Langue')).toBeVisible();
     expect((await makeAxeBuilder().analyze()).violations).toEqual([]);
   });

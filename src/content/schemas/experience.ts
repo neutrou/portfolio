@@ -5,12 +5,13 @@ export const experienceEntrySchema = z
   .strictObject({
     id: slug,
     start: month,
-    end: z.union([month, z.literal('present')]),
+    /** Omitted while ongoing: the timeline shows "present" in the page's language. */
+    end: month.optional(),
     role: localized(text),
     org: localized(text),
     summary: localized(richText),
   })
-  .refine((entry) => entry.end === 'present' || entry.end >= entry.start, {
+  .refine((entry) => entry.end === undefined || entry.end >= entry.start, {
     path: ['end'],
     message: 'end is before start',
   });

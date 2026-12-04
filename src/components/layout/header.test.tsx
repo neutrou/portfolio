@@ -48,9 +48,7 @@ describe('Header', () => {
         .getAllByRole('link')
         .map((link) => link.textContent),
     ).toEqual(['FR', 'EN']);
-    expect(
-      within(nav()).getByRole('button', { name: 'Langue\u00a0: Français' }),
-    ).toBeInTheDocument();
+    expect(within(nav()).getByRole('button', { name: 'Langue : Français' })).toBeInTheDocument();
   });
 
   it('marks nothing as current when no page matches (404)', () => {

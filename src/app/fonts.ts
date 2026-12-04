@@ -7,9 +7,8 @@ import { cx } from '@/lib/cx';
  *
  * `subsets` only decides what is *preloaded*: every subset still gets an
  * @font-face with a `unicode-range`, downloaded only if a page uses a glyph
- * from it. `latin` covers English and French in full (accents, œ, « », the
- * narrow no-break space), so preloading `latin-ext` too would fetch files no
- * page needs.
+ * from it. `latin` covers English and French in full (accents, œ), so
+ * preloading `latin-ext` too would fetch files no page needs.
  *
  * `adjustFontFallback` is off because Turbopack ignores it: the metric-matched
  * "<Family> Fallback" faces are defined by hand in src/styles/font-fallbacks.css

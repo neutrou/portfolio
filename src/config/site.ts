@@ -21,7 +21,7 @@ export const site = {
     status: 'open',
     role: {
       en: 'Freelance fullstack work: web apps, dashboards, internal tools',
-      fr: 'Missions freelance fullstack: applications web, tableaux de bord, outils internes',
+      fr: 'Missions freelance fullstack : applications web, tableaux de bord, outils internes',
     },
     where: { en: 'Remote', fr: 'À distance' },
     from: { en: 'Now', fr: 'Dès maintenant' },

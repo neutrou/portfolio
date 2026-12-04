@@ -21,7 +21,7 @@ const SECTIONS = [
 ] as const;
 
 /** Exercises every glyph family the site needs, French included. */
-const SAMPLE = 'Victor Algranti · Àéèêç œ « » 0123';
+const SAMPLE = 'Victor Algranti · Àéèêç œ 0123';
 
 export function KitPage({ locale }: { locale: Locale }) {
   return (

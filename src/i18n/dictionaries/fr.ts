@@ -10,8 +10,7 @@ export const fr = {
   },
   language: {
     label: 'Langue',
-    // Non-breaking space before the colon (French typography).
-    button: 'Langue\u00a0: Français',
+    button: 'Langue : Français',
   },
   footer: {
     email: 'E-mail',
