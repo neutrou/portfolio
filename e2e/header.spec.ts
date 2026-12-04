@@ -104,13 +104,16 @@ test('link colors: current is accent, others subtle; hover → fg on desktop onl
   await expect(home).toHaveCSS('color', ACCENT);
 });
 
-test('touch targets: 48px nav links and a 44px logo on mobile', async ({ page, isMobile }) => {
-  test.skip(!isMobile, 'The desktop board sizes links to their text');
-  await page.goto('/en');
-  for (const link of await nav(page).getByRole('link').all()) {
-    expect((await link.boundingBox())?.height).toBe(48);
-  }
-  expect((await banner(page).getByRole('link').first().boundingBox())?.height).toBe(44);
+test.describe('touch targets', () => {
+  test.skip(({ isMobile }) => !isMobile, 'The desktop board sizes links to their text');
+
+  test('48px nav links and a 44px logo on mobile', async ({ page }) => {
+    await page.goto('/en');
+    for (const link of await nav(page).getByRole('link').all()) {
+      expect((await link.boundingBox())?.height).toBe(48);
+    }
+    expect((await banner(page).getByRole('link').first().boundingBox())?.height).toBe(44);
+  });
 });
 
 for (const locale of ['en', 'fr']) {
