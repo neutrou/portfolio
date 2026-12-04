@@ -8,7 +8,7 @@ const FG_SUBTLE = 'rgb(144, 150, 168)';
 const banner = (page: Page) => page.getByRole('banner');
 
 /**
- * The pixel a CSS color paints, as [r, g, b, a] (0–255). Tailwind writes alpha
+ * The pixel a CSS color paints, as [r, g, b, a] (0-255). Tailwind writes alpha
  * colors as color-mix(in oklab, …), which the browser reports in oklab; this
  * compares what is actually drawn.
  */

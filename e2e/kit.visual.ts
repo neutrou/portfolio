@@ -21,4 +21,10 @@ test.describe('mobile', () => {
       'scan-hud-mobile.png',
     );
   });
+
+  test('availability', async ({ page }) => {
+    await page.goto('/en/kit');
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator('#availability')).toHaveScreenshot('availability-mobile.png');
+  });
 });

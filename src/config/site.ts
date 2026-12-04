@@ -15,7 +15,7 @@ export const site = {
    * The availability switch: the hero chip, the contact card and the share
    * image all follow it on the next deploy. Checked at load, so a bad value
    * fails the build. When booked:
-   *   { status: 'booked', nextOpening: '2027-03', replyWithin: { en: '1–2 days', fr: '1 à 2 jours' } }
+   *   { status: 'booked', nextOpening: '2027-03', replyWithin: { en: '1-2 days', fr: '1 à 2 jours' } }
    */
   availability: availabilitySchema.parse({
     status: 'open',

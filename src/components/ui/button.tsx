@@ -19,7 +19,7 @@ import { cx } from '@/lib/cx';
  *   --btn-h     min height        primary 56px · secondary 52px · tertiary 44px
  *   --btn-px    horizontal pad    26px · 36px · 4px
  *   --btn-fs    font size         16px · 16px · 13px
- *   --btn-gap   label–icon gap    12px · 10px · 8px
+ *   --btn-gap   label-icon gap    12px · 10px · 8px
  *   --notch     corner cut        14px (primary only)
  * e.g. className="[--btn-px:22px] md:[--btn-h:52px] md:[--btn-px:28px]".
  * Icons (components/ui/icons.tsx) are passed as children, after the label.

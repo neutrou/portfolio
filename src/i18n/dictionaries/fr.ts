@@ -15,4 +15,20 @@ export const fr = {
   footer: {
     email: 'E-mail',
   },
+  availability: {
+    open: {
+      title: 'Ouvert aux missions',
+      status: 'Disponible',
+      where: 'Lieu',
+      from: 'Début',
+      languages: 'Langues',
+    },
+    booked: {
+      title: 'Agenda complet',
+      status: 'Complet',
+      message: 'Écrivez-moi quand même, nous verrons comment je peux vous aider.',
+      nextOpening: 'Prochaine disponibilité',
+      replyWithin: 'Réponse sous',
+    },
+  },
 } satisfies Dictionary;

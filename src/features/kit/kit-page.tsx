@@ -1,5 +1,6 @@
 import type { Locale } from '@/i18n/config';
 import { cx } from '@/lib/cx';
+import { AvailabilitySection } from './availability-section';
 import { ButtonSection } from './button-section';
 import { KitCaption, KitGroup, KitSection } from './kit-section';
 import { animations, colorGroups, fontFamilies, textSizes, trackings } from './kit-tokens';
@@ -18,6 +19,7 @@ const SECTIONS = [
   { id: 'primitives', title: 'Primitives' },
   { id: 'scan-hud', title: 'ScanHud' },
   { id: 'locale-switcher', title: 'Language switcher' },
+  { id: 'availability', title: 'Availability' },
 ] as const;
 
 /** Exercises every glyph family the site needs, French included. */
@@ -53,6 +55,7 @@ export function KitPage({ locale }: { locale: Locale }) {
       <PrimitivesSection />
       <ScanHudSection />
       <LocaleSwitcherSection locale={locale} />
+      <AvailabilitySection locale={locale} />
     </main>
   );
 }
