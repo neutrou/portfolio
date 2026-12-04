@@ -26,11 +26,14 @@ type AvailabilityChipProps = {
   locale: Locale;
   /** Defaults to the site's availability switch. */
   availability?: Availability;
+  /** Placement in the parent's layout (e.g. flex order). */
+  className?: string;
 };
 
 export function AvailabilityChip({
   locale,
   availability = site.availability,
+  className,
 }: AvailabilityChipProps) {
   const { status } = availability;
   const t = getDictionary(locale).availability[status];
@@ -44,6 +47,7 @@ export function AvailabilityChip({
         'transition-[background-color,border-color] duration-150 ease-[ease]',
         'md:px-4 md:text-12',
         TONE[status],
+        className,
       )}
     >
       {status === 'open' ? (

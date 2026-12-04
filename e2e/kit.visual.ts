@@ -25,6 +25,9 @@ test.describe('mobile', () => {
   test('availability', async ({ page }) => {
     await page.goto('/en/kit');
     await page.evaluate(() => document.fonts.ready);
+    // Taller than the viewport: capturing beyond it can drag the fixed skip
+    // link (off-screen by design) into the picture, so it's hidden here.
+    await page.addStyleTag({ content: 'a[href="#main"] { display: none; }' });
     await expect(page.locator('#availability')).toHaveScreenshot('availability-mobile.png');
   });
 

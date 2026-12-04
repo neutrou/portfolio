@@ -70,9 +70,9 @@ const PAGE_SIZES = [
   },
   {
     where: 'Home hero: secondary at 56px',
-    className: '[--btn-h:56px] [--btn-px:38px] [--btn-fs:17px]',
+    className: 'btn-h-56 [--btn-px:38px] [--btn-fs:17px]',
     node: (
-      <Button variant="secondary" className="[--btn-fs:17px] [--btn-h:56px] [--btn-px:38px]">
+      <Button variant="secondary" className="btn-h-56 [--btn-fs:17px] [--btn-px:38px]">
         See my work
       </Button>
     ),
@@ -94,7 +94,7 @@ export function ButtonSection() {
     <KitSection
       id="buttons"
       title="Buttons"
-      description="components/ui/button.tsx. One primary per screen. The board's sizes are the defaults; pages override them with CSS variables (--btn-h, --btn-px, --btn-fs, --btn-gap, --notch)."
+      description="components/ui/button.tsx. One primary per screen. The board's sizes are the defaults; pages override them with CSS variables (--btn-h, --btn-px, --btn-fs, --btn-gap, --notch). Secondary heights from the design use btn-h-52 / btn-h-56, which also pick the brackets drawn for that height."
     >
       <KitGroup title="States">
         {/* Kept at desktop width; scrolls sideways on small screens. */}

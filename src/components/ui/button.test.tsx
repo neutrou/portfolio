@@ -75,9 +75,28 @@ describe('Button: accessible name', () => {
 
   it('draws two brackets around the secondary face only', () => {
     const { container, rerender } = render(<Button variant="secondary">See my work</Button>);
-    expect(container.querySelectorAll('polyline')).toHaveLength(2);
+    const sides = [...container.querySelectorAll('svg[data-bracket]')].map((svg) =>
+      svg.classList.contains('left-0') ? 'left' : 'right',
+    );
+    expect(sides.sort()).toEqual(['left', 'left', 'right', 'right']);
     rerender(<Button variant="primary">See my work</Button>);
     expect(container.querySelectorAll('polyline')).toHaveLength(0);
+  });
+
+  it("brackets: the boards' 52px and 56px drawings, 52px shown by default", () => {
+    const { container } = render(<Button variant="secondary">See my work</Button>);
+    const drawings = [...container.querySelectorAll('svg[data-bracket]')].map((svg) => [
+      svg.getAttribute('data-bracket'),
+      svg.getAttribute('viewBox'),
+      svg.querySelector('polyline')?.getAttribute('points'),
+      svg.classList.contains('hidden'),
+    ]);
+    expect(drawings).toEqual([
+      ['52', '0 0 30 52', '28,1.5 16.6,1.5 1.5,26 16.6,50.5 28,50.5', false],
+      ['56', '0 0 30 56', '28,1.5 16.6,1.5 1.5,28 16.6,54.5 28,54.5', true],
+      ['52', '0 0 30 52', '2,1.5 13.4,1.5 28.5,26 13.4,50.5 2,50.5', false],
+      ['56', '0 0 30 56', '2,1.5 13.4,1.5 28.5,28 13.4,54.5 2,54.5', true],
+    ]);
   });
 });
 

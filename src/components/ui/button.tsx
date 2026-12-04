@@ -22,6 +22,8 @@ import { cx } from '@/lib/cx';
  *   --btn-gap   label-icon gap    12px · 10px · 8px
  *   --notch     corner cut        14px (primary only)
  * e.g. className="[--btn-px:22px] md:[--btn-h:52px] md:[--btn-px:28px]".
+ * Secondary heights from the design use `btn-h-56` / `btn-h-52` instead of
+ * --btn-h, so the brackets are drawn for that height (see Bracket below).
  * Icons (components/ui/icons.tsx) are passed as children, after the label.
  */
 
@@ -127,29 +129,43 @@ const ROOT: Record<ButtonVariant, string> = {
 };
 
 /**
- * One angled bracket of the secondary button. The design draws them for a
- * 52px button (and redraws them for 56px); here the drawing is stretched
- * vertically between its stroke centres (1.5px from top and bottom), which
- * reproduces the design's points exactly at any height. The stroke stays 3px.
+ * The angled brackets of the secondary button, as the boards draw them for
+ * their two heights: 52px (Buttons board, the default) and 56px (Home, About
+ * mobile). Each height has its own drawing because a stretched drawing, even
+ * with the same points, renders its edges slightly differently. Both are in
+ * the markup; the `btn-h-56` / `btn-h-52` utilities (utilities.css) set the
+ * height and show the matching one, per breakpoint if needed. Each SVG spans
+ * the button's full height from its top, as on the boards (an SVG box offset
+ * by the 1.5px stroke inset also renders differently). Any other height (the
+ * kit playground's `--btn-h`) stretches the 52px drawing; the stroke stays 3px.
  */
-function Bracket({ side }: { side: 'left' | 'right' }) {
+const BRACKET_POINTS = {
+  52: {
+    left: '28,1.5 16.6,1.5 1.5,26 16.6,50.5 28,50.5',
+    right: '2,1.5 13.4,1.5 28.5,26 13.4,50.5 2,50.5',
+  },
+  56: {
+    left: '28,1.5 16.6,1.5 1.5,28 16.6,54.5 28,54.5',
+    right: '2,1.5 13.4,1.5 28.5,28 13.4,54.5 2,54.5',
+  },
+} as const;
+
+function Bracket({ side, height }: { side: 'left' | 'right'; height: 52 | 56 }) {
   return (
     <svg
       width="30"
-      viewBox="0 1.5 30 49"
+      viewBox={`0 0 30 ${height}`}
       preserveAspectRatio="none"
       aria-hidden="true"
+      data-bracket={height}
       className={cx(
-        'absolute top-[1.5px] z-1 h-[calc(100%-3px)] overflow-visible stroke-signal group-disabled/button:stroke-line',
+        'absolute top-0 z-1 h-full overflow-visible stroke-signal group-disabled/button:stroke-line',
         side === 'left' ? 'left-0' : 'right-0',
+        height === 56 && 'hidden',
       )}
     >
       <polyline
-        points={
-          side === 'left'
-            ? '28,1.5 16.6,1.5 1.5,26 16.6,50.5 28,50.5'
-            : '2,1.5 13.4,1.5 28.5,26 13.4,50.5 2,50.5'
-        }
+        points={BRACKET_POINTS[height][side]}
         fill="none"
         strokeWidth="3"
         strokeLinejoin="miter"
@@ -164,9 +180,11 @@ function Content({ variant, children }: { variant: ButtonVariant; children: Reac
   if (variant === 'primary') return <span className={PRIMARY_FACE}>{children}</span>;
   return (
     <>
-      <Bracket side="left" />
+      <Bracket side="left" height={52} />
+      <Bracket side="left" height={56} />
       <span className={SECONDARY_FACE}>{children}</span>
-      <Bracket side="right" />
+      <Bracket side="right" height={52} />
+      <Bracket side="right" height={56} />
     </>
   );
 }

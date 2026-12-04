@@ -18,6 +18,24 @@ function ruleFor(candidate: string): string {
   return css.slice(start, css.indexOf(' } }', start) + 4);
 }
 
+describe('secondary button heights', () => {
+  it.each([
+    [52, 56],
+    [56, 52],
+  ])('btn-h-%i sets the height and shows its own bracket drawing', (shown, hidden) => {
+    const css = flat(build([`btn-h-${shown}`]));
+    const selector = selectorFor(`btn-h-${shown}`);
+    expect(css).toContain(`${selector} { --btn-h: ${shown}px;`);
+    expect(css).toMatch(new RegExp(`\\[data-bracket="${shown}"\\] \\{ display: block; \\}`));
+    expect(css).toMatch(new RegExp(`\\[data-bracket="${hidden}"\\] \\{ display: none; \\}`));
+  });
+
+  it('switches per breakpoint (md:btn-h-52 after btn-h-56)', () => {
+    const css = flat(build(['btn-h-56', 'md:btn-h-52']));
+    expect(css.indexOf('@media (width >= 48rem)')).toBeGreaterThan(css.indexOf('--btn-h: 56px'));
+  });
+});
+
 describe('shape utilities (Buttons board)', () => {
   it.each([14, 16])('clip-notch-%i cuts the top-right and bottom-left corners', (size) => {
     const rule = ruleFor(`clip-notch-${size}`);
@@ -41,10 +59,11 @@ describe('shape utilities (Buttons board)', () => {
 });
 
 describe('pattern utilities', () => {
-  it('grid-bg: 7% fg-subtle lines, 40px cells, 48px from md up', () => {
+  it('grid-bg: 7% fg-subtle lines (as an 8-bit alpha, like the boards), 40px cells, 48px from md up', () => {
     const rule = ruleFor('grid-bg');
+    const line = 'rgb(from var(--color-fg-subtle) r g b / calc(18 / 255))';
     expect(rule).toContain(
-      'linear-gradient(color-mix(in oklab, var(--color-fg-subtle) 7%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklab, var(--color-fg-subtle) 7%, transparent) 1px, transparent 1px)',
+      `linear-gradient(${line} 1px, transparent 1px), linear-gradient(90deg, ${line} 1px, transparent 1px)`,
     );
     expect(rule).toContain('background-size: var(--grid-cell-mobile) var(--grid-cell-mobile);');
     expect(rule).toMatch(

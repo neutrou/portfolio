@@ -54,6 +54,15 @@ export const en = {
     live: 'Live site',
     source: 'Source',
   },
+  /** The Home hero. `[[…]]` marks the accent words. */
+  home: {
+    kicker: 'Fullstack software engineer',
+    headline: 'Your problem is my [[next project]].',
+    intro:
+      "I'm Victor, a fullstack engineer. From the first conversation to the final deployment, I design and build the whole product, and keep you in the loop along the way.",
+    work: 'See my work',
+    talk: "Let's talk",
+  },
 };
 
 /** Same keys as `en`, any string values. */

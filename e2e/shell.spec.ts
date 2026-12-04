@@ -99,11 +99,16 @@ test.describe('footer', () => {
   });
 
   for (const path of ['/en', '/en/projects', '/en/about']) {
-    test(`${path}: sits at the bottom of the viewport on a short page`, async ({ page }) => {
+    test(`${path}: ends the page, at the bottom of the viewport when the page is short`, async ({
+      page,
+    }) => {
       await page.goto(path);
-      const box = await footer(page).boundingBox();
-      const viewport = page.viewportSize();
-      expect(Math.round((box?.y ?? 0) + (box?.height ?? 0))).toBe(viewport?.height);
+      const { bottom, page: pageHeight } = await footer(page).evaluate((el) => ({
+        bottom: el.getBoundingClientRect().bottom + window.scrollY,
+        page: document.documentElement.scrollHeight,
+      }));
+      expect(Math.round(bottom)).toBe(pageHeight);
+      expect(pageHeight).toBeGreaterThanOrEqual(page.viewportSize()?.height ?? 0);
     });
   }
 });

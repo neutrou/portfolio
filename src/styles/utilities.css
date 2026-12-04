@@ -43,11 +43,18 @@
   );
 }
 
-/* Blueprint grid: 40px cells on mobile, 48px from md up. */
+/*
+ * Blueprint grid: 40px cells on mobile, 48px from md up. Lines are fg-subtle
+ * at the boards' .07, stored like the browser stores it: 8 bits (18/255).
+ */
 @utility grid-bg {
   background-image:
-    linear-gradient(--theme(--color-fg-subtle / 7%) 1px, transparent 1px),
-    linear-gradient(90deg, --theme(--color-fg-subtle / 7%) 1px, transparent 1px);
+    linear-gradient(rgb(from var(--color-fg-subtle) r g b / calc(18 / 255)) 1px, transparent 1px),
+    linear-gradient(
+      90deg,
+      rgb(from var(--color-fg-subtle) r g b / calc(18 / 255)) 1px,
+      transparent 1px
+    );
   background-size: --theme(--grid-cell-mobile) --theme(--grid-cell-mobile);
 
   @variant md {
@@ -111,5 +118,33 @@
   [class*="animate-"] {
     /* biome-ignore lint/complexity/noImportantStyles: must beat every animate-* utility and variant, whatever its layer or specificity */
     animation: none !important;
+  }
+}
+
+/*
+ * Secondary button heights from the design: set the height and show the
+ * brackets drawn for it (button.tsx). Per breakpoint: "btn-h-56 md:btn-h-52".
+ */
+@utility btn-h-52 {
+  --btn-h: 52px;
+
+  & [data-bracket="52"] {
+    display: block;
+  }
+
+  & [data-bracket="56"] {
+    display: none;
+  }
+}
+
+@utility btn-h-56 {
+  --btn-h: 56px;
+
+  & [data-bracket="52"] {
+    display: none;
+  }
+
+  & [data-bracket="56"] {
+    display: block;
   }
 }

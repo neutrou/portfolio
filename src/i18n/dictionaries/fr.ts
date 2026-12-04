@@ -42,4 +42,12 @@ export const fr = {
     live: 'Site en ligne',
     source: 'Code source',
   },
+  home: {
+    kicker: 'Ingénieur logiciel fullstack',
+    headline: 'Votre problème est mon [[prochain projet]].',
+    intro:
+      'Je suis Victor, ingénieur fullstack. De la première conversation au déploiement final, je conçois et développe tout le produit, en vous tenant informé à chaque étape.',
+    work: 'Voir mes projets',
+    talk: 'Parlons-en',
+  },
 } satisfies Dictionary;
