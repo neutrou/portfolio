@@ -10,10 +10,36 @@ export const fr = {
   },
   language: {
     label: 'Langue',
-    // Non-breaking space before the colon (French typography).
-    button: 'Langue\u00a0: Français',
+    button: 'Langue : Français',
   },
   footer: {
     email: 'E-mail',
+  },
+  availability: {
+    open: {
+      title: 'Ouvert aux missions',
+      status: 'Disponible',
+      where: 'Lieu',
+      from: 'Début',
+      languages: 'Langues',
+    },
+    booked: {
+      title: 'Agenda complet',
+      status: 'Complet',
+      message: 'Écrivez-moi quand même, nous verrons comment je peux vous aider.',
+      nextOpening: 'Prochaine disponibilité',
+      replyWithin: 'Réponse sous',
+    },
+  },
+  projects: {
+    categories: {
+      'web-app': 'Application web',
+      interface: 'Interface',
+      'open-source': 'Open source',
+    },
+    screenshotPlaceholder: "[Capture d'écran]",
+    stack: 'Technologies',
+    live: 'Site en ligne',
+    source: 'Code source',
   },
 } satisfies Dictionary;

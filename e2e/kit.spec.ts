@@ -178,3 +178,153 @@ test.describe('scan hud', () => {
     await expect(page.locator('#scan-hud')).toContainText(expected ?? 'UTC');
   });
 });
+
+test.describe('availability', () => {
+  const SIGNAL = 'rgb(45, 226, 230)';
+  const ACCENT = 'rgb(245, 229, 10)';
+  const chip = (page: import('@playwright/test').Page, status: 'open' | 'booked') =>
+    page.getByTestId(`availability-chip-${status}`).getByRole('link');
+  const card = (page: import('@playwright/test').Page, status: 'open' | 'booked') =>
+    page.getByTestId(`availability-card-${status}`);
+
+  test.describe('chip hover', () => {
+    test.skip(({ isMobile }) => isMobile, 'Hover is mouse only');
+
+    test('brightens the fill and border, the text keeps its color', async ({ page }) => {
+      for (const [status, color] of [
+        ['open', SIGNAL],
+        ['booked', ACCENT],
+      ] as const) {
+        const link = chip(page, status);
+        const idle = await link.evaluate((element) => {
+          const style = getComputedStyle(element);
+          return [style.backgroundColor, style.borderColor];
+        });
+        await link.hover();
+        await expect(link).toHaveCSS('color', color);
+        await expect
+          .poll(() =>
+            link.evaluate((element) => {
+              const style = getComputedStyle(element);
+              return [style.backgroundColor, style.borderColor];
+            }),
+          )
+          .not.toEqual(idle);
+      }
+    });
+  });
+
+  test('chip focus ring: signal when open, accent when booked', async ({ page }) => {
+    for (const [status, color] of [
+      ['open', SIGNAL],
+      ['booked', ACCENT],
+    ] as const) {
+      const link = chip(page, status);
+      await link.focus();
+      await page.keyboard.press('Shift+Tab');
+      await page.keyboard.press('Tab');
+      await expect(link).toBeFocused();
+      await expect(link).toHaveCSS('outline', `2px solid ${color}`);
+      await expect(link).toHaveCSS('outline-offset', '4px');
+    }
+  });
+
+  test('open card: label/value rows on mobile, three columns from md', async ({
+    page,
+    isMobile,
+  }) => {
+    const rows = card(page, 'open').locator('dl > div');
+    await expect(rows).toHaveCount(3);
+    const boxes = await rows.evaluateAll((elements) =>
+      elements.map((row) => {
+        const term = row.querySelector('dt')?.getBoundingClientRect();
+        const value = row.querySelector('dd')?.getBoundingClientRect();
+        return {
+          termTop: term?.top,
+          termBottom: term?.bottom,
+          valueTop: value?.top,
+          rowTop: row.getBoundingClientRect().top,
+        };
+      }),
+    );
+    const [first, second] = boxes;
+    if (isMobile) {
+      // Label and value on one line; rows stacked.
+      for (const box of boxes) expect(box.valueTop).toBe(box.termTop);
+      expect(second?.rowTop).toBeGreaterThan(first?.rowTop ?? 0);
+    } else {
+      // Value under its label; columns side by side.
+      for (const box of boxes) expect(box.valueTop).toBeGreaterThan(box.termBottom ?? 0);
+      expect(second?.rowTop).toBe(first?.rowTop);
+    }
+  });
+
+  test('booked card: two columns at every size', async ({ page }) => {
+    const rows = card(page, 'booked').locator('dl > div');
+    await expect(rows).toHaveCount(2);
+    const tops = await rows.evaluateAll((elements) =>
+      elements.map((row) => row.getBoundingClientRect().top),
+    );
+    expect(tops[1]).toBe(tops[0]);
+  });
+
+  test('reduced motion stops the pulsing dots', async ({ page }) => {
+    const dots = page.locator('#availability .animate-pulse-ring');
+    await expect(dots).toHaveCount(2);
+    for (const dot of await dots.all()) {
+      await expect(dot).toHaveCSS('animation-name', 'pulse-ring');
+    }
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const dot of await dots.all()) {
+      await expect(dot).toHaveCSS('animation-name', 'none');
+    }
+  });
+});
+
+test.describe('project card', () => {
+  const LINE = 'rgb(42, 46, 61)';
+  const LINE_STRONG = 'rgb(74, 80, 104)';
+  const card = (page: import('@playwright/test').Page, slug: string) =>
+    page.getByTestId(slug).getByRole('article');
+
+  test.describe('hover', () => {
+    test.skip(({ isMobile }) => isMobile, 'Desktop board only, mouse only');
+
+    test('lifts the card 3px and brightens its border', async ({ page }) => {
+      const article = card(page, 'kit-both-links');
+      await expect(article).toHaveCSS('border-top-color', LINE);
+      await article.hover();
+      await expect(article).toHaveCSS('border-top-color', LINE_STRONG);
+      // Tailwind's translate utilities set the `translate` property.
+      await expect(article).toHaveCSS('translate', '0px -3px');
+      await expect(article).toHaveCSS('transition-property', 'border-color, translate');
+    });
+
+    test('reduced motion: the border still brightens, the card does not move', async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      const article = card(page, 'kit-both-links');
+      await article.hover();
+      await expect(article).toHaveCSS('border-top-color', LINE_STRONG);
+      await expect(article).toHaveCSS('translate', 'none');
+    });
+  });
+
+  test('links: 44px text links on desktop, 50px bordered buttons on mobile', async ({
+    page,
+    isMobile,
+  }) => {
+    const links = card(page, 'kit-both-links').getByRole('link');
+    await expect(links).toHaveCount(2);
+    for (const link of await links.all()) {
+      const box = await link.boundingBox();
+      // Mobile: 48px plus the 1px borders, as the content-box board renders it.
+      expect(box?.height).toBe(isMobile ? 50 : 44);
+      await expect(link).toHaveCSS('border-top-width', isMobile ? '1px' : '0px');
+    }
+  });
+
+  test('a project without links has no link row', async ({ page }) => {
+    await expect(card(page, 'kit-no-links').getByRole('link')).toHaveCount(0);
+    await expect(card(page, 'kit-live-only').getByRole('link')).toHaveCount(1);
+  });
+});

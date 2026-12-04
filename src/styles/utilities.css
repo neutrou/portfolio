@@ -55,11 +55,15 @@
   }
 }
 
-/* Diagonal hatching of screenshot placeholders. */
+/*
+ * Diagonal hatching of screenshot placeholders: fg-subtle at the boards' 6%.
+ * The boards' stripe has alpha .06, which the browser stores as 8 bits
+ * (15/255); `/ 6%` would keep the exact 0.06 and land 1 unit off the boards.
+ */
 @utility hatch {
   background-image: repeating-linear-gradient(
     135deg,
-    --theme(--color-fg-subtle / 6%) 0 2px,
+    rgb(from var(--color-fg-subtle) r g b / calc(15 / 255)) 0 2px,
     transparent 2px 14px
   );
 }

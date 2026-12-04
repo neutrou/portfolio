@@ -21,6 +21,39 @@ export const en = {
   footer: {
     email: 'Email',
   },
+  /** The hero chip and the contact card; the values come from config/site.ts. */
+  availability: {
+    open: {
+      /** Chip label and card heading. */
+      title: 'Open to work',
+      status: 'Available',
+      where: 'Where',
+      from: 'From',
+      languages: 'Languages',
+    },
+    booked: {
+      /** Chip label and card heading. */
+      title: 'Currently booked',
+      status: 'Booked',
+      message: "Reach out anyway, we'll figure out how I can help.",
+      nextOpening: 'Next opening',
+      replyWithin: 'Reply within',
+    },
+  },
+  /** Project cards. */
+  projects: {
+    categories: {
+      'web-app': 'Web app',
+      interface: 'Interface',
+      'open-source': 'Open source',
+    },
+    /** Shown where a project has no screenshot yet. */
+    screenshotPlaceholder: '[Screenshot]',
+    /** Accessible name of the technology list. */
+    stack: 'Tech stack',
+    live: 'Live site',
+    source: 'Source',
+  },
 };
 
 /** Same keys as `en`, any string values. */

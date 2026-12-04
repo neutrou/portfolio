@@ -6,6 +6,7 @@ import {
   DIAGONAL_CORNERS,
 } from '@/components/ui/corner-brackets';
 import { Eyebrow } from '@/components/ui/eyebrow';
+import { Highlight } from '@/components/ui/highlight';
 import {
   ArrowDownIcon,
   ArrowRightIcon,
@@ -160,6 +161,19 @@ export function PrimitivesSection() {
             <KitCaption name="variant='category'" detail="on the project screenshot" />
           </div>
         </div>
+      </KitGroup>
+
+      <KitGroup title="Highlight">
+        <p className="text-fg-muted text-15 max-w-xl leading-[1.6]">
+          <Highlight
+            text="Everything from [[web apps]] to [[low-level]] work, like rewriting malloc."
+            className="whitespace-nowrap"
+          />
+        </p>
+        <KitCaption
+          name="<Highlight text='… [[web apps]] …' />"
+          detail="[[…]] markup from content, accent color; className per use (nowrap here)"
+        />
       </KitGroup>
 
       <KitGroup title="Icons">

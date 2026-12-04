@@ -52,9 +52,9 @@ describe('pattern utilities', () => {
     );
   });
 
-  it('hatch: 135deg, 2px fg-subtle stripes at 6% every 14px', () => {
+  it('hatch: 135deg, 2px fg-subtle stripes at 6% (as an 8-bit alpha, like the boards) every 14px', () => {
     expect(ruleFor('hatch')).toContain(
-      'repeating-linear-gradient(135deg, color-mix(in oklab, var(--color-fg-subtle) 6%, transparent) 0 2px, transparent 2px 14px)',
+      'repeating-linear-gradient(135deg, rgb(from var(--color-fg-subtle) r g b / calc(15 / 255)) 0 2px, transparent 2px 14px)',
     );
   });
 });

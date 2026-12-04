@@ -1,11 +1,13 @@
 import type { Locale } from '@/i18n/config';
 import { cx } from '@/lib/cx';
+import { AvailabilitySection } from './availability-section';
 import { ButtonSection } from './button-section';
 import { KitCaption, KitGroup, KitSection } from './kit-section';
 import { animations, colorGroups, fontFamilies, textSizes, trackings } from './kit-tokens';
 import { LocaleSwitcherSection } from './locale-switcher-section';
 import { MotionPreview } from './motion-preview';
 import { PrimitivesSection } from './primitives-section';
+import { ProjectCardSection } from './project-card-section';
 import { ScanHudSection } from './scan-hud-section';
 
 const SECTIONS = [
@@ -18,10 +20,12 @@ const SECTIONS = [
   { id: 'primitives', title: 'Primitives' },
   { id: 'scan-hud', title: 'ScanHud' },
   { id: 'locale-switcher', title: 'Language switcher' },
+  { id: 'availability', title: 'Availability' },
+  { id: 'project-card', title: 'Project card' },
 ] as const;
 
 /** Exercises every glyph family the site needs, French included. */
-const SAMPLE = 'Victor Algranti · Àéèêç œ « » 0123';
+const SAMPLE = 'Victor Algranti · Àéèêç œ 0123';
 
 export function KitPage({ locale }: { locale: Locale }) {
   return (
@@ -53,6 +57,8 @@ export function KitPage({ locale }: { locale: Locale }) {
       <PrimitivesSection />
       <ScanHudSection />
       <LocaleSwitcherSection locale={locale} />
+      <AvailabilitySection locale={locale} />
+      <ProjectCardSection locale={locale} />
     </main>
   );
 }
