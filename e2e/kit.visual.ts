@@ -27,4 +27,12 @@ test.describe('mobile', () => {
     await page.evaluate(() => document.fonts.ready);
     await expect(page.locator('#availability')).toHaveScreenshot('availability-mobile.png');
   });
+
+  for (const slug of ['kit-both-links', 'kit-live-only', 'kit-no-links']) {
+    test(`project card: ${slug}`, async ({ page }) => {
+      await page.goto('/en/kit');
+      await page.evaluate(() => document.fonts.ready);
+      await expect(page.getByTestId(slug)).toHaveScreenshot(`project-card-${slug}-mobile.png`);
+    });
+  }
 });

@@ -31,4 +31,15 @@ export const fr = {
       replyWithin: 'Réponse sous',
     },
   },
+  projects: {
+    categories: {
+      'web-app': 'Application web',
+      interface: 'Interface',
+      'open-source': 'Open source',
+    },
+    screenshotPlaceholder: "[Capture d'écran]",
+    stack: 'Technologies',
+    live: 'Site en ligne',
+    source: 'Code source',
+  },
 } satisfies Dictionary;

@@ -22,7 +22,8 @@ const isAllowed = (path: string) =>
   ALLOWED.has(path) || /\.test\.tsx?$/.test(path) || /(^|\/)opengraph-image\.tsx$/.test(path);
 
 const HEX = /(?<![\w&])#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})(?![\w-])/gi;
-const COLOR_FUNCTION = /\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(/gi;
+/* A color function, unless it derives from a token (`rgb(from var(--color-…) …)`). */
+const COLOR_FUNCTION = /\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\((?!\s*from\s+var\(--color-)/gi;
 
 function findRawColors(source: string): string[] {
   return [...source.matchAll(HEX), ...source.matchAll(COLOR_FUNCTION)].map(([match]) => match);
@@ -42,6 +43,7 @@ describe('findRawColors', () => {
     ['border-color: #2a2e3d80;', ['#2a2e3d80']],
     ['background: rgba(10, 11, 16, 0.88);', ['rgba(']],
     ['color: oklch(0.9 0.2 100);', ['oklch(']],
+    ['color: rgb(from #fff r g b / 50%);', ['#fff', 'rgb(']],
   ])('flags %s', (source, expected) => {
     expect(findRawColors(source)).toEqual(expected);
   });
@@ -52,6 +54,7 @@ describe('findRawColors', () => {
     'it&#039;s',
     'className="bg-accent border-signal/45"',
     'const label = format(date);',
+    'color: rgb(from var(--color-fg-subtle) r g b / 50%);',
   ])('ignores %s', (source) => {
     expect(findRawColors(source)).toEqual([]);
   });

@@ -280,3 +280,51 @@ test.describe('availability', () => {
     }
   });
 });
+
+test.describe('project card', () => {
+  const LINE = 'rgb(42, 46, 61)';
+  const LINE_STRONG = 'rgb(74, 80, 104)';
+  const card = (page: import('@playwright/test').Page, slug: string) =>
+    page.getByTestId(slug).getByRole('article');
+
+  test.describe('hover', () => {
+    test.skip(({ isMobile }) => isMobile, 'Desktop board only, mouse only');
+
+    test('lifts the card 3px and brightens its border', async ({ page }) => {
+      const article = card(page, 'kit-both-links');
+      await expect(article).toHaveCSS('border-top-color', LINE);
+      await article.hover();
+      await expect(article).toHaveCSS('border-top-color', LINE_STRONG);
+      // Tailwind's translate utilities set the `translate` property.
+      await expect(article).toHaveCSS('translate', '0px -3px');
+      await expect(article).toHaveCSS('transition-property', 'border-color, translate');
+    });
+
+    test('reduced motion: the border still brightens, the card does not move', async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      const article = card(page, 'kit-both-links');
+      await article.hover();
+      await expect(article).toHaveCSS('border-top-color', LINE_STRONG);
+      await expect(article).toHaveCSS('translate', 'none');
+    });
+  });
+
+  test('links: 44px text links on desktop, 50px bordered buttons on mobile', async ({
+    page,
+    isMobile,
+  }) => {
+    const links = card(page, 'kit-both-links').getByRole('link');
+    await expect(links).toHaveCount(2);
+    for (const link of await links.all()) {
+      const box = await link.boundingBox();
+      // Mobile: 48px plus the 1px borders, as the content-box board renders it.
+      expect(box?.height).toBe(isMobile ? 50 : 44);
+      await expect(link).toHaveCSS('border-top-width', isMobile ? '1px' : '0px');
+    }
+  });
+
+  test('a project without links has no link row', async ({ page }) => {
+    await expect(card(page, 'kit-no-links').getByRole('link')).toHaveCount(0);
+    await expect(card(page, 'kit-live-only').getByRole('link')).toHaveCount(1);
+  });
+});

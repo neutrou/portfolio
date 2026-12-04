@@ -7,6 +7,7 @@ import { animations, colorGroups, fontFamilies, textSizes, trackings } from './k
 import { LocaleSwitcherSection } from './locale-switcher-section';
 import { MotionPreview } from './motion-preview';
 import { PrimitivesSection } from './primitives-section';
+import { ProjectCardSection } from './project-card-section';
 import { ScanHudSection } from './scan-hud-section';
 
 const SECTIONS = [
@@ -20,6 +21,7 @@ const SECTIONS = [
   { id: 'scan-hud', title: 'ScanHud' },
   { id: 'locale-switcher', title: 'Language switcher' },
   { id: 'availability', title: 'Availability' },
+  { id: 'project-card', title: 'Project card' },
 ] as const;
 
 /** Exercises every glyph family the site needs, French included. */
@@ -56,6 +58,7 @@ export function KitPage({ locale }: { locale: Locale }) {
       <ScanHudSection />
       <LocaleSwitcherSection locale={locale} />
       <AvailabilitySection locale={locale} />
+      <ProjectCardSection locale={locale} />
     </main>
   );
 }

@@ -40,6 +40,20 @@ export const en = {
       replyWithin: 'Reply within',
     },
   },
+  /** Project cards. */
+  projects: {
+    categories: {
+      'web-app': 'Web app',
+      interface: 'Interface',
+      'open-source': 'Open source',
+    },
+    /** Shown where a project has no screenshot yet. */
+    screenshotPlaceholder: '[Screenshot]',
+    /** Accessible name of the technology list. */
+    stack: 'Tech stack',
+    live: 'Live site',
+    source: 'Source',
+  },
 };
 
 /** Same keys as `en`, any string values. */
