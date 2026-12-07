@@ -64,7 +64,9 @@ for (const locale of ['en', 'fr'] as const) {
     await expect(main(page).getByRole('heading', { level: 1 })).toHaveText(t.title);
     await expect(main(page).getByText(t.kicker, { exact: true })).toBeVisible();
     // No intro sentence: the title block holds the kicker and the title only.
-    await expect(main(page).locator(':scope > div').first().locator('p')).toHaveCount(0);
+    await expect(
+      main(page).locator(':scope > div').first().locator('p:not([role="status"])'),
+    ).toHaveCount(0);
 
     if (isMobile) {
       const cards = main(page).getByRole('article');
@@ -351,4 +353,126 @@ test('screenshot areas are sized by the layout, not by the images (no layout shi
   await page.goto('/en/projects');
   await page.waitForLoadState('networkidle');
   expect(await boxes()).toEqual(blocked);
+});
+
+test.describe('filter', () => {
+  const chips = (page: Page) =>
+    page.getByRole('group', { name: /Filter projects|Filtrer les projets/ });
+  const chip = (page: Page, name: string) => chips(page).getByRole('button', { name, exact: true });
+  const status = (page: Page) => main(page).getByRole('status');
+  /** The visible empty line (the list's on desktop, the cards' below). */
+  const emptyLine = (page: Page, text: string) =>
+    main(page).locator('p:not([role="status"])', { hasText: text }).filter({ visible: true });
+  const SIGNAL_BG = 'rgb(45, 226, 230)';
+  const LINE = 'rgb(42, 46, 61)';
+
+  test('chips: All pressed by default, the boards sizes and colors per breakpoint', async ({
+    page,
+    isMobile,
+  }) => {
+    await page.goto('/en/projects');
+    await expect(chips(page).getByRole('button')).toHaveText([
+      'All',
+      'In production',
+      'From scratch',
+    ]);
+    const all = chip(page, 'All');
+    await expect(all).toHaveAttribute('aria-pressed', 'true');
+    await expect(all).toHaveCSS('background-color', SIGNAL_BG);
+    await expect(all).toHaveCSS('color', 'rgb(10, 11, 16)');
+    const other = chip(page, 'From scratch');
+    await expect(other).toHaveAttribute('aria-pressed', 'false');
+    await expect(other).toHaveCSS('border-color', LINE);
+    await expect(other).toHaveCSS('color', 'rgb(180, 185, 199)');
+    expect((await box(other)).height).toBe(44);
+    if (isMobile) {
+      await expect(other).toHaveCSS('font-size', '11px');
+      await expect(other).toHaveCSS('padding-left', '8px');
+      const [a, c] = [await box(all), await box(other)];
+      expect(a.x).toBe(16);
+      expect(c.x + c.width).toBe(374); // the chips share the width
+    } else {
+      await expect(other).toHaveCSS('font-size', '12px');
+      await expect(other).toHaveCSS('padding-left', '18px');
+      // In the title row, pushed right.
+      expect(Math.round((await box(other)).x + (await box(other)).width)).toBe(1328);
+      await other.hover();
+      await expect(other).toHaveCSS('border-color', FG_SUBTLE);
+    }
+  });
+
+  test('filtering: the URL, the list, "All" restores, a refresh keeps it', async ({
+    page,
+    isMobile,
+  }) => {
+    await page.goto('/en/projects');
+    const projects = isMobile
+      ? main(page).getByRole('article').getByRole('heading', { level: 2 })
+      : tabs(page).locator('span:nth-child(2)');
+
+    await chip(page, 'From scratch').click();
+    await expect(page).toHaveURL('/en/projects?context=scratch');
+    await expect(chip(page, 'From scratch')).toHaveAttribute('aria-pressed', 'true');
+    await expect(chip(page, 'All')).toHaveAttribute('aria-pressed', 'false');
+    await expect(projects).toHaveCount(0);
+    await expect(emptyLine(page, 'No projects here yet')).toBeVisible();
+    await expect(status(page)).toHaveText('No projects here yet');
+    await expect(preview(page)).toHaveCount(0);
+
+    await page.reload();
+    await expect(chip(page, 'From scratch')).toHaveAttribute('aria-pressed', 'true');
+    await expect(emptyLine(page, 'No projects here yet')).toBeVisible();
+
+    await chip(page, 'In production').click();
+    await expect(page).toHaveURL('/en/projects?context=production');
+    await expect(projects).toHaveCount(2);
+    await expect(status(page)).toHaveText('2 projects');
+
+    await chip(page, 'All').click();
+    await expect(page).toHaveURL('/en/projects');
+    await expect(projects).toHaveCount(2);
+  });
+
+  test('the empty line: one row-height line, mono, uppercase, subtle; no WCAG A/AA violations', async ({
+    page,
+    makeAxeBuilder,
+  }) => {
+    await page.goto('/en/projects?context=scratch');
+    const line = emptyLine(page, 'No projects here yet');
+    await expect(line).toBeVisible();
+    expect((await box(line)).height).toBe(76);
+    await expect(line).toHaveCSS('font-size', '12px');
+    await expect(line).toHaveCSS('text-transform', 'uppercase');
+    await expect(line).toHaveCSS('color', FG_SUBTLE);
+    const results = await makeAxeBuilder().analyze();
+    expect(results.violations).toEqual([]);
+  });
+
+  test('the filter survives a language switch', async ({ page, isMobile }) => {
+    await page.goto('/en/projects');
+    await chip(page, 'From scratch').click();
+    if (isMobile) {
+      await page.getByRole('button', { name: 'Language: English' }).click();
+      await page.getByRole('menuitemradio', { name: /Français/ }).click();
+    } else {
+      await page
+        .getByRole('group', { name: 'Language' })
+        .getByRole('link', { name: 'FR Français' })
+        .click();
+    }
+    await expect(page).toHaveURL('/fr/projects?context=scratch');
+    await expect(chip(page, 'De zéro')).toHaveAttribute('aria-pressed', 'true');
+    await expect(emptyLine(page, "Aucun projet pour l'instant")).toBeVisible();
+  });
+
+  test('picking a filter selects its first project', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'no selection on mobile');
+    await page.goto('/en/projects');
+    await tabs(page).nth(1).click();
+    await expect(page).toHaveURL('/en/projects?project=portfolio');
+    await chip(page, 'In production').click();
+    await expect(page).toHaveURL('/en/projects?context=production');
+    await expect(tabs(page).nth(0)).toHaveAttribute('aria-selected', 'true');
+    await expect(preview(page).getByRole('heading')).toHaveText('Digital Transformatioun');
+  });
 });

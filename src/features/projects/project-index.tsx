@@ -7,11 +7,12 @@ import {
   useLayoutEffect,
   useRef,
   useState,
-  useSyncExternalStore,
 } from 'react';
 import { cx } from '@/lib/cx';
 import { ProjectDetails } from './project-details';
 import type { ProjectView } from './project-view';
+import { ProjectsEmpty } from './projects-empty';
+import { filterProjects, replaceQuery, useContextFilter, useSelectedSlug } from './projects-query';
 
 /*
  * The Projects list and preview, from the Projects board ("index +
@@ -24,13 +25,11 @@ import type { ProjectView } from './project-view';
  * put while the mouse moves over the list). Roving tabindex: the list is one
  * Tab stop; Up/Down move between rows and wrap, Home/End jump to the ends.
  *
- * The selection is kept in the URL (`?project=<slug>`, replaced in place, no
- * history entry): it survives a language switch (the switcher keeps the
- * query), a refresh and a shared link. Read while rendering, so the page a
- * language switch lands on shows the right row from its first frame (read in
- * an effect instead, the first row would show selected for a frame, then its
- * colors would cross-fade). The pre-built HTML knows no URL: it shows the
- * first project until hydration. An unknown slug is ignored.
+ * The filter and the selection are in the URL (projects-query.ts): they
+ * survive a language switch, a refresh and a shared link. A selection that
+ * isn't in the filtered list (or an unknown slug) falls back to its first
+ * project. No project matching the filter: a line instead of the list and the
+ * preview.
  *
  * Rows never wrap: the list is at least as wide as its widest row.
  *
@@ -44,14 +43,6 @@ import type { ProjectView } from './project-view';
 /* The preview's screenshot width: at most 58% of the page. */
 const IMAGE_SIZES = '(min-width: 1344px) 743px, 58vw';
 
-/** The URL query parameter holding the selected project's slug. */
-const PARAM = 'project';
-
-/** The slug in the URL. Read once: later selections are component state. */
-const noSubscription = () => () => {};
-const slugInUrl = () => new URLSearchParams(window.location.search).get(PARAM);
-const noSlugOnServer = () => null;
-
 /** Room below the list's visible part, as the board checks it. */
 const hasMoreBelow = (list: HTMLElement) =>
   list.scrollHeight - list.scrollTop - list.clientHeight > 2;
@@ -60,20 +51,21 @@ type ProjectIndexProps = {
   projects: ProjectView[];
   /** Accessible name of the list. */
   label: string;
+  /** Shown when no project matches the filter. */
+  emptyLabel: string;
 };
 
-export function ProjectIndex({ projects, label }: ProjectIndexProps) {
-  const urlSlug = useSyncExternalStore(noSubscription, slugInUrl, noSlugOnServer);
-  const [picked, setPicked] = useState<number>();
-  const active =
-    picked ??
-    Math.max(
-      0,
-      projects.findIndex((project) => project.slug === urlSlug),
-    );
+export function ProjectIndex({ projects: all, label, emptyLabel }: ProjectIndexProps) {
+  const context = useContextFilter();
+  const slug = useSelectedSlug();
+  const projects = filterProjects(all, context);
+  const active = Math.max(
+    0,
+    projects.findIndex((project) => project.slug === slug),
+  );
   const [more, setMore] = useState(false);
   const listRef = useRef<HTMLOListElement>(null);
-  const current = projects[Math.min(active, projects.length - 1)];
+  const current = projects[active];
 
   const checkFade = useCallback(() => {
     if (listRef.current) setMore(hasMoreBelow(listRef.current));
@@ -82,10 +74,7 @@ export function ProjectIndex({ projects, label }: ProjectIndexProps) {
   const select = (index: number) => {
     const project = projects[index];
     if (index === active || !project) return;
-    setPicked(index);
-    const url = new URL(window.location.href);
-    url.searchParams.set(PARAM, project.slug);
-    window.history.replaceState(null, '', url);
+    replaceQuery({ project: project.slug });
   };
 
   // After every render, and whenever the window is resized.
@@ -109,13 +98,20 @@ export function ProjectIndex({ projects, label }: ProjectIndexProps) {
     listRef.current?.querySelectorAll<HTMLElement>('[role="tab"]')[next]?.focus();
   };
 
-  if (!current) return null;
   const tabId = (project: ProjectView) => `project-tab-${project.number}`;
+  const layout = 'fit:flex hidden min-h-0 flex-1 gap-20';
+
+  if (!current) {
+    // The line keeps its row height: no stretching.
+    return (
+      <div className={cx(layout, 'items-start')}>
+        <ProjectsEmpty label={emptyLabel} />
+      </div>
+    );
+  }
 
   return (
-    <div
-      className={cx('fit:flex hidden min-h-0 flex-1 items-stretch gap-20 [container-type:size]')}
-    >
+    <div className={cx(layout, 'items-stretch [container-type:size]')}>
       <ol
         ref={listRef}
         // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: the board's tab pattern, an ordered list as the tablist (each <li> is role="presentation"); valid WAI-ARIA
@@ -184,8 +180,13 @@ export function ProjectIndex({ projects, label }: ProjectIndexProps) {
           'relative box-content flex min-h-0 w-[clamp(280px,calc((100cqh-220px)*16/9),58%)] min-w-[280px] flex-[0_1_auto] flex-col self-stretch border border-line bg-surface',
         )}
       >
-        {/* A new key per project: the screenshot fades in on each selection. */}
-        <ProjectDetails key={current.slug} project={current} fadeIn imageSizes={IMAGE_SIZES} />
+        {/* A new key per project and filter: the screenshot fades in on each selection. */}
+        <ProjectDetails
+          key={`${context ?? 'all'}:${current.slug}`}
+          project={current}
+          fadeIn
+          imageSizes={IMAGE_SIZES}
+        />
       </aside>
     </div>
   );

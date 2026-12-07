@@ -26,8 +26,22 @@ for (const locale of ['en', 'fr']) {
     await expect(page).toHaveScreenshot(`projects-${locale}-cards.png`, { fullPage: true });
   });
 
+  test(`projects ${locale}, nothing matching the filter`, async ({ page }) => {
+    await page.goto(`/${locale}/projects?context=scratch`);
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page).toHaveScreenshot(`projects-${locale}-empty.png`);
+  });
+
   test.describe('mobile', () => {
     test.use(MOBILE);
+
+    test(`projects ${locale}, nothing matching the filter`, async ({ page }) => {
+      await page.goto(`/${locale}/projects?context=scratch`);
+      await page.evaluate(() => document.fonts.ready);
+      await expect(page).toHaveScreenshot(`projects-${locale}-empty-mobile.png`, {
+        fullPage: true,
+      });
+    });
 
     test(`projects ${locale}`, async ({ page }) => {
       await page.goto(`/${locale}/projects`);

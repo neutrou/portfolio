@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import { Footer } from '@/components/layout/footer';
 import { Header } from '@/components/layout/header';
 import { projects } from '@/content';
+import { projectContexts } from '@/content/schemas/project-contexts';
 import { ProjectCards } from '@/features/projects/project-cards';
+import { ProjectFilter } from '@/features/projects/project-filter';
 import { ProjectIndex } from '@/features/projects/project-index';
 import { toProjectView } from '@/features/projects/project-view';
 import { ProjectsCta } from '@/features/projects/projects-cta';
@@ -21,6 +23,8 @@ export async function generateMetadata({
 export default async function Projects({ params }: PageProps<'/[locale]/projects'>) {
   const locale = await localeParam(params);
   const views = projects.map((project) => toProjectView(project, locale));
+  const dictionary = getDictionary(locale);
+  const t = dictionary.projectsPage;
 
   return (
     // Wide and tall enough (`fit`): exactly one screen, only the project list
@@ -34,9 +38,21 @@ export default async function Projects({ params }: PageProps<'/[locale]/projects
         tabIndex={-1}
         className="max-w-page mx-auto flex min-h-0 w-full flex-1 flex-col gap-7 px-4 pt-7 md:gap-5 md:px-8 md:pt-0"
       >
-        <ProjectsTitle locale={locale} />
-        <ProjectIndex projects={views} label={getDictionary(locale).projectsPage.title} />
-        <ProjectCards projects={views} />
+        <ProjectsTitle locale={locale}>
+          <ProjectFilter
+            options={[
+              { value: null, label: t.all },
+              ...projectContexts.map((value) => ({
+                value,
+                label: dictionary.projects.contexts[value],
+              })),
+            ]}
+            contexts={views.map((view) => view.context)}
+            labels={{ group: t.filter, empty: t.empty, count: t.count, countOne: t.countOne }}
+          />
+        </ProjectsTitle>
+        <ProjectIndex projects={views} label={t.title} emptyLabel={t.empty} />
+        <ProjectCards projects={views} emptyLabel={t.empty} />
         <ProjectsCta locale={locale} />
       </main>
       <Footer locale={locale} border={false} compact />

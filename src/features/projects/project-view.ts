@@ -1,5 +1,6 @@
 import type { StaticImageData } from 'next/image';
 import type { Project } from '@/content/schemas/project';
+import type { ProjectContext } from '@/content/schemas/project-contexts';
 import type { Locale } from '@/i18n/config';
 import { getDictionary } from '@/i18n/get-dictionary';
 
@@ -13,6 +14,8 @@ export type ProjectView = {
   number: string;
   title: string;
   category: string;
+  /** What the filter matches. */
+  context: ProjectContext;
   /** "In production · 2026 · Solo" */
   facts: string;
   description: string;
@@ -33,6 +36,7 @@ export function toProjectView(project: Project, locale: Locale): ProjectView {
     number,
     title: project.title[locale],
     category: t.categories[project.category],
+    context: project.context,
     facts: [t.contexts[project.context], project.year, team].join(' · '),
     description: project.description[locale],
     stack: project.stack,

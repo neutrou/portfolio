@@ -2,9 +2,11 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import type { Project } from '@/content/schemas/project';
 import { ProjectCards } from './project-cards';
+import { ProjectFilter } from './project-filter';
 import { ProjectIndex } from './project-index';
 import { toProjectView } from './project-view';
 import { ProjectsCta } from './projects-cta';
+import { filterProjects } from './projects-query';
 import { ProjectsTitle } from './projects-title';
 
 const project = (slug: string, number: number, overrides: Partial<Project> = {}): Project => ({
@@ -56,7 +58,8 @@ describe('ProjectsTitle', () => {
 });
 
 describe('ProjectIndex', () => {
-  const renderIndex = () => render(<ProjectIndex projects={views()} label="Projects" />);
+  const renderIndex = () =>
+    render(<ProjectIndex projects={views()} label="Projects" emptyLabel="Nothing" />);
   const tabs = () => screen.getAllByRole('tab');
   const panel = () => screen.getByRole('tabpanel');
   // Selecting writes to the URL: every test starts from a clean one.
@@ -124,10 +127,10 @@ describe('ProjectIndex', () => {
 
   describe('the selection in the URL', () => {
     it('selecting writes ?project=<slug>, keeping the other parameters', () => {
-      window.history.replaceState(null, '', '/en/projects?context=production#x');
+      window.history.replaceState(null, '', '/en/projects?x=1#x');
       renderIndex();
       fireEvent.click(tabs()[1] as HTMLElement);
-      expect(window.location.search).toBe('?context=production&project=b');
+      expect(window.location.search).toBe('?x=1&project=b');
       expect(window.location.hash).toBe('#x');
     });
 
@@ -142,6 +145,36 @@ describe('ProjectIndex', () => {
       window.history.replaceState(null, '', '/en/projects?project=nope');
       renderIndex();
       expect(tabs()[0]).toHaveAttribute('aria-selected', 'true');
+    });
+
+    it('?context= filters the list; the selection falls back to its first project', () => {
+      window.history.replaceState(null, '', '/en/projects?context=production&project=b');
+      renderIndex();
+      expect(tabs().map((tab) => tab.id)).toEqual(['project-tab-01', 'project-tab-03']);
+      expect(tabs()[0]).toHaveAttribute('aria-selected', 'true');
+      fireEvent.click(tabs()[1] as HTMLElement);
+      expect(window.location.search).toBe('?context=production&project=c');
+      expect(panel()).toHaveAttribute('aria-labelledby', 'project-tab-03');
+    });
+
+    it('an unknown context is no filter', () => {
+      window.history.replaceState(null, '', '/en/projects?context=nope');
+      renderIndex();
+      expect(tabs()).toHaveLength(3);
+    });
+
+    it('no project matching: a line instead of the list and the preview', () => {
+      window.history.replaceState(null, '', '/en/projects?context=scratch');
+      render(
+        <ProjectIndex
+          projects={[views()[0]] as ReturnType<typeof views>}
+          label="Projects"
+          emptyLabel="Nothing"
+        />,
+      );
+      expect(screen.getByText('Nothing')).toBeInTheDocument();
+      expect(screen.queryByRole('tablist')).toBeNull();
+      expect(screen.queryByRole('tabpanel')).toBeNull();
     });
 
     it('nothing is written until the selection changes', () => {
@@ -161,9 +194,100 @@ describe('ProjectIndex', () => {
   });
 });
 
+describe('ProjectFilter', () => {
+  afterEach(() => window.history.replaceState(null, '', '/'));
+
+  const renderFilter = () =>
+    render(
+      <ProjectFilter
+        options={[
+          { value: null, label: 'All' },
+          { value: 'production', label: 'In production' },
+          { value: 'scratch', label: 'From scratch' },
+        ]}
+        contexts={['production', 'scratch', 'production']}
+        labels={{
+          group: 'Filter projects',
+          empty: 'No projects here yet',
+          count: '{count} projects',
+          countOne: '1 project',
+        }}
+      />,
+    );
+  const chip = (name: string) => screen.getByRole('button', { name });
+
+  it('a named group of toggle chips, "All" pressed with no filter', () => {
+    renderFilter();
+    expect(screen.getByRole('group', { name: 'Filter projects' })).toBeInTheDocument();
+    expect(screen.getAllByRole('button').map((b) => b.getAttribute('aria-pressed'))).toEqual([
+      'true',
+      'false',
+      'false',
+    ]);
+    expect(screen.getByRole('status')).toHaveTextContent('3 projects');
+  });
+
+  it('picking a chip writes ?context= and drops the selection; "All" removes it', () => {
+    window.history.replaceState(null, '', '/en/projects?project=a#top');
+    renderFilter();
+    fireEvent.click(chip('From scratch'));
+    expect(window.location.search).toBe('?context=scratch');
+    expect(window.location.hash).toBe('#top');
+    expect(chip('From scratch')).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('status')).toHaveTextContent('1 project');
+    fireEvent.click(chip('In production'));
+    expect(screen.getByRole('status')).toHaveTextContent('2 projects');
+    fireEvent.click(chip('All'));
+    expect(window.location.search).toBe('');
+    expect(chip('All')).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('picking the pressed chip changes nothing', () => {
+    window.history.replaceState(null, '', '/en/projects?project=a');
+    renderFilter();
+    fireEvent.click(chip('All'));
+    expect(window.location.search).toBe('?project=a');
+  });
+
+  it('says when nothing matches', () => {
+    render(
+      <ProjectFilter
+        options={[{ value: 'scratch', label: 'From scratch' }]}
+        contexts={['production']}
+        labels={{ group: 'g', empty: 'No projects here yet', count: '{count}', countOne: '1' }}
+      />,
+    );
+    fireEvent.click(chip('From scratch'));
+    expect(screen.getByRole('status')).toHaveTextContent('No projects here yet');
+  });
+});
+
+describe('filterProjects', () => {
+  const list = [{ context: 'production' }, { context: 'scratch' }] as const;
+  it('keeps the matching projects, in order; no filter keeps all', () => {
+    expect(filterProjects(list, 'scratch')).toEqual([{ context: 'scratch' }]);
+    expect(filterProjects(list, null)).toEqual(list);
+  });
+});
+
 describe('ProjectCards', () => {
+  afterEach(() => window.history.replaceState(null, '', '/'));
+
+  it('filtered by ?context=; a line when nothing matches', () => {
+    window.history.replaceState(null, '', '/en/projects?context=scratch');
+    const { rerender } = render(<ProjectCards projects={views()} emptyLabel="Nothing" />);
+    expect(screen.getAllByRole('article').map((card) => card.dataset['anchor'])).toEqual([
+      'project-b',
+    ]);
+    rerender(
+      <ProjectCards projects={[views()[0]] as ReturnType<typeof views>} emptyLabel="Nothing" />,
+    );
+    expect(screen.queryByRole('article')).toBeNull();
+    expect(screen.getByText('Nothing')).toBeInTheDocument();
+  });
+
   it('one card per project, in order, numbered, with its anchor and no links', () => {
-    render(<ProjectCards projects={views('fr')} />);
+    render(<ProjectCards projects={views('fr')} emptyLabel="Rien" />);
     const cards = screen.getAllByRole('article');
     expect(cards.map((card) => card.dataset['anchor'])).toEqual([
       'project-a',

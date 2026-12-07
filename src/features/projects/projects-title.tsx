@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Eyebrow } from '@/components/ui/eyebrow';
 import type { Locale } from '@/i18n/config';
 import { getDictionary } from '@/i18n/get-dictionary';
@@ -9,7 +10,13 @@ import { cx } from '@/lib/cx';
  * Mobile: plain text at the top of the page, the filter below it.
  */
 
-export function ProjectsTitle({ locale }: { locale: Locale }) {
+type ProjectsTitleProps = {
+  locale: Locale;
+  /** The filter (project-filter.tsx). */
+  children?: ReactNode;
+};
+
+export function ProjectsTitle({ locale, children }: ProjectsTitleProps) {
   const t = getDictionary(locale).projectsPage;
 
   return (
@@ -25,6 +32,7 @@ export function ProjectsTitle({ locale }: { locale: Locale }) {
           {t.title}
         </h1>
       </div>
+      {children}
     </div>
   );
 }

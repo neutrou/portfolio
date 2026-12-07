@@ -62,10 +62,19 @@ export const en = {
     /** `{count}`: number of people. */
     team: 'Team of {count}',
   },
-  /** The Projects page: title and the closing call to action. */
+  /** The Projects page: title, filter and the closing call to action. */
   projectsPage: {
     kicker: 'Selected work',
     title: 'Projects',
+    /** Accessible name of the filter chips. */
+    filter: 'Filter projects',
+    /** The chip with no filter; the others are `projects.contexts`. */
+    all: 'All',
+    /** Shown in place of the list when no project matches the filter. */
+    empty: 'No projects here yet',
+    /** Announced to screen readers when the filter changes. `{count}`: 2 or more. */
+    count: '{count} projects',
+    countOne: '1 project',
     ctaTitle: 'Have a project in mind?',
     cta: 'Get in touch',
   },

@@ -1,14 +1,9 @@
 import { z } from 'zod';
 import { checkUnique, localized, slug, staticImage, text } from './fields';
+import { projectContexts } from './project-contexts';
 
 /** Shown as a tag on each project. */
 export const projectCategories = ['web-app', 'interface', 'open-source'] as const;
-
-/**
- * Where a project comes from, the Projects filter: `production` is anything
- * real people use, `scratch` the 42 work. Production projects are listed first.
- */
-export const projectContexts = ['production', 'scratch'] as const;
 
 export const projectSchema = z
   .strictObject({
@@ -52,5 +47,4 @@ export const projectsSchema = z.array(projectSchema).superRefine((projects, ctx)
 });
 
 export type ProjectCategory = (typeof projectCategories)[number];
-export type ProjectContext = (typeof projectContexts)[number];
 export type Project = z.infer<typeof projectSchema>;

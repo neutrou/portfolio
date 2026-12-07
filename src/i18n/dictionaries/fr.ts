@@ -49,6 +49,11 @@ export const fr = {
   projectsPage: {
     kicker: 'Travaux sélectionnés',
     title: 'Projets',
+    filter: 'Filtrer les projets',
+    all: 'Tous',
+    empty: "Aucun projet pour l'instant",
+    count: '{count} projets',
+    countOne: '1 projet',
     ctaTitle: 'Un projet en tête ?',
     cta: 'Me contacter',
   },

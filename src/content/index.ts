@@ -4,7 +4,8 @@ import { processSteps as processInput } from './process';
 import { projects as projectsInput } from './projects';
 import { experienceSchema } from './schemas/experience';
 import { processSchema } from './schemas/process';
-import { projectContexts, projectsSchema } from './schemas/project';
+import { projectsSchema } from './schemas/project';
+import { projectContexts } from './schemas/project-contexts';
 import { toolkitSchema } from './schemas/toolkit';
 import { toolkit as toolkitInput } from './toolkit';
 
