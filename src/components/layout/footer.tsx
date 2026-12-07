@@ -25,9 +25,11 @@ type FooterProps = {
   locale: Locale;
   /** Top border. Home and Projects have none. */
   border?: boolean;
+  /** Desktop padding 20px / 24px instead of 24px / 32px (the one-screen Projects board). */
+  compact?: boolean;
 };
 
-export function Footer({ locale, border = true }: FooterProps) {
+export function Footer({ locale, border = true, compact = false }: FooterProps) {
   const t = getDictionary(locale);
   const links = [
     { href: site.socials.github.url, label: site.socials.github.label },
@@ -38,7 +40,8 @@ export function Footer({ locale, border = true }: FooterProps) {
   return (
     <footer
       className={cx(
-        'relative z-1 mx-auto w-full max-w-page px-4 pt-5 pb-7 md:px-8 md:pt-6 md:pb-8',
+        'relative z-1 mx-auto w-full max-w-page px-4 pt-5 pb-7 md:px-8',
+        compact ? 'md:pt-5 md:pb-6' : 'md:pt-6 md:pb-8',
         border && 'border-line-subtle border-t',
       )}
     >

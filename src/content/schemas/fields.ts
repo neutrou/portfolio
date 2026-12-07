@@ -41,9 +41,6 @@ export const slug = z
   .string()
   .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'expected a lowercase slug (e.g. my-project)');
 
-/** An absolute http(s) link to a real domain. */
-export const webUrl = z.url({ protocol: /^https?$/, hostname: z.regexes.domain });
-
 /** A static image import (`import shot from './shot.png'`), which carries its intrinsic size. */
 export const staticImage = z.custom<StaticImageData>(
   (value) =>

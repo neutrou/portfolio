@@ -30,6 +30,8 @@
 
   --color-fg: #e8e6e3;
   --color-fg-muted: #b4b9c7;
+  /* Project list: an unselected name under the mouse. */
+  --color-fg-hover: #c9cdd8;
   --color-fg-subtle: #9096a8;
   --color-fg-disabled: #7a8094;
   --color-fg-faint: #5a6075;
@@ -51,6 +53,7 @@
   --text-11: 11px;
   --text-12: 12px;
   --text-13: 13px;
+  --text-14: 14px;
   --text-15: 15px;
   --text-16: 16px;
   --text-17: 17px;
@@ -67,6 +70,7 @@
   --text-42: 42px;
   --text-46: 46px;
   --text-48: 48px;
+  --text-56: 56px;
   --text-62: 62px;
 
   /* Letter spacing used by /design, named in hundredths of an em. */
@@ -99,6 +103,7 @@
   --animate-spin-reverse-30: spin-reverse 30s linear infinite;
   --animate-hud-pulse: hud-pulse 2.4s ease-in-out infinite;
   --animate-blink: blink 1.2s steps(2, start) infinite;
+  --animate-shot-in: shot-in 0.18s ease-out;
 
   @keyframes pulse-ring {
     0% {
@@ -109,6 +114,16 @@
     }
     100% {
       box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-signal) 0%, transparent);
+    }
+  }
+
+  /* Project preview screenshot, each time the selection changes. */
+  @keyframes shot-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
     }
   }
 

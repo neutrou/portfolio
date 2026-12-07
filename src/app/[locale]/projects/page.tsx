@@ -1,6 +1,12 @@
 import type { Metadata } from 'next';
 import { Footer } from '@/components/layout/footer';
 import { Header } from '@/components/layout/header';
+import { projects } from '@/content';
+import { ProjectCards } from '@/features/projects/project-cards';
+import { ProjectIndex } from '@/features/projects/project-index';
+import { toProjectView } from '@/features/projects/project-view';
+import { ProjectsCta } from '@/features/projects/projects-cta';
+import { ProjectsTitle } from '@/features/projects/projects-title';
 import { getDictionary } from '@/i18n/get-dictionary';
 import { localeParam } from '@/i18n/locale-param';
 import { buildMetadata } from '@/lib/metadata';
@@ -12,16 +18,28 @@ export async function generateMetadata({
   return buildMetadata({ locale, path: '/projects', title: getDictionary(locale).nav.projects });
 }
 
-/** Placeholder until the Projects page is built. */
 export default async function Projects({ params }: PageProps<'/[locale]/projects'>) {
   const locale = await localeParam(params);
+  const views = projects.map((project) => toProjectView(project, locale));
+
   return (
-    <>
+    // Wide and tall enough (`fit`): exactly one screen, only the project list
+    // scrolls. Otherwise a normal scrolling page. In `fit` the wrapper doesn't
+    // flex: a flexed height is indefinite when Chrome resolves the preview's
+    // container units (`cqh`), which then read 0.
+    <div className="fit:h-screen fit:flex-none fit:overflow-hidden flex flex-1 flex-col">
       <Header locale={locale} current="projects" />
-      <main id="main" tabIndex={-1} className="flex-1">
-        {getDictionary(locale).nav.projects}
+      <main
+        id="main"
+        tabIndex={-1}
+        className="max-w-page mx-auto flex min-h-0 w-full flex-1 flex-col gap-7 px-4 pt-7 md:gap-5 md:px-8 md:pt-0"
+      >
+        <ProjectsTitle locale={locale} />
+        <ProjectIndex projects={views} label={getDictionary(locale).projectsPage.title} />
+        <ProjectCards projects={views} />
+        <ProjectsCta locale={locale} />
       </main>
-      <Footer locale={locale} border={false} />
-    </>
+      <Footer locale={locale} border={false} compact />
+    </div>
   );
 }

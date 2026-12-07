@@ -148,3 +148,30 @@
     display: block;
   }
 }
+
+/*
+ * The Projects one-screen layout (list and preview): wider than 1040px and
+ * taller than 620px. 1040px keeps the longest project row on one line beside a
+ * preview at its 280px minimum (rows never wrap). Otherwise the page shows the
+ * project cards and scrolls. "fit:h-screen".
+ */
+@custom-variant fit (@media (width > 1040px) and (height > 620px));
+
+/* The Projects list's own scrollbar: thin, line-colored thumb. */
+@utility scrollbar-thin-line {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--color-line);
+  }
+}
+
+/* The last 48px fade out (a mask: any opaque color works, only its alpha counts). */
+@utility fade-bottom-48 {
+  mask-image: linear-gradient(to bottom, var(--color-bg) calc(100% - 48px), transparent);
+}

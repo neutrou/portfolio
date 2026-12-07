@@ -31,7 +31,7 @@ test.describe('mobile', () => {
     await expect(page.locator('#availability')).toHaveScreenshot('availability-mobile.png');
   });
 
-  for (const slug of ['kit-both-links', 'kit-live-only', 'kit-no-links']) {
+  for (const slug of ['kit-solo', 'kit-team']) {
     test(`project card: ${slug}`, async ({ page }) => {
       await page.goto('/en/kit');
       await page.evaluate(() => document.fonts.ready);

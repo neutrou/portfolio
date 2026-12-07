@@ -37,10 +37,20 @@ export const fr = {
       interface: 'Interface',
       'open-source': 'Open source',
     },
-    screenshotPlaceholder: "[Capture d'écran]",
+    contexts: {
+      production: 'En production',
+      scratch: 'De zéro',
+    },
+    screenshotPlaceholder: "[Capture d'écran {number}]",
     stack: 'Technologies',
-    live: 'Site en ligne',
-    source: 'Code source',
+    solo: 'Solo',
+    team: 'Équipe de {count}',
+  },
+  projectsPage: {
+    kicker: 'Travaux sélectionnés',
+    title: 'Projets',
+    ctaTitle: 'Un projet en tête ?',
+    cta: 'Me contacter',
   },
   home: {
     kicker: 'Ingénieur logiciel fullstack',

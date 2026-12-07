@@ -40,6 +40,7 @@ export const colorGroups: { title: string; swatches: Swatch[] }[] = [
     swatches: [
       swatch('fg', 'bg-fg'),
       swatch('fg-muted', 'bg-fg-muted'),
+      swatch('fg-hover', 'bg-fg-hover'),
       swatch('fg-subtle', 'bg-fg-subtle'),
       swatch('fg-disabled', 'bg-fg-disabled'),
       swatch('fg-faint', 'bg-fg-faint'),
@@ -98,6 +99,7 @@ export const textSizes = [
   { className: 'text-11', px: 11 },
   { className: 'text-12', px: 12 },
   { className: 'text-13', px: 13 },
+  { className: 'text-14', px: 14 },
   { className: 'text-15', px: 15 },
   { className: 'text-16', px: 16 },
   { className: 'text-17', px: 17 },
@@ -114,6 +116,7 @@ export const textSizes = [
   { className: 'text-42', px: 42 },
   { className: 'text-46', px: 46 },
   { className: 'text-48', px: 48 },
+  { className: 'text-56', px: 56 },
   { className: 'text-62', px: 62 },
 ] as const;
 
@@ -141,4 +144,5 @@ export const animations = [
   { className: 'animate-spin-reverse-30', value: '30s, counter-clockwise', shape: 'square' },
   { className: 'animate-hud-pulse', value: '2.4s, ease-in-out', shape: 'square' },
   { className: 'animate-blink', value: '1.2s, steps(2)', shape: 'glyph' },
+  { className: 'animate-shot-in', value: '0.18s, ease-out, once (fade in)', shape: 'square' },
 ] as const;

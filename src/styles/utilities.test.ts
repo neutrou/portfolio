@@ -107,3 +107,22 @@ describe('global rules', () => {
     expect(css).not.toMatch(/@keyframes spin\b(?!-)/);
   });
 });
+
+describe('Projects list utilities', () => {
+  it('fit: wider than 1040px and taller than 620px', () => {
+    const css = flat(build(['fit:h-screen']));
+    expect(css).toContain('@media (width > 1040px) and (height > 620px)');
+  });
+
+  it('scrollbar-thin-line: thin, line-colored', () => {
+    const rule = ruleFor('scrollbar-thin-line');
+    expect(rule).toContain('scrollbar-width: thin;');
+    expect(rule).toContain('scrollbar-color: var(--color-line) transparent;');
+  });
+
+  it('fade-bottom-48: the last 48px fade out', () => {
+    expect(ruleFor('fade-bottom-48')).toContain(
+      'mask-image: linear-gradient(to bottom, var(--color-bg) calc(100% - 48px), transparent);',
+    );
+  });
+});

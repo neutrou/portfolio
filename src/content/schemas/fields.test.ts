@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { localized, month, richText, slug, staticImage, text, webUrl } from './fields';
+import { localized, month, richText, slug, staticImage, text } from './fields';
 import { issuePaths } from './test-utils';
 
 describe('text', () => {
@@ -55,22 +55,6 @@ describe('slug', () => {
     'rejects %j',
     (value) => {
       expect(slug.safeParse(value).success).toBe(false);
-    },
-  );
-});
-
-describe('webUrl', () => {
-  it.each(['https://example.com', 'http://example.com/path?q=1', 'https://github.com/neutrou'])(
-    'accepts %j',
-    (value) => {
-      expect(webUrl.safeParse(value).success).toBe(true);
-    },
-  );
-
-  it.each(['not a url', 'javascript:alert(1)', 'mailto:a@b.co', 'ftp://example.com', '/relative'])(
-    'rejects %j',
-    (value) => {
-      expect(webUrl.safeParse(value).success).toBe(false);
     },
   );
 });

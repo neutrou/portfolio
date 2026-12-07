@@ -17,6 +17,7 @@ export const colors = {
 
   fg: '#e8e6e3',
   'fg-muted': '#b4b9c7',
+  'fg-hover': '#c9cdd8',
   'fg-subtle': '#9096a8',
   'fg-disabled': '#7a8094',
   'fg-faint': '#5a6075',

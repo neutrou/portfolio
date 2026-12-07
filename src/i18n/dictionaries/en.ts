@@ -40,19 +40,34 @@ export const en = {
       replyWithin: 'Reply within',
     },
   },
-  /** Project cards. */
+  /** Projects: the list, the preview card and the mobile cards. */
   projects: {
+    /** Tag on each project. */
     categories: {
       'web-app': 'Web app',
       interface: 'Interface',
       'open-source': 'Open source',
     },
-    /** Shown where a project has no screenshot yet. */
-    screenshotPlaceholder: '[Screenshot]',
+    /** The filter, and the first item of the key facts line. */
+    contexts: {
+      production: 'In production',
+      scratch: 'From scratch',
+    },
+    /** Shown where a project has no screenshot yet. `{number}`: "01". */
+    screenshotPlaceholder: '[Screenshot {number}]',
     /** Accessible name of the technology list. */
     stack: 'Tech stack',
-    live: 'Live site',
-    source: 'Source',
+    /** Key facts line: team size. */
+    solo: 'Solo',
+    /** `{count}`: number of people. */
+    team: 'Team of {count}',
+  },
+  /** The Projects page: title and the closing call to action. */
+  projectsPage: {
+    kicker: 'Selected work',
+    title: 'Projects',
+    ctaTitle: 'Have a project in mind?',
+    cta: 'Get in touch',
   },
   /** The Home hero. `[[…]]` marks the accent words. */
   home: {

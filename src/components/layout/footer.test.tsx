@@ -29,4 +29,12 @@ describe('Footer', () => {
     rerender(<Footer locale="en" border={false} />);
     expect(footer()).not.toHaveClass('border-t');
   });
+
+  it('uses the compact desktop padding when asked (Projects)', () => {
+    const { rerender } = render(<Footer locale="en" />);
+    expect(footer()).toHaveClass('md:pt-6', 'md:pb-8');
+    rerender(<Footer locale="en" compact />);
+    expect(footer()).toHaveClass('md:pt-5', 'md:pb-6');
+    expect(footer()).not.toHaveClass('md:pt-6');
+  });
 });

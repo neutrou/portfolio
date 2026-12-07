@@ -4,10 +4,10 @@ import { experience, processSteps, projects, toolkit } from './index';
 /* The real content parses (importing `./index` would throw otherwise). */
 
 describe('content', () => {
-  it('projects are sorted by number, from 01', () => {
-    expect(projects.map((project) => project.number)).toEqual(
-      projects.map((_, index) => index + 1),
-    );
+  it('projects: production first, then by number', () => {
+    const order = projects.map((p) => [p.context === 'production' ? 0 : 1, p.number] as const);
+    const sorted = [...order].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    expect(order).toEqual(sorted);
   });
 
   it('has every section of the About page', () => {
