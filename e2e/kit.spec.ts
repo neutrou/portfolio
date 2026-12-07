@@ -118,7 +118,7 @@ test.describe('primitives', () => {
     const section = page.locator('#primitives');
     const hero = section.locator('[data-corner="top-left"]').first();
     await expect(hero).toHaveCSS('width', '28px');
-    // Content-box, as on the boards: the 3px lines add to the 28px.
+    // The 3px lines add to the 28px.
     expect((await hero.boundingBox())?.width).toBe(31);
     await expect(hero).toHaveCSS('border-top-width', '3px');
     await expect(hero).toHaveCSS('border-left-width', '3px');
@@ -249,11 +249,9 @@ test.describe('availability', () => {
     );
     const [first, second] = boxes;
     if (isMobile) {
-      // Label and value on one line; rows stacked.
       for (const box of boxes) expect(box.valueTop).toBe(box.termTop);
       expect(second?.rowTop).toBeGreaterThan(first?.rowTop ?? 0);
     } else {
-      // Value under its label; columns side by side.
       for (const box of boxes) expect(box.valueTop).toBeGreaterThan(box.termBottom ?? 0);
       expect(second?.rowTop).toBe(first?.rowTop);
     }

@@ -17,7 +17,7 @@ describe('content', () => {
   });
 
   it('marks "most used" toolkit items with a tooltip', () => {
-    const highlighted = toolkit.flatMap((group) => group.items).filter((item) => item.highlight);
-    expect(highlighted.length).toBeGreaterThan(0);
+    const mostUsed = toolkit.flatMap((group) => group.items).filter((item) => item.mostUsed);
+    expect(mostUsed.length).toBeGreaterThan(0);
   });
 });

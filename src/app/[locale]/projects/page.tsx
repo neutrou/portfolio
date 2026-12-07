@@ -32,30 +32,38 @@ export default async function Projects({ params }: PageProps<'/[locale]/projects
     // flex: a flexed height is indefinite when Chrome resolves the preview's
     // container units (`cqh`), which then read 0.
     <div className="fit:h-screen fit:flex-none fit:overflow-hidden flex flex-1 flex-col">
-      <Header locale={locale} current="projects" />
+      <Header locale={locale} currentPage="projects" />
       <main
         id="main"
         tabIndex={-1}
         className="max-w-page mx-auto flex min-h-0 w-full flex-1 flex-col gap-7 px-4 pt-7 md:gap-5 md:px-8 md:pt-0"
       >
-        <ProjectsTitle locale={locale}>
-          <ProjectFilter
-            options={[
-              { value: null, label: t.all },
-              ...projectContexts.map((value) => ({
-                value,
-                label: dictionary.projects.contexts[value],
-              })),
-            ]}
-            contexts={views.map((view) => view.context)}
-            labels={{ group: t.filter, empty: t.empty, count: t.count, countOne: t.countOne }}
-          />
-        </ProjectsTitle>
-        <ProjectIndex projects={views} label={t.title} emptyLabel={t.empty} />
-        <ProjectCards projects={views} emptyLabel={t.empty} />
+        <ProjectsTitle
+          locale={locale}
+          filter={
+            <ProjectFilter
+              options={[
+                { value: null, label: t.filterAll },
+                ...projectContexts.map((value) => ({
+                  value,
+                  label: dictionary.projects.contexts[value],
+                })),
+              ]}
+              projectContexts={views.map((view) => view.context)}
+              labels={{
+                ariaLabel: t.filterAriaLabel,
+                noMatch: t.noMatch,
+                shownCount: t.shownCount,
+                shownCountOne: t.shownCountOne,
+              }}
+            />
+          }
+        />
+        <ProjectIndex projects={views} ariaLabel={t.title} noMatchLabel={t.noMatch} />
+        <ProjectCards projects={views} noMatchLabel={t.noMatch} />
         <ProjectsCta locale={locale} />
       </main>
-      <Footer locale={locale} border={false} compact />
+      <Footer locale={locale} topBorder={false} compact />
     </div>
   );
 }

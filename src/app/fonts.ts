@@ -15,7 +15,7 @@ import { cx } from '@/lib/cx';
  * and listed first in each `fallback` below.
  */
 
-/** Display face (headings, buttons, nav). Not variable: load only the weights /design uses. */
+/** Not a variable font: each weight is its own file. */
 export const chakraPetch = Chakra_Petch({
   weight: ['600', '700'],
   subsets: ['latin'],
@@ -25,7 +25,6 @@ export const chakraPetch = Chakra_Petch({
   variable: '--font-chakra-petch',
 });
 
-/** Body text. Variable font: one file covers every weight. */
 export const inter = Inter({
   subsets: ['latin'],
   display: 'swap',
@@ -34,7 +33,7 @@ export const inter = Inter({
   variable: '--font-inter',
 });
 
-/** Eyebrows, labels, HUD. Variable font. Not preloaded: it isn't used for the LCP text. */
+/** Not preloaded: it isn't used for the LCP text. */
 export const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   display: 'swap',
@@ -44,5 +43,4 @@ export const jetbrainsMono = JetBrains_Mono({
   variable: '--font-jetbrains-mono',
 });
 
-/** Classes that define the three `--font-*` CSS variables. Applied to <html>. */
 export const fontVariables = cx(chakraPetch.variable, inter.variable, jetbrainsMono.variable);

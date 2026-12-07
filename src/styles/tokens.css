@@ -16,7 +16,7 @@
   --animate-*: initial;
   --shadow-*: initial;
 
-  /* Colors. Alpha variants use modifiers (`bg-signal/8`), never new values. */
+  /* Alpha variants use modifiers (`bg-signal/8`), never new values. */
   --color-bg: #0a0b10;
   --color-surface: #10121a;
   --color-surface-2: #151823;
@@ -30,7 +30,6 @@
 
   --color-fg: #e8e6e3;
   --color-fg-muted: #b4b9c7;
-  /* Project list: an unselected name under the mouse. */
   --color-fg-hover: #c9cdd8;
   --color-fg-subtle: #9096a8;
   --color-fg-disabled: #7a8094;
@@ -48,7 +47,6 @@
 
   --color-alert: #ff4d6d;
 
-  /* Font sizes used by /design (px). Line height and tracking are set separately. */
   --text-10: 10px;
   --text-11: 11px;
   --text-12: 12px;
@@ -84,12 +82,13 @@
   /* Shadows. Black isn't a palette color: the language menu's shadow is the only one. */
   --shadow-menu: 0 12px 32px rgb(0 0 0 / 50%);
 
-  /* Layout */
   --container-page: 1280px;
   --grid-cell: 48px;
   --grid-cell-mobile: 40px;
 
-  /* Motion. Disabled globally under prefers-reduced-motion (utilities.css). */
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: ease;
+
   --animate-pulse-ring: pulse-ring 2s infinite;
   --animate-spin-5: spin-forward 5s linear infinite;
   --animate-spin-8: spin-forward 8s linear infinite;
@@ -117,7 +116,6 @@
     }
   }
 
-  /* Project preview screenshot, each time the selection changes. */
   @keyframes shot-in {
     from {
       opacity: 0;
@@ -158,10 +156,7 @@
   }
 }
 
-/*
- * Font families point at the variables next/font sets on <html> (app/fonts.ts).
- * `inline` makes utilities use those variables directly.
- */
+/* `inline`: utilities use next/font's variables directly. */
 @theme inline {
   --font-display: var(--font-chakra-petch);
   --font-sans: var(--font-inter);

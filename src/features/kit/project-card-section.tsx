@@ -4,12 +4,11 @@ import { toProjectView } from '@/features/projects/project-view';
 import type { Locale } from '@/i18n/config';
 import { KitCaption, KitSection } from './kit-section';
 
-/* The board's placeholder copy, solo and in a team. */
 const sample = (overrides: Partial<Project> & Pick<Project, 'slug' | 'number'>): Project => ({
   category: 'web-app',
   context: 'production',
   year: 2026,
-  team: 1,
+  teamSize: 1,
   title: { en: '[Project name]', fr: '[Project name]' },
   description: {
     en: '[What it does, the problem it solved, and your role in one or two sentences.]',
@@ -20,7 +19,7 @@ const sample = (overrides: Partial<Project> & Pick<Project, 'slug' | 'number'>):
 });
 
 const SOLO = sample({ slug: 'kit-solo', number: 1 });
-const TEAM = sample({ slug: 'kit-team', number: 6, context: 'scratch', team: 3, year: 2024 });
+const TEAM = sample({ slug: 'kit-team', number: 6, context: 'scratch', teamSize: 3, year: 2024 });
 
 const CARD = 'flex flex-col border border-line bg-surface';
 

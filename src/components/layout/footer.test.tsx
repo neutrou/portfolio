@@ -26,7 +26,7 @@ describe('Footer', () => {
   it('has a top border by default, and none when asked (Projects)', () => {
     const { rerender } = render(<Footer locale="en" />);
     expect(footer()).toHaveClass('border-t');
-    rerender(<Footer locale="en" border={false} />);
+    rerender(<Footer locale="en" topBorder={false} />);
     expect(footer()).not.toHaveClass('border-t');
   });
 

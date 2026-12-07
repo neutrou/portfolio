@@ -1,19 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import { availabilitySchema } from './availability';
-import { issuePaths, l } from './test-utils';
+import { enFr, issuePaths } from './test-utils';
 
 const open = {
   status: 'open',
-  role: l('Freelance work', 'Missions freelance'),
-  where: l('Remote', 'À distance'),
-  from: l('Now', 'Dès maintenant'),
-  languages: l('FR · EN', 'FR · EN'),
+  role: enFr('Freelance work', 'Missions freelance'),
+  where: enFr('Remote', 'À distance'),
+  from: enFr('Now', 'Dès maintenant'),
+  languages: enFr('FR · EN', 'FR · EN'),
 };
 
 const booked = {
   status: 'booked',
   nextOpening: '2027-03',
-  replyWithin: l('1-2 days', '1 à 2 jours'),
+  replyWithin: enFr('1-2 days', '1 à 2 jours'),
 };
 
 describe('availabilitySchema', () => {

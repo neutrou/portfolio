@@ -9,7 +9,7 @@ vi.mock('next/navigation', () => ({
   useRouter: () => router,
 }));
 
-const EN = { label: 'Language', button: 'Language: English' };
+const EN = { ariaLabel: 'Language', globeButtonAriaLabel: 'Language: English' };
 
 beforeEach(() => {
   window.history.replaceState(null, '', '/en/about?category=web-app#contact');
@@ -167,7 +167,12 @@ it('on mount, takes the hand-off meant for its locale', () => {
     'locale-switch',
     JSON.stringify({ locale: 'fr', at: Date.now(), scrollY: 300, focus: 'header:globe' }),
   );
-  render(<LocaleSwitcher locale="fr" labels={{ label: 'Langue', button: 'Langue : Français' }} />);
+  render(
+    <LocaleSwitcher
+      locale="fr"
+      labels={{ ariaLabel: 'Langue', globeButtonAriaLabel: 'Langue : Français' }}
+    />,
+  );
   expect(scrollTo).toHaveBeenCalledWith({ top: 300, behavior: 'instant' });
   expect(screen.getByRole('button', { name: 'Langue : Français' })).toHaveFocus();
   expect(sessionStorage.getItem('locale-switch')).toBeNull();

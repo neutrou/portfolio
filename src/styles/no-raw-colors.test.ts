@@ -11,7 +11,6 @@ import { describe, expect, it } from 'vitest';
 
 const srcDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
-/** Files allowed to hold raw color values (paths relative to src/). */
 const ALLOWED = new Set([
   'styles/tokens.css', // the tokens themselves
   'styles/tokens.ts', // their mirror for next/og

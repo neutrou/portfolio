@@ -92,12 +92,10 @@ test('layout per breakpoint, as on the boards', async ({ page, isMobile }) => {
   expect([work.height, talk.height]).toEqual([56, 56]);
 
   if (isMobile) {
-    // Chip above the kicker; "Let's talk" above "See my work", both full width.
     expect(chip.y + chip.height).toBeLessThan(kicker.y);
     expect(talk.y + talk.height + 20).toBe(work.y);
     expect([talk.width, work.width]).toEqual([312, 312]);
   } else {
-    // Kicker left, chip right; "See my work" left, "Let's talk" right.
     expect(kicker.x).toBeLessThan(chip.x);
     expect(work.x).toBeLessThan(talk.x);
     expect(work.y).toBe(talk.y);

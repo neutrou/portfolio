@@ -1,10 +1,7 @@
 import type { z } from 'zod';
 import type { processSchema } from './schemas/process';
 
-/*
- * "How I work", in order (numbered 01, 02… by position). Titles are shown in
- * capitals by CSS. Checked by `content/index.ts` at build time.
- */
+/* Numbered by position. Titles are shown in capitals by CSS. */
 export const processSteps = [
   {
     title: { en: 'I listen to your story first.', fr: "J'écoute d'abord votre histoire." },

@@ -2,18 +2,16 @@ import { z } from 'zod';
 import { checkUnique, localized, slug, staticImage, text } from './fields';
 import { projectContexts } from './project-contexts';
 
-/** Shown as a tag on each project. */
-export const projectCategories = ['web-app', 'interface', 'open-source'] as const;
+const projectCategories = ['web-app', 'interface', 'open-source'] as const;
 
-export const projectSchema = z
+const projectSchema = z
   .strictObject({
     slug,
     number: z.int().positive(),
     category: z.enum(projectCategories),
     context: z.enum(projectContexts),
     year: z.int().min(2000).max(2100),
-    /** People who built it: 1 is "Solo", more is "Team of N". */
-    team: z.int().positive(),
+    teamSize: z.int().positive(),
     title: localized(text),
     description: localized(text),
     stack: z.array(text).min(1),
@@ -46,5 +44,4 @@ export const projectsSchema = z.array(projectSchema).superRefine((projects, ctx)
   );
 });
 
-export type ProjectCategory = (typeof projectCategories)[number];
 export type Project = z.infer<typeof projectSchema>;

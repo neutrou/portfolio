@@ -1,15 +1,10 @@
-/**
- * Luxembourg's offset from UTC on a given date, as the ScanHud shows it:
- * "UTC+1" in winter, "UTC+2" in summer (daylight saving).
- * Plain function (no 'use client') so server components can call it too.
- */
+/* Not in utc-offset.tsx: a 'use client' module can't be called from a server component. */
 export function luxembourgUtcOffset(date: Date): string {
-  const offset = new Intl.DateTimeFormat('en', {
+  // Intl writes "12/7/2026, GMT+1"; the design writes "UTC+1".
+  return new Intl.DateTimeFormat('en', {
     timeZone: 'Europe/Luxembourg',
     timeZoneName: 'shortOffset',
   })
-    .formatToParts(date)
-    .find((part) => part.type === 'timeZoneName')?.value;
-  // Intl writes "GMT+1" (or "GMT" at zero); the design writes "UTC+1".
-  return (offset ?? 'GMT+1').replace(/^GMT/, 'UTC');
+    .format(date)
+    .replace(/.* GMT/, 'UTC');
 }

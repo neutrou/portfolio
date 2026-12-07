@@ -1,6 +1,5 @@
 import { expect, test } from './fixtures';
 
-/** One request, redirects not followed. */
 async function head(
   request: import('@playwright/test').APIRequestContext,
   path: string,

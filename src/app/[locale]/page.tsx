@@ -14,8 +14,7 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
   const locale = await localeParam(params);
   return (
     <>
-      <Header locale={locale} current="home" />
-      {/* The hero, vertically centered in the space between header and footer. */}
+      <Header locale={locale} currentPage="home" />
       <main
         id="main"
         tabIndex={-1}
@@ -23,8 +22,7 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
       >
         <Hero locale={locale} />
       </main>
-      {/* Same footer as Projects: no top border. */}
-      <Footer locale={locale} border={false} />
+      <Footer locale={locale} topBorder={false} />
     </>
   );
 }

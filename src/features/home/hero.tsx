@@ -8,19 +8,8 @@ import type { Locale } from '@/i18n/config';
 import { getDictionary } from '@/i18n/get-dictionary';
 import { cx } from '@/lib/cx';
 
-/*
- * The Home hero, from the Main boards (desktop from md, mobile below): a
- * gridded panel with accent corner brackets, the kicker and availability chip,
- * the headline, the intro and two calls to action.
- *
- * The boards order things differently per breakpoint. Desktop: kicker left,
- * chip right; "See my work" left, "Let's talk" right. Mobile: chip above the
- * kicker; "Let's talk" above "See my work", both full width. The markup
- * follows the desktop order and `order-first` moves the chip and "Let's talk"
- * up on mobile.
- */
+/* The markup follows the desktop order; `order-first` moves the chip and "Let's talk" up on mobile. */
 
-/* Both buttons are full width on mobile: the root stretches, then its face. */
 const FULL_WIDTH_ON_MOBILE = 'max-md:flex max-md:[&>span]:flex-1';
 
 export function Hero({ locale }: { locale: Locale }) {

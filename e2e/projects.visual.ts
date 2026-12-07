@@ -8,7 +8,6 @@ const MOBILE = {
 };
 
 for (const locale of ['en', 'fr']) {
-  // One screen: the first project selected, then the second.
   for (const index of [0, 1]) {
     test(`projects ${locale}, project ${index + 1} selected`, async ({ page }) => {
       await page.goto(`/${locale}/projects`);

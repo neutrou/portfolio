@@ -1,11 +1,5 @@
-/*
- * Line icons from /design (24×24 grid, 2.25 stroke, currentColor). Decorative:
- * always aria-hidden, the accessible name comes from the surrounding text.
- */
-
 type IconProps = { size: number; className?: string };
 
-/** "→": primary buttons and tertiary links. */
 export function ArrowRightIcon({ size, className }: IconProps) {
   return (
     <svg
@@ -24,7 +18,6 @@ export function ArrowRightIcon({ size, className }: IconProps) {
   );
 }
 
-/** "↓": buttons that scroll to a section of the same page (About → #contact). */
 export function ArrowDownIcon({ size, className }: IconProps) {
   return (
     <svg
@@ -43,7 +36,6 @@ export function ArrowDownIcon({ size, className }: IconProps) {
   );
 }
 
-/** Download tray: the "Download CV" button. */
 export function DownloadIcon({ size, className }: IconProps) {
   return (
     <svg
@@ -61,7 +53,6 @@ export function DownloadIcon({ size, className }: IconProps) {
   );
 }
 
-/** "↗": links that leave the site (project live site and source). */
 export function ExternalLinkIcon({ size, className }: IconProps) {
   return (
     <svg

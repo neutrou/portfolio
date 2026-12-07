@@ -4,16 +4,6 @@ import type { Locale } from '@/i18n/config';
 import { getDictionary } from '@/i18n/get-dictionary';
 import { cx } from '@/lib/cx';
 
-/*
- * "Have a project in mind?", the bar that closes the Projects page, linking
- * to the contact section of About.
- *
- * Desktop (md): one compact row, 48px button. Mobile: pushed to the bottom of
- * the page, a full-width 56px button with the arrow at the far end. The
- * button keeps the Buttons board hover at every width (the mobile board gives
- * it none; hover never fires on touch).
- */
-
 export function ProjectsCta({ locale }: { locale: Locale }) {
   const t = getDictionary(locale).projectsPage;
 

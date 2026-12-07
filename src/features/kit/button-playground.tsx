@@ -15,8 +15,7 @@ const ICONS: Record<
   download: { name: 'DownloadIcon', render: (size) => <DownloadIcon size={size} /> },
 };
 
-/** The CSS variables a page can set, with the board default per variant. */
-const SIZE_VARS = [
+const SIZE_VARIABLES = [
   { name: '--btn-h', label: 'Height', defaults: { primary: 56, secondary: 52, tertiary: 44 } },
   { name: '--btn-px', label: 'Padding x', defaults: { primary: 26, secondary: 36, tertiary: 4 } },
   { name: '--btn-fs', label: 'Font size', defaults: { primary: 16, secondary: 16, tertiary: 13 } },
@@ -24,7 +23,7 @@ const SIZE_VARS = [
   { name: '--notch', label: 'Notch', defaults: { primary: 14, secondary: null, tertiary: null } },
 ] as const;
 
-type SizeVar = (typeof SIZE_VARS)[number]['name'];
+type SizeVar = (typeof SIZE_VARIABLES)[number]['name'];
 
 const FIELD = 'flex flex-col gap-1.5 font-mono text-12 text-fg-subtle uppercase tracking-8';
 const INPUT =
@@ -39,7 +38,7 @@ export function ButtonPlayground() {
   const [iconSize, setIconSize] = useState(18);
   const [sizes, setSizes] = useState<Partial<Record<SizeVar, string>>>({});
 
-  const activeVars = SIZE_VARS.filter((v) => v.defaults[variant] !== null);
+  const activeVars = SIZE_VARIABLES.filter((v) => v.defaults[variant] !== null);
   const style = Object.fromEntries(
     activeVars.flatMap(({ name }) => (sizes[name] ? [[name, `${sizes[name]}px`]] : [])),
   ) as CSSProperties;

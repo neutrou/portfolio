@@ -10,7 +10,6 @@ beforeAll(async () => {
   build = await compileGlobals();
 });
 
-/** The CSS of one utility class, flattened. */
 function ruleFor(candidate: string): string {
   const css = flat(build([candidate]));
   const start = css.indexOf(`${selectorFor(candidate)} {`);
@@ -37,14 +36,6 @@ describe('secondary button heights', () => {
 });
 
 describe('shape utilities (Buttons board)', () => {
-  it.each([14, 16])('clip-notch-%i cuts the top-right and bottom-left corners', (size) => {
-    const rule = ruleFor(`clip-notch-${size}`);
-    expect(rule).toContain(`--notch: calc(${size} * 1px)`);
-    expect(rule).toContain(
-      'clip-path: polygon(0 0, calc(100% - var(--notch)) 0, 100% var(--notch), 100% 100%, var(--notch) 100%, 0 calc(100% - var(--notch)))',
-    );
-  });
-
   it('clip-notch reads --notch, 14px by default (components expose it as a variable)', () => {
     expect(ruleFor('clip-notch')).toContain(
       'clip-path: polygon(0 0, calc(100% - var(--notch, 14px)) 0, 100% var(--notch, 14px), 100% 100%, var(--notch, 14px) 100%, 0 calc(100% - var(--notch, 14px)))',

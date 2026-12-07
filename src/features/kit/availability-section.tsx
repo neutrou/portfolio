@@ -4,7 +4,6 @@ import { AvailabilityChip } from '@/features/availability/availability-chip';
 import type { Locale } from '@/i18n/config';
 import { KitCaption, KitGroup, KitSection } from './kit-section';
 
-/* Both statuses side by side; the site itself shows the one set in config/site.ts. */
 const OPEN: Availability = {
   status: 'open',
   role: {

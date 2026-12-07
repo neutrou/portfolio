@@ -1,15 +1,6 @@
 import type { ReactNode } from 'react';
 import { cx } from '@/lib/cx';
 
-/*
- * Mono uppercase label (the `eyebrow` utility): section labels, the hero
- * kicker, "Selected work"… Colors from /design: signal (section labels),
- * fg-subtle (kicker, contact labels), signal-muted (availability "Available"),
- * accent-muted (availability "Booked").
- * Size differs per use and breakpoint: pass it through className
- * (e.g. "text-12 md:text-13").
- */
-
 const TONE = {
   signal: 'text-signal',
   subtle: 'text-fg-subtle',

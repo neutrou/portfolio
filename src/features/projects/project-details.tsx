@@ -1,28 +1,17 @@
 import Image from 'next/image';
-import { Tag } from '@/components/ui/tag';
+import { StackTag } from '@/components/ui/stack-tag';
 import { cx } from '@/lib/cx';
 import type { ProjectView } from './project-view';
 
 /*
- * The inside of a project card, from the Projects board's preview card: a
- * 16:9 screenshot, then the name, the key facts line, the description and the
- * stack. Used by the desktop preview (project-index.tsx) and, with the number
- * before the name, by the mobile cards (project-cards.tsx). The caller draws
- * the card itself (border, background, flex column).
- *
- * The screenshot area is sized by its 16:9 box, never by the image, so
- * nothing moves when an image loads. Content-box, as on the board: its bottom
- * border sits under the 16:9 area. Without an image yet, the hatched
- * placeholder.
+ * The screenshot area is sized by its 16:9 box, never by the image, so nothing
+ * moves when an image loads.
  */
 
 type ProjectDetailsProps = {
   project: ProjectView;
-  /** Mobile cards: the number before the name. */
   numbered?: boolean;
-  /** Desktop preview: the screenshot fades in (each new selection remounts it). */
   fadeIn?: boolean;
-  /** The screenshot's `sizes`. */
   imageSizes: string;
 };
 
@@ -76,11 +65,9 @@ export function ProjectDetails({
         )}
         <p className="text-12 text-fg-subtle tracking-6 font-mono uppercase">{project.facts}</p>
         <p className="text-14 text-fg-muted leading-[1.55]">{project.description}</p>
-        <ul aria-label={project.stackLabel} className="flex flex-wrap gap-1.5">
+        <ul aria-label={project.stackAriaLabel} className="flex flex-wrap gap-1.5">
           {project.stack.map((item) => (
-            <Tag key={item} variant="stack" as="li">
-              {item}
-            </Tag>
+            <StackTag key={item}>{item}</StackTag>
           ))}
         </ul>
       </div>

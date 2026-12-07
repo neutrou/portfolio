@@ -12,9 +12,8 @@ import { isLocale, LOCALE_COOKIE, type Locale } from '@/i18n/config';
  * Stored in sessionStorage under one key, read once and cleared on mount.
  */
 
-const KEY = 'locale-switch';
-/** A hand-off older than this is stale (e.g. an abandoned switch). */
-const MAX_AGE_MS = 10_000;
+const STORAGE_KEY = 'locale-switch';
+const STALE_AFTER_MS = 10_000;
 const FOCUS_KEY = /^[\w:-]+$/;
 
 export type Handoff = {
@@ -25,8 +24,7 @@ export type Handoff = {
   focus?: string | undefined;
 };
 
-/** The [data-anchor] element closest to the top of the viewport, among those on screen. */
-function topAnchor(): Handoff['anchor'] {
+function topmostVisibleAnchor(): Handoff['anchor'] {
   let best: { id: string; top: number } | undefined;
   for (const element of document.querySelectorAll<HTMLElement>('[data-anchor]')) {
     const { top, bottom } = element.getBoundingClientRect();
@@ -42,29 +40,28 @@ export function saveHandoff(locale: Locale, focus: string | undefined): void {
     locale,
     at: Date.now(),
     scrollY: window.scrollY,
-    anchor: topAnchor(),
+    anchor: topmostVisibleAnchor(),
     focus,
   };
   try {
-    sessionStorage.setItem(KEY, JSON.stringify(handoff));
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(handoff));
   } catch {
     // Storage full or blocked: the switch still works, without carry-over.
   }
 }
 
-/** The pending hand-off for this locale, removed from storage. */
 export function takeHandoff(locale: Locale): Handoff | undefined {
   let raw: string | null = null;
   try {
-    raw = sessionStorage.getItem(KEY);
-    sessionStorage.removeItem(KEY);
+    raw = sessionStorage.getItem(STORAGE_KEY);
+    sessionStorage.removeItem(STORAGE_KEY);
   } catch {
     return undefined;
   }
   if (!raw) return undefined;
   try {
     const value = JSON.parse(raw) as Partial<Handoff>;
-    const fresh = typeof value.at === 'number' && Date.now() - value.at <= MAX_AGE_MS;
+    const fresh = typeof value.at === 'number' && Date.now() - value.at <= STALE_AFTER_MS;
     if (!fresh || value.locale !== locale || !isLocale(value.locale)) return undefined;
     return {
       locale: value.locale,
@@ -100,7 +97,6 @@ export function restoreHandoff({ anchor, scrollY, focus }: Handoff): void {
   }
 }
 
-/** Remembers the choice for unprefixed URLs (`/` → the proxy reads it). */
 export function rememberLocale(locale: Locale): void {
   const secure = window.location.protocol === 'https:' ? '; Secure' : '';
   // biome-ignore lint/suspicious/noDocumentCookie: one first-party preference cookie; the Cookie Store API isn't available in every browser this site supports

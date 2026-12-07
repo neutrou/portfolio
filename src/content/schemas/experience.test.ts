@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { experienceSchema } from './experience';
-import { issuePaths, l } from './test-utils';
+import { enFr, issuePaths } from './test-utils';
 
 const entry = (overrides: Record<string, unknown> = {}) => ({
   id: 'internship',
   start: '2026-04',
   end: '2026-09',
-  role: l('Fullstack developer intern', 'Stagiaire développeur fullstack'),
-  org: l('Direction de la santé, Luxembourg', 'Direction de la santé, Luxembourg'),
-  summary: l('Learned [[Angular]] and [[.NET]].', 'Appris [[Angular]] et [[.NET]].'),
+  role: enFr('Fullstack developer intern', 'Stagiaire développeur fullstack'),
+  org: enFr('Direction de la santé, Luxembourg', 'Direction de la santé, Luxembourg'),
+  summary: enFr('Learned [[Angular]] and [[.NET]].', 'Appris [[Angular]] et [[.NET]].'),
   ...overrides,
 });
 
@@ -26,8 +26,12 @@ describe('experienceSchema', () => {
     ['a word instead of a month', [entry({ end: 'present' })], '0.end'],
     ['a duplicate id', [entry(), entry()], '1.id'],
     ['a missing French role', [entry({ role: { en: 'Intern' } })], '0.role.fr'],
-    ['an unclosed highlight', [entry({ summary: l('Learned [[Angular.', 'Ok.') })], '0.summary.en'],
-    ['an empty highlight', [entry({ summary: l('Ok.', 'Appris [[]].') })], '0.summary.fr'],
+    [
+      'an unclosed highlight',
+      [entry({ summary: enFr('Learned [[Angular.', 'Ok.') })],
+      '0.summary.en',
+    ],
+    ['an empty highlight', [entry({ summary: enFr('Ok.', 'Appris [[]].') })], '0.summary.fr'],
   ])('rejects %s', (_label, input, path) => {
     expect(issuePaths(experienceSchema, input)).toContain(path);
   });

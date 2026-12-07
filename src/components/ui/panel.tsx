@@ -1,12 +1,7 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import { cx } from '@/lib/cx';
 
-/*
- * The bordered box the design builds most blocks from (hero, process steps,
- * toolkit, contact, project cards): 1px `line` border on `surface`, or on
- * `hud` for the ScanHud. Positioned, so CornerBrackets can be placed inside.
- * Padding and layout differ per use: pass them through className.
- */
+/* Positioned, so CornerBrackets can be placed inside. */
 
 const TONE = {
   surface: 'bg-surface',

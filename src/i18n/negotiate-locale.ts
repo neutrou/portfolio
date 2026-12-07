@@ -1,19 +1,13 @@
 import { defaultLocale, isLocale, type Locale } from './config';
 
 type LocaleSignals = {
-  /** Value of the NEXT_LOCALE cookie, if any. */
-  cookie?: string | undefined;
-  /** Raw Accept-Language header, if any. */
-  acceptLanguage?: string | null | undefined;
+  localeCookie?: string | undefined;
+  acceptLanguageHeader?: string | null | undefined;
 };
 
-/**
- * The locale to send a visitor to when their URL has none:
- * their saved choice (cookie), else their browser's preference, else English.
- */
-export function negotiateLocale({ cookie, acceptLanguage }: LocaleSignals): Locale {
-  if (isLocale(cookie)) return cookie;
-  return preferredLocale(acceptLanguage) ?? defaultLocale;
+export function negotiateLocale({ localeCookie, acceptLanguageHeader }: LocaleSignals): Locale {
+  if (isLocale(localeCookie)) return localeCookie;
+  return preferredLocale(acceptLanguageHeader) ?? defaultLocale;
 }
 
 /**

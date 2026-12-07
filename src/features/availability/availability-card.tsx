@@ -5,19 +5,9 @@ import type { Availability } from '@/content/schemas/availability';
 import type { Locale } from '@/i18n/config';
 import { getDictionary } from '@/i18n/get-dictionary';
 import { cx } from '@/lib/cx';
-import { formatMonth } from '@/lib/format-date';
-
-/*
- * The availability card in the About contact section, from the About boards
- * (desktop from md, mobile below). Open: signal at 6% over the page, pulsing
- * dot, Where / From / Languages (three columns from md, label/value rows on
- * mobile). Booked: accent at 5%, ring dot, Next opening / Reply within in two
- * columns at every size. Fills its container's width.
- */
 
 type AvailabilityCardProps = {
   locale: Locale;
-  /** Defaults to the site's availability switch. */
   availability?: Availability;
 };
 
@@ -29,6 +19,12 @@ const STATUS = 'inline-flex items-center gap-2.5 text-11 md:text-12';
 const HEADING = 'font-bold font-display text-30 uppercase leading-none md:text-34';
 const MESSAGE = 'text-15 leading-[1.5] md:text-16';
 const TERM = 'font-mono text-11 uppercase tracking-8';
+
+/* In UTC, so the build machine's time zone can't shift the month. */
+const formatMonth = (month: string, locale: Locale) =>
+  new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
+    new Date(`${month}-01T00:00:00Z`),
+  );
 
 export function AvailabilityCard({
   locale,

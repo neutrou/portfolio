@@ -7,7 +7,6 @@ import { animations, colorGroups, textSizes, trackings } from './kit-tokens';
 
 const tokensCss = readFile(resolve(import.meta.dirname, '../../styles/tokens.css'), 'utf8');
 
-/** Names of every `--<namespace>-<name>` token declared in tokens.css. */
 async function tokenNames(namespace: string): Promise<string[]> {
   const pattern = new RegExp(`--${namespace}-([\\w-]+):`, 'g');
   return [...(await tokensCss).matchAll(pattern)].map(([, name]) => name ?? '');

@@ -1,11 +1,7 @@
 import type { z } from 'zod';
 import type { projectsSchema } from './schemas/project';
 
-/*
- * The Projects page, production projects first, then by `number`. Add a project by adding an entry
- * (the screenshot goes in ./images/projects/<slug>.png, imported here).
- * Checked by `content/index.ts` at build time.
- */
+/* Screenshots go in ./images/projects/<slug>.png, imported here. */
 export const projects = [
   {
     slug: 'digital-transformatioun',
@@ -13,7 +9,7 @@ export const projects = [
     category: 'web-app',
     context: 'production',
     year: 2026,
-    team: 1,
+    teamSize: 1,
     title: { en: 'Digital Transformatioun', fr: 'Digital Transformatioun' },
     description: {
       en: 'just one short sentence. maybe a second one. i need it to wrap.',
@@ -29,7 +25,7 @@ export const projects = [
     category: 'open-source',
     context: 'production',
     year: 2027,
-    team: 1,
+    teamSize: 1,
     title: { en: 'Portfolio', fr: 'Portfolio' },
     description: {
       en: 'This site, built end to end: bilingual, static Next.js, tested on every change.',

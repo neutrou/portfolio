@@ -2,17 +2,8 @@ import type { StaticImageData } from 'next/image';
 import { z } from 'zod';
 import type { Locale } from '@/i18n/config';
 
-/*
- * Building blocks shared by the content schemas (one file per content type in
- * this folder). Types are inferred from the schemas, so a schema is the single
- * source of truth: a malformed entry fails the parse (and therefore
- * `next build`), naming the bad field.
- *
- * Objects are strict: an unknown key (a typo such as `descripton`) is an
- * error, not silently ignored.
- */
+/* Objects are strict: an unknown key (a typo such as `descripton`) is an error. */
 
-/** Visible text: at least one non-space character. */
 export const text = z.string().regex(/\S/, 'must not be blank');
 
 /**
@@ -29,8 +20,6 @@ export function localized<T extends z.ZodType>(value: T) {
   return z.strictObject({ en: value, fr: value } satisfies Record<Locale, T>);
 }
 
-export type Localized<T> = Record<Locale, T>;
-
 /** A calendar month, `YYYY-MM`. Compares correctly as a string. */
 export const month = z
   .string()
@@ -41,18 +30,19 @@ export const slug = z
   .string()
   .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'expected a lowercase slug (e.g. my-project)');
 
-/** A static image import (`import shot from './shot.png'`), which carries its intrinsic size. */
 export const staticImage = z.custom<StaticImageData>(
   (value) =>
     typeof value === 'object' &&
     value !== null &&
-    typeof (value as Partial<StaticImageData>).src === 'string' &&
-    typeof (value as Partial<StaticImageData>).width === 'number' &&
-    typeof (value as Partial<StaticImageData>).height === 'number',
+    'src' in value &&
+    typeof value.src === 'string' &&
+    'width' in value &&
+    typeof value.width === 'number' &&
+    'height' in value &&
+    typeof value.height === 'number',
   'expected a static image import',
 );
 
-/** Reports every repeated value in a list, at the repeated entry's path. */
 export function checkUnique<T>(
   ctx: z.RefinementCtx,
   items: readonly T[],

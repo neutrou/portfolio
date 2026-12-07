@@ -15,7 +15,6 @@ import { toolkit as toolkitInput } from './toolkit';
  * `next build`, with zod's path to the bad field.
  */
 
-/** Production projects first, then by number ("01" first). */
 export const projects = projectsSchema
   .parse(projectsInput)
   .sort(

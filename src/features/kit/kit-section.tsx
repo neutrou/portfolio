@@ -35,7 +35,6 @@ export function KitGroup({ title, children }: { title: string; children: ReactNo
   );
 }
 
-/** Mono caption under a demo: the class to use, then details. */
 export function KitCaption({ name, detail }: { name: string; detail?: string }) {
   return (
     <p className="text-12 mt-2 font-mono">

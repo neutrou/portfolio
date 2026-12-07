@@ -1,11 +1,7 @@
 import type { z } from 'zod';
 import type { experienceSchema } from './schemas/experience';
 
-/*
- * The About timeline, in display order. `[[…]]` marks highlighted words;
- * an entry without `end` is ongoing.
- * Checked by `content/index.ts` at build time.
- */
+/* In display order. `[[…]]` marks highlighted words; an entry without `end` is ongoing. */
 export const experience = [
   {
     id: 'direction-de-la-sante',

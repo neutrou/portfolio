@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { issuePaths, l } from './test-utils';
+import { enFr, issuePaths } from './test-utils';
 import { toolkitSchema } from './toolkit';
 
 const group = (overrides: Record<string, unknown> = {}) => ({
   id: 'languages',
-  title: l('Languages', 'Langages'),
+  title: enFr('Languages', 'Langages'),
   items: [
     {
       name: 'TypeScript',
-      highlight: {
-        label: l('TypeScript, my daily driver', 'TypeScript, mon outil du quotidien'),
-        tip: l('Typed end to end.', 'Typé de bout en bout.'),
+      mostUsed: {
+        ariaLabel: enFr('TypeScript, my daily driver', 'TypeScript, mon outil du quotidien'),
+        tooltip: enFr('Typed end to end.', 'Typé de bout en bout.'),
       },
     },
     { name: 'Python' },
@@ -19,7 +19,7 @@ const group = (overrides: Record<string, unknown> = {}) => ({
 });
 
 describe('toolkitSchema', () => {
-  it('accepts valid groups, with and without highlights', () => {
+  it('accepts valid groups, with and without most used items', () => {
     expect(issuePaths(toolkitSchema, [group()])).toEqual([]);
   });
 
@@ -34,20 +34,20 @@ describe('toolkitSchema', () => {
           items: [
             {
               name: 'TypeScript',
-              highlight: {
-                label: l('TypeScript, my daily driver', 'Mon outil du quotidien'),
-                tip: l('Tip.', 'Astuce.'),
+              mostUsed: {
+                ariaLabel: enFr('TypeScript, my daily driver', 'Mon outil du quotidien'),
+                tooltip: enFr('Tip.', 'Astuce.'),
               },
             },
           ],
         }),
       ],
-      '0.items.0.highlight.label.fr',
+      '0.items.0.mostUsed.ariaLabel.fr',
     ],
     [
-      'a highlight without a tip',
-      [group({ items: [{ name: 'Go', highlight: { label: l('Go, fast', 'Go, rapide') } }] })],
-      '0.items.0.highlight.tip',
+      'a most used item without a tooltip',
+      [group({ items: [{ name: 'Go', mostUsed: { label: enFr('Go, fast', 'Go, rapide') } }] })],
+      '0.items.0.mostUsed.tooltip',
     ],
   ])('rejects %s', (_label, input, path) => {
     expect(issuePaths(toolkitSchema, input)).toContain(path);

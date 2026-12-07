@@ -22,10 +22,8 @@ const schema = z.object({
   VERCEL_URL: host.optional(),
 });
 
-export type Env = {
-  /** The live site (`VERCEL_ENV=production`): analytics on. */
+type Env = {
   isProduction: boolean;
-  /** The origin canonical and alternate URLs resolve against. */
   siteUrl: URL;
 };
 

@@ -3,26 +3,22 @@ import { checkUnique, localized, slug, text } from './fields';
 
 export const toolkitItemSchema = z
   .strictObject({
-    /** A technology name, the same in every locale. */
     name: text,
-    /** "Most used": marked, focusable, with a tooltip. */
-    highlight: z
+    mostUsed: z
       .strictObject({
-        /** Accessible name, e.g. "TypeScript, my daily driver". */
-        label: localized(text),
-        /** Tooltip text. */
-        tip: localized(text),
+        ariaLabel: localized(text),
+        tooltip: localized(text),
       })
       .optional(),
   })
   .superRefine((item, ctx) => {
-    if (!item.highlight) return;
+    if (!item.mostUsed) return;
     // WCAG 2.5.3 Label in Name: the accessible name starts with the visible text.
-    for (const [locale, label] of Object.entries(item.highlight.label)) {
-      if (!label.startsWith(item.name)) {
+    for (const [locale, ariaLabel] of Object.entries(item.mostUsed.ariaLabel)) {
+      if (!ariaLabel.startsWith(item.name)) {
         ctx.addIssue({
           code: 'custom',
-          path: ['highlight', 'label', locale],
+          path: ['mostUsed', 'ariaLabel', locale],
           message: `the accessible name must start with the visible name "${item.name}"`,
         });
       }

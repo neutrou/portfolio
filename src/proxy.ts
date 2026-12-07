@@ -13,8 +13,8 @@ export function proxy(request: NextRequest) {
   if (isLocale(pathname.split('/')[1])) return NextResponse.next();
 
   const locale = negotiateLocale({
-    cookie: request.cookies.get(LOCALE_COOKIE)?.value,
-    acceptLanguage: request.headers.get('accept-language'),
+    localeCookie: request.cookies.get(LOCALE_COOKIE)?.value,
+    acceptLanguageHeader: request.headers.get('accept-language'),
   });
 
   const url = request.nextUrl.clone();

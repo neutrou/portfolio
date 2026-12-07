@@ -16,7 +16,6 @@ const booked: Availability = {
   replyWithin: { en: '1-2 days', fr: '1 à 2 jours' },
 };
 
-/** The card's <dl> as [term, value] pairs, in order. */
 function definitions(container: HTMLElement) {
   return [...container.querySelectorAll('dl > div')].map((row) => [
     row.querySelector('dt')?.textContent,
@@ -68,6 +67,16 @@ describe('AvailabilityCard', () => {
       ['Prochaine disponibilité', 'mars 2027'],
       ['Réponse sous', '1 à 2 jours'],
     ]);
+  });
+
+  it.each([
+    ['2026-12', 'en', 'December 2026'],
+    ['2026-01', 'fr', 'janvier 2026'],
+  ] as const)('the next opening %s in %s is "%s"', (nextOpening, locale, month) => {
+    const { container } = render(
+      <AvailabilityCard locale={locale} availability={{ ...booked, nextOpening }} />,
+    );
+    expect(definitions(container)[0]?.[1]).toBe(month);
   });
 
   it.each([

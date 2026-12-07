@@ -12,12 +12,11 @@ export async function generateMetadata({
   return buildMetadata({ locale, path: '/about', title: getDictionary(locale).nav.about });
 }
 
-/** Placeholder until the About page is built. */
 export default async function About({ params }: PageProps<'/[locale]/about'>) {
   const locale = await localeParam(params);
   return (
     <>
-      <Header locale={locale} current="about" />
+      <Header locale={locale} currentPage="about" />
       <main id="main" tabIndex={-1} className="flex-1">
         {getDictionary(locale).nav.about}
       </main>

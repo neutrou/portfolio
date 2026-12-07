@@ -37,7 +37,6 @@ const box = async (locator: Locator) => {
   return rect;
 };
 
-/** Every row's spans on one line, no row clipped, nothing wider than the page. */
 async function rowsOnOneLine(page: Page) {
   await page.evaluate(() => document.fonts.ready);
   return page.evaluate(() => ({
@@ -82,7 +81,6 @@ for (const locale of ['en', 'fr'] as const) {
       await expect(preview(page)).toContainText(t.facts[0]);
     }
 
-    // The only link in <main> is the call to action.
     await expect(main(page).getByRole('link')).toHaveCount(1);
     await expect(cta(page).getByText(t.ctaTitle)).toBeVisible();
     await expect(cta(page).getByRole('link', { name: t.cta })).toHaveAttribute(
@@ -96,7 +94,6 @@ for (const locale of ['en', 'fr'] as const) {
 
   test(`/${locale}/projects: rows never wrap, nothing overflows`, async ({ page, isMobile }) => {
     test.skip(isMobile, 'the list is desktop only');
-    // The one-screen layout, from its narrowest and shortest to a large screen.
     for (const viewport of [
       { width: 1041, height: 900 },
       { width: 1280, height: 621 },
@@ -127,7 +124,6 @@ test.describe('desktop', () => {
     expect(footerBottom).toBe(900);
     await expect(tablist(page)).toHaveCSS('overflow-y', 'auto');
     await expect(tablist(page)).toHaveCSS('overscroll-behavior-y', 'contain');
-    // The board's compact footer: 20px above, 24px below.
     await expect(page.getByRole('contentinfo')).toHaveCSS('padding-top', '20px');
     await expect(page.getByRole('contentinfo')).toHaveCSS('padding-bottom', '24px');
   });
@@ -137,7 +133,6 @@ test.describe('desktop', () => {
     const list = await box(tablist(page));
     const card = await box(preview(page));
     expect(card.height).toBe(list.height);
-    // clamp(280px, (100cqh - 220px) * 16 / 9, 58%) plus the 1px borders (content-box).
     const expected = Math.min(Math.max(280, ((list.height - 220) * 16) / 9), 0.58 * 1216) + 2;
     expect(card.width).toBeCloseTo(expected, 0);
     expect(card.x - (list.x + list.width)).toBeCloseTo(80, 0);
@@ -394,7 +389,6 @@ test.describe('filter', () => {
     } else {
       await expect(other).toHaveCSS('font-size', '12px');
       await expect(other).toHaveCSS('padding-left', '18px');
-      // In the title row, pushed right.
       expect(Math.round((await box(other)).x + (await box(other)).width)).toBe(1328);
       await other.hover();
       await expect(other).toHaveCSS('border-color', FG_SUBTLE);

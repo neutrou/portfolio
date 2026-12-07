@@ -4,19 +4,12 @@ import type { Locale } from '@/i18n/config';
 import { getDictionary } from '@/i18n/get-dictionary';
 import { cx } from '@/lib/cx';
 
-/*
- * The Projects title block: kicker and title, no intro sentence.
- * Desktop (md): a row with a bottom border, the filter on the right.
- * Mobile: plain text at the top of the page, the filter below it.
- */
-
 type ProjectsTitleProps = {
   locale: Locale;
-  /** The filter (project-filter.tsx). */
-  children?: ReactNode;
+  filter?: ReactNode;
 };
 
-export function ProjectsTitle({ locale, children }: ProjectsTitleProps) {
+export function ProjectsTitle({ locale, filter }: ProjectsTitleProps) {
   const t = getDictionary(locale).projectsPage;
 
   return (
@@ -32,7 +25,7 @@ export function ProjectsTitle({ locale, children }: ProjectsTitleProps) {
           {t.title}
         </h1>
       </div>
-      {children}
+      {filter}
     </div>
   );
 }

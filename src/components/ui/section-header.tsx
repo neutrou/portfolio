@@ -3,13 +3,8 @@ import { cx } from '@/lib/cx';
 import { Eyebrow } from './eyebrow';
 
 /*
- * Numbered section header from the About page: "02 · How I work" (signal,
- * 12px mobile / 13px from md) above an uppercase Chakra Petch 700 title
- * (28px mobile / 32px from md).
- *
- * Renders the label and the heading as siblings, with no wrapper: the gap
- * between them comes from the section's own layout, which /design varies per
- * section. Use the heading's id for the section's aria-labelledby.
+ * The label and the heading are siblings, with no wrapper: the gap between
+ * them comes from the section's own layout, which /design varies per section.
  */
 
 type SectionHeaderProps = {
@@ -18,7 +13,6 @@ type SectionHeaderProps = {
   title: ReactNode;
   titleId: string;
   as?: 'h1' | 'h2';
-  /** Size and spacing of the title when it differs (e.g. the big About titles). */
   titleClassName?: string;
   labelClassName?: string;
 };

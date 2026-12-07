@@ -6,36 +6,27 @@ import { LocaleSwitcher } from './locale-switcher';
 import { Logo } from './logo';
 
 /*
- * Site header, from the Main / Projects / About boards (desktop and mobile).
  * Rendered by each page, not the layout, so it stays a server component and
- * still knows which link is current (aria-current).
- *
- * Mobile: logo mark only (the link is named "Home"), 48px-tall nav links
- * 2px apart, then the language globe.
- * Desktop (md): mark + name, the 1216px content column, 28px between links,
- * hover → fg, then the FR / EN links. The current link is accent and keeps it
- * on hover/focus.
+ * still knows which link is current.
  */
 
-export type HeaderPage = 'home' | 'projects' | 'about';
+type HeaderPage = 'home' | 'projects' | 'about';
 
 type HeaderProps = {
   locale: Locale;
-  /** The page being shown. Omitted where no nav link matches (404). */
-  current?: HeaderPage | undefined;
+  currentPage?: HeaderPage | undefined;
 };
 
 const LINK = cx(
   'flex min-h-12 items-center px-2.5 font-mono text-12 uppercase tracking-10',
   'md:min-h-0 md:px-0 md:text-13 md:tracking-8',
-  'md:transition-[color] md:duration-150 md:ease-[ease]',
+  'md:transition-[color]',
 );
 
-/* Mobile links keep their color on hover, as on the mobile boards. */
 const LINK_IDLE = 'text-fg-subtle hover:text-fg-subtle md:hover:text-fg md:focus-visible:text-fg';
 const LINK_CURRENT = 'text-accent hover:text-accent';
 
-export function Header({ locale, current }: HeaderProps) {
+export function Header({ locale, currentPage }: HeaderProps) {
   const t = getDictionary(locale);
   const links = [
     { page: 'home', href: `/${locale}`, label: t.nav.home },
@@ -56,18 +47,17 @@ export function Header({ locale, current }: HeaderProps) {
         className="text-fg hover:text-fg flex min-h-11 items-center md:min-h-0"
       >
         <Logo markClassName="size-8 md:size-9" nameClassName="hidden md:inline" />
-        {/* The name is hidden on mobile: the mark alone is the home link. */}
         <span className="sr-only md:hidden">{t.nav.home}</span>
       </Link>
 
-      <nav aria-label={t.nav.label} className="flex items-center gap-0.5 md:flex-wrap md:gap-7">
+      <nav aria-label={t.nav.ariaLabel} className="flex items-center gap-0.5 md:flex-wrap md:gap-7">
         {links.map(({ page, href, label }) => (
           <Link
             key={page}
             href={href}
             // Only on the current link (next/link's types refuse an explicit undefined).
-            {...(page === current && { 'aria-current': 'page' as const })}
-            className={cx(LINK, page === current ? LINK_CURRENT : LINK_IDLE)}
+            {...(page === currentPage && { 'aria-current': 'page' as const })}
+            className={cx(LINK, page === currentPage ? LINK_CURRENT : LINK_IDLE)}
           >
             {label}
           </Link>

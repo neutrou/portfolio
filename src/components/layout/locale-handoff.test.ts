@@ -7,8 +7,8 @@ import {
   takeHandoff,
 } from './locale-handoff';
 
-const KEY = 'locale-switch';
-const stored = () => JSON.parse(sessionStorage.getItem(KEY) ?? 'null') as Handoff | null;
+const STORAGE_KEY = 'locale-switch';
+const stored = () => JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? 'null') as Handoff | null;
 
 beforeEach(() => {
   sessionStorage.clear();
@@ -24,14 +24,14 @@ describe('saveHandoff / takeHandoff', () => {
     saveHandoff('fr', 'header:globe');
     expect(stored()).toMatchObject({ locale: 'fr', focus: 'header:globe', scrollY: 0 });
     expect(takeHandoff('fr')).toMatchObject({ locale: 'fr', focus: 'header:globe' });
-    expect(sessionStorage.getItem(KEY)).toBeNull();
+    expect(sessionStorage.getItem(STORAGE_KEY)).toBeNull();
     expect(takeHandoff('fr')).toBeUndefined();
   });
 
   it('is ignored (and cleared) by the other locale', () => {
     saveHandoff('fr', undefined);
     expect(takeHandoff('en')).toBeUndefined();
-    expect(sessionStorage.getItem(KEY)).toBeNull();
+    expect(sessionStorage.getItem(STORAGE_KEY)).toBeNull();
   });
 
   it('expires after 10 seconds', () => {
@@ -45,7 +45,7 @@ describe('saveHandoff / takeHandoff', () => {
     ['an unsafe focus key', JSON.stringify({ locale: 'fr', at: Date.now(), focus: 'a"] *' })],
     ['an unknown locale', JSON.stringify({ locale: 'de', at: Date.now() })],
   ])('drops %s', (_label, raw) => {
-    sessionStorage.setItem(KEY, raw);
+    sessionStorage.setItem(STORAGE_KEY, raw);
     const handoff = takeHandoff('fr');
     expect(handoff?.focus).toBeUndefined();
     if (raw.includes('"de"') || raw === '{') expect(handoff).toBeUndefined();

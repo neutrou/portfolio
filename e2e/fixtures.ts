@@ -1,11 +1,9 @@
 import AxeBuilder from '@axe-core/playwright';
 import { test as base, expect } from '@playwright/test';
 
-/** WCAG levels every page must pass. */
 const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 type Fixtures = {
-  /** Returns an axe scan of the current page, limited to the WCAG A/AA rules. */
   makeAxeBuilder: () => AxeBuilder;
 };
 

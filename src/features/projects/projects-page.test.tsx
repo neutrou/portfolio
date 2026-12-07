@@ -15,7 +15,7 @@ const project = (slug: string, number: number, overrides: Partial<Project> = {})
   category: 'web-app',
   context: 'production',
   year: 2026,
-  team: 1,
+  teamSize: 1,
   title: { en: `Title ${number}`, fr: `Titre ${number}` },
   description: { en: `Description ${number}.`, fr: `Description ${number}.` },
   stack: ['TypeScript'],
@@ -23,8 +23,8 @@ const project = (slug: string, number: number, overrides: Partial<Project> = {})
 });
 
 const views = (locale: 'en' | 'fr' = 'en') =>
-  [project('a', 1), project('b', 2, { context: 'scratch', team: 3 }), project('c', 3)].map((p) =>
-    toProjectView(p, locale),
+  [project('a', 1), project('b', 2, { context: 'scratch', teamSize: 3 }), project('c', 3)].map(
+    (p) => toProjectView(p, locale),
   );
 
 describe('toProjectView', () => {
@@ -34,7 +34,7 @@ describe('toProjectView', () => {
     ['fr', 1, 'En production · 2026 · Solo'],
     ['fr', 2, 'En production · 2026 · Équipe de 2'],
   ] as const)('%s, team of %i: "%s"', (locale, team, facts) => {
-    expect(toProjectView(project('a', 1, { team }), locale).facts).toBe(facts);
+    expect(toProjectView(project('a', 1, { teamSize: team }), locale).facts).toBe(facts);
   });
 
   it('pads the number and puts it in the placeholder', () => {
@@ -59,7 +59,7 @@ describe('ProjectsTitle', () => {
 
 describe('ProjectIndex', () => {
   const renderIndex = () =>
-    render(<ProjectIndex projects={views()} label="Projects" emptyLabel="Nothing" />);
+    render(<ProjectIndex projects={views()} ariaLabel="Projects" noMatchLabel="Nothing" />);
   const tabs = () => screen.getAllByRole('tab');
   const panel = () => screen.getByRole('tabpanel');
   // Selecting writes to the URL: every test starts from a clean one.
@@ -168,8 +168,8 @@ describe('ProjectIndex', () => {
       render(
         <ProjectIndex
           projects={[views()[0]] as ReturnType<typeof views>}
-          label="Projects"
-          emptyLabel="Nothing"
+          ariaLabel="Projects"
+          noMatchLabel="Nothing"
         />,
       );
       expect(screen.getByText('Nothing')).toBeInTheDocument();
@@ -205,12 +205,12 @@ describe('ProjectFilter', () => {
           { value: 'production', label: 'In production' },
           { value: 'scratch', label: 'From scratch' },
         ]}
-        contexts={['production', 'scratch', 'production']}
+        projectContexts={['production', 'scratch', 'production']}
         labels={{
-          group: 'Filter projects',
-          empty: 'No projects here yet',
-          count: '{count} projects',
-          countOne: '1 project',
+          ariaLabel: 'Filter projects',
+          noMatch: 'No projects here yet',
+          shownCount: '{count} projects',
+          shownCountOne: '1 project',
         }}
       />,
     );
@@ -253,8 +253,13 @@ describe('ProjectFilter', () => {
     render(
       <ProjectFilter
         options={[{ value: 'scratch', label: 'From scratch' }]}
-        contexts={['production']}
-        labels={{ group: 'g', empty: 'No projects here yet', count: '{count}', countOne: '1' }}
+        projectContexts={['production']}
+        labels={{
+          ariaLabel: 'g',
+          noMatch: 'No projects here yet',
+          shownCount: '{count}',
+          shownCountOne: '1',
+        }}
       />,
     );
     fireEvent.click(chip('From scratch'));
@@ -275,19 +280,19 @@ describe('ProjectCards', () => {
 
   it('filtered by ?context=; a line when nothing matches', () => {
     window.history.replaceState(null, '', '/en/projects?context=scratch');
-    const { rerender } = render(<ProjectCards projects={views()} emptyLabel="Nothing" />);
+    const { rerender } = render(<ProjectCards projects={views()} noMatchLabel="Nothing" />);
     expect(screen.getAllByRole('article').map((card) => card.dataset['anchor'])).toEqual([
       'project-b',
     ]);
     rerender(
-      <ProjectCards projects={[views()[0]] as ReturnType<typeof views>} emptyLabel="Nothing" />,
+      <ProjectCards projects={[views()[0]] as ReturnType<typeof views>} noMatchLabel="Nothing" />,
     );
     expect(screen.queryByRole('article')).toBeNull();
     expect(screen.getByText('Nothing')).toBeInTheDocument();
   });
 
   it('one card per project, in order, numbered, with its anchor and no links', () => {
-    render(<ProjectCards projects={views('fr')} emptyLabel="Rien" />);
+    render(<ProjectCards projects={views('fr')} noMatchLabel="Rien" />);
     const cards = screen.getAllByRole('article');
     expect(cards.map((card) => card.dataset['anchor'])).toEqual([
       'project-a',
