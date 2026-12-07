@@ -56,6 +56,22 @@ export const en = {
     ctaTitle: 'Have a project in mind?',
     cta: 'Get in touch',
   },
+  about: {
+    whoLabel: 'Who I am',
+    whoTitle: 'From the first sketch to the last deploy.',
+    introSchool:
+      "I'm a fullstack engineer trained at [[42]], a school with no teachers and no lectures, where you learn by building [[real projects]]. That's still how I work: hands-on, curious, and always learning whatever the project needs next.",
+    introTeamwork:
+      "Most of my work has been built in [[teams]], from group projects at 42 to [[production code]] during my internship in Luxembourg's [[public health administration]].",
+    introExplaining:
+      'I like explaining technical choices in plain words, and [[helping]] the people around me grow while we build.',
+    introOffTheClock:
+      "Off the clock, you'll probably find me [[climbing]], trying a new [[coffee]] spot, or anywhere with [[good music]] playing.",
+    talk: "Let's talk",
+    downloadCv: 'Download CV',
+    howLabel: 'How I work',
+    howTitle: 'One step at a time.',
+  },
   /** `[[…]]` marks the accent words. */
   home: {
     kicker: 'Fullstack software engineer',

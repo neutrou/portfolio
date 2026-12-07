@@ -29,7 +29,7 @@ export function SectionHeader({
   return (
     <>
       <Eyebrow className={cx('text-12 md:text-13', labelClassName)}>
-        {index} · {label}
+        {`${index} · ${label}`}
       </Eyebrow>
       <Heading id={titleId} className={cx('font-bold font-display uppercase', titleClassName)}>
         {title}

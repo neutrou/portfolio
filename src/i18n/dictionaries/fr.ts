@@ -57,6 +57,22 @@ export const fr = {
     ctaTitle: 'Un projet en tête ?',
     cta: 'Me contacter',
   },
+  about: {
+    whoLabel: 'Qui je suis',
+    whoTitle: 'Du premier croquis au dernier déploiement.',
+    introSchool:
+      "Je suis ingénieur fullstack, formé à [[42]], une école sans professeurs ni cours magistraux, où l'on apprend en construisant de [[vrais projets]]. C'est toujours ma façon de travailler : concret, curieux, et toujours prêt à apprendre ce dont le projet a besoin.",
+    introTeamwork:
+      "J'ai surtout travaillé en [[équipe]], des projets de groupe à 42 au [[code en production]] pendant mon stage à l'[[administration de la santé publique]] du Luxembourg.",
+    introExplaining:
+      "J'aime expliquer les choix techniques avec des mots simples, et [[aider]] les personnes autour de moi à progresser pendant que nous construisons.",
+    introOffTheClock:
+      'En dehors du travail, vous me trouverez sûrement en train de [[grimper]], de tester un nouveau [[café]], ou partout où passe de la [[bonne musique]].',
+    talk: 'Parlons-en',
+    downloadCv: 'Télécharger mon CV',
+    howLabel: 'Ma façon de travailler',
+    howTitle: 'Une étape à la fois.',
+  },
   home: {
     kicker: 'Ingénieur logiciel fullstack',
     headline: 'Votre problème est mon [[prochain projet]].',
