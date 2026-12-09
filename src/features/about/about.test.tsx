@@ -1,7 +1,9 @@
 import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { AboutExperience } from './about-experience';
 import { AboutIntro } from './about-intro';
 import { AboutProcess } from './about-process';
+import { AboutToolkit } from './about-toolkit';
 
 const accentWords = (container: HTMLElement) =>
   [...container.querySelectorAll('p .text-accent')].map((span) => span.textContent);
@@ -98,5 +100,93 @@ describe('AboutProcess', () => {
     expect(screen.getAllByRole('heading', { level: 3 })[0]).toHaveTextContent(
       "J'écoute d'abord votre histoire.",
     );
+  });
+});
+
+describe('AboutToolkit', () => {
+  it('is a section named by its h2, under the "03 · Toolkit" label', () => {
+    render(<AboutToolkit locale="en" />);
+    const section = screen.getByRole('region', { name: 'What I build with.' });
+    expect(within(section).getByText('03 · Toolkit')).toBeInTheDocument();
+  });
+
+  it('lists every technology under its column title', () => {
+    const { container } = render(<AboutToolkit locale="en" />);
+    expect(
+      screen.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent),
+    ).toEqual(['Languages', 'Frontend', 'Backend', 'Infra']);
+    const infra = container.querySelector('[data-anchor="toolkit-infra"]');
+    expect(
+      [...(infra?.querySelectorAll('li') ?? [])].map((item) => item.firstChild?.textContent),
+    ).toEqual(['Docker', 'PostgreSQL', 'Git providers CI/CD', 'Vercel']);
+  });
+
+  it('only the most used technologies are focusable, each described by its own tooltip', () => {
+    const { container } = render(<AboutToolkit locale="en" />);
+    const mostUsed = screen
+      .getAllByRole('listitem')
+      .filter((item) => item.hasAttribute('tabindex'));
+    expect(mostUsed.map((item) => item.getAttribute('aria-label'))).toEqual([
+      'TypeScript, my daily driver',
+      'C#, a core language',
+      'Angular, my main frontend framework',
+      '.NET, my go-to backend',
+      'Docker, used on every project',
+      'PostgreSQL, my default database',
+    ]);
+    expect(mostUsed[1]).toHaveAccessibleDescription(
+      'Strongly typed, structured backends I know inside out.',
+    );
+    const tooltipIds = [...container.querySelectorAll('[role="tooltip"]')].map(({ id }) => id);
+    expect(mostUsed.map((item) => item.getAttribute('aria-describedby'))).toEqual(tooltipIds);
+    expect(new Set(tooltipIds).size).toBe(mostUsed.length);
+  });
+
+  it('in French', () => {
+    render(<AboutToolkit locale="fr" />);
+    expect(screen.getByRole('region', { name: 'Avec quoi je construis.' })).toBeInTheDocument();
+    expect(screen.getByText('03 · Outils')).toBeInTheDocument();
+    expect(screen.getByLabelText('Docker, sur chaque projet')).toHaveAccessibleDescription(
+      'Tout ce que je livre tourne dans des conteneurs, du développement local au déploiement.',
+    );
+  });
+});
+
+describe('AboutExperience', () => {
+  const dates = () =>
+    screen.getAllByRole('listitem').map((entry) => entry.firstElementChild?.textContent);
+
+  it('is a section named by its h2, under the "04 · Experience" label', () => {
+    render(<AboutExperience locale="en" />);
+    const section = screen.getByRole('region', { name: "Where I've built so far." });
+    expect(within(section).getByText('04 · Experience')).toBeInTheDocument();
+  });
+
+  it('lists the entries in order: dates, role and organization, summary', () => {
+    const { container } = render(<AboutExperience locale="en" />);
+    expect(dates()).toEqual(['Apr 2026 - Sep 2026', 'Feb 2024 - present', 'Jul 2024 - Jul 2026']);
+    expect(
+      screen.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent),
+    ).toEqual([
+      'Fullstack developer intern · Direction de la santé, Luxembourg',
+      'Software engineering student · 42 Luxembourg',
+      'Event manager · 42 Luxembourg Student Association',
+    ]);
+    expect(accentWords(container)).toEqual([
+      'Angular',
+      '.NET',
+      'web apps',
+      'low-level',
+      '20+',
+      '150',
+    ]);
+  });
+
+  it('in French, with numeric months', () => {
+    render(<AboutExperience locale="fr" />);
+    expect(
+      screen.getByRole('region', { name: "Là où j'ai construit jusqu'ici." }),
+    ).toBeInTheDocument();
+    expect(dates()).toEqual(['04/2026 - 09/2026', '02/2024 - présent', '07/2024 - 07/2026']);
   });
 });

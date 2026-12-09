@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import { Footer } from '@/components/layout/footer';
 import { Header } from '@/components/layout/header';
+import { AboutExperience } from '@/features/about/about-experience';
 import { AboutIntro } from '@/features/about/about-intro';
 import { AboutProcess } from '@/features/about/about-process';
+import { AboutToolkit } from '@/features/about/about-toolkit';
 import { getDictionary } from '@/i18n/get-dictionary';
 import { localeParam } from '@/i18n/locale-param';
 import { buildMetadata } from '@/lib/metadata';
@@ -26,6 +28,8 @@ export default async function About({ params }: PageProps<'/[locale]/about'>) {
       >
         <AboutIntro locale={locale} />
         <AboutProcess locale={locale} />
+        <AboutToolkit locale={locale} />
+        <AboutExperience locale={locale} />
       </main>
       <Footer locale={locale} />
     </>

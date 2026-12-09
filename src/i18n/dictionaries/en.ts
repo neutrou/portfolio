@@ -71,6 +71,13 @@ export const en = {
     downloadCv: 'Download CV',
     howLabel: 'How I work',
     howTitle: 'One step at a time.',
+    toolkitLabel: 'Toolkit',
+    toolkitTitle: 'What I build with.',
+    mostUsedHover: 'Most used · hover for details',
+    mostUsedTap: 'Most used · tap for details',
+    experienceLabel: 'Experience',
+    experienceTitle: "Where I've built so far.",
+    present: 'present',
   },
   /** `[[…]]` marks the accent words. */
   home: {

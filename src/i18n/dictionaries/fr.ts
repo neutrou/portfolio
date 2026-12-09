@@ -72,6 +72,13 @@ export const fr = {
     downloadCv: 'Télécharger mon CV',
     howLabel: 'Ma façon de travailler',
     howTitle: 'Une étape à la fois.',
+    toolkitLabel: 'Outils',
+    toolkitTitle: 'Avec quoi je construis.',
+    mostUsedHover: 'Les plus utilisés · survolez pour les détails',
+    mostUsedTap: 'Les plus utilisés · touchez pour les détails',
+    experienceLabel: 'Expérience',
+    experienceTitle: "Là où j'ai construit jusqu'ici.",
+    present: 'présent',
   },
   home: {
     kicker: 'Ingénieur logiciel fullstack',

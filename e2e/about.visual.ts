@@ -29,3 +29,23 @@ for (const locale of ['en', 'fr']) {
     });
   });
 }
+
+test('toolkit tooltip', async ({ page }) => {
+  await page.goto('/en/about');
+  await page.evaluate(() => document.fonts.ready);
+  await page.getByLabel('.NET, my go-to backend').hover();
+  await expect(page.locator('[data-anchor="about-toolkit"]')).toHaveScreenshot('tooltip.png');
+});
+
+test.describe('mobile', () => {
+  test.use(MOBILE);
+
+  test('toolkit tooltip, right column', async ({ page }) => {
+    await page.goto('/en/about');
+    await page.evaluate(() => document.fonts.ready);
+    await page.getByLabel('Docker, used on every project').tap();
+    await expect(page.locator('[data-anchor="about-toolkit"]')).toHaveScreenshot(
+      'tooltip-mobile.png',
+    );
+  });
+});

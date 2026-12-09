@@ -5,7 +5,6 @@ export const experienceEntrySchema = z
   .strictObject({
     id: slug,
     start: month,
-    /** Omitted while ongoing: the timeline shows "present" in the page's language. */
     end: month.optional(),
     role: localized(text),
     org: localized(text),
@@ -16,7 +15,6 @@ export const experienceEntrySchema = z
     message: 'end is before start',
   });
 
-/** In display order (the timeline isn't sorted by date). */
 export const experienceSchema = z.array(experienceEntrySchema).superRefine((entries, ctx) => {
   checkUnique(
     ctx,
