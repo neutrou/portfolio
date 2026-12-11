@@ -56,6 +56,11 @@
 
 @layer base {
   body {
+    /* A classic scrollbar takes room only on pages that scroll, which moved the centered
+       header and footer between pages: the same width on the left keeps them put. It's 0
+       with overlay scrollbars (macOS, mobile). Not `scrollbar-gutter`, which headless
+       Chromium reserves even with hidden scrollbars. */
+    padding-left: calc(100vw - 100%);
     background-color: var(--color-bg);
     color: var(--color-fg);
     -webkit-font-smoothing: antialiased;

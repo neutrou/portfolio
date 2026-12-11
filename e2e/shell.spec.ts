@@ -112,3 +112,35 @@ test.describe('footer', () => {
     });
   }
 });
+
+test.describe('classic scrollbars', () => {
+  test.skip(({ isMobile }) => isMobile, 'Mobile scrollbars overlay the page');
+
+  test('the header and footer content stay put between pages that scroll and pages that do not', async ({
+    playwright,
+    baseURL,
+  }) => {
+    // Playwright's headless Chromium hides scrollbars; this flag brings back the classic ones.
+    const browser = await playwright.chromium.launch({ ignoreDefaultArgs: ['--hide-scrollbars'] });
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    const boxes = [];
+    for (const path of ['/en', '/en/projects', '/en/about', '/en/nope']) {
+      await page.goto(new URL(path, baseURL).href);
+      boxes.push(
+        await page.evaluate(() => ({
+          nav: document.querySelector('header nav')?.getBoundingClientRect().toJSON(),
+          logo: document.querySelector('header a')?.getBoundingClientRect().toJSON(),
+          footer: document.querySelector('footer')?.getBoundingClientRect().x,
+        })),
+      );
+    }
+    await page.goto(new URL('/en/about', baseURL).href);
+    const scrollbar = await page.evaluate(() => innerWidth - document.documentElement.clientWidth);
+    await browser.close();
+
+    expect(scrollbar).toBeGreaterThan(0);
+    for (const box of boxes.slice(1)) {
+      expect(box).toEqual(boxes[0]);
+    }
+  });
+});
