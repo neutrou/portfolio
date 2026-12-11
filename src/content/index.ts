@@ -1,7 +1,9 @@
 import 'server-only';
+import { site } from '@/config/site';
 import { experience as experienceInput } from './experience';
 import { processSteps as processInput } from './process';
 import { projects as projectsInput } from './projects';
+import { cvSchema } from './schemas/cv';
 import { experienceSchema } from './schemas/experience';
 import { processSchema } from './schemas/process';
 import { projectsSchema } from './schemas/project';
@@ -28,3 +30,5 @@ export const experience = experienceSchema.parse(experienceInput);
 export const toolkit = toolkitSchema.parse(toolkitInput);
 
 export const processSteps = processSchema.parse(processInput);
+
+export const cv = cvSchema.parse(site.cv);

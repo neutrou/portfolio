@@ -1,10 +1,22 @@
 import { render, screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { cv as realCv } from '@/content';
 import { AboutContact } from './about-contact';
 import { AboutExperience } from './about-experience';
 import { AboutIntro } from './about-intro';
 import { AboutProcess } from './about-process';
 import { AboutToolkit } from './about-toolkit';
+
+const cv = vi.hoisted((): typeof realCv => ({}));
+vi.mock('@/content', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/content')>()),
+  cv,
+}));
+
+afterEach(() => {
+  delete cv.en;
+  delete cv.fr;
+});
 
 const accentWords = (container: HTMLElement) =>
   [...container.querySelectorAll('p .text-accent')].map((span) => span.textContent);
@@ -48,10 +60,29 @@ describe('AboutIntro', () => {
     );
   });
 
-  it('"Let\'s talk" goes to the contact section; "Download CV" is disabled while there is no CV', () => {
+  it('"Let\'s talk" goes to the contact section', () => {
     render(<AboutIntro locale="en" />);
     expect(screen.getByRole('link', { name: "Let's talk" })).toHaveAttribute('href', '#contact');
-    expect(screen.getByRole('button', { name: 'Download CV' })).toBeDisabled();
+  });
+
+  it('"Download CV" is a disabled button, out of the tab order, while there is no CV', () => {
+    cv.fr = '/cv/cv-fr.pdf';
+    render(<AboutIntro locale="en" />);
+    const button = screen.getByRole('button', { name: 'Download CV' });
+    expect(button).toBeDisabled();
+    button.focus();
+    expect(button).not.toHaveFocus();
+    expect(screen.queryByRole('link', { name: 'Download CV' })).toBeNull();
+  });
+
+  it('"Download CV" downloads the CV of the page\'s locale once there is one', () => {
+    cv.en = '/cv/cv-en.pdf';
+    cv.fr = '/cv/cv-fr.pdf';
+    render(<AboutIntro locale="en" />);
+    const link = screen.getByRole('link', { name: 'Download CV' });
+    expect(link).toHaveAttribute('href', '/cv/cv-en.pdf');
+    expect(link).toHaveAttribute('download', 'Victor-Algranti-CV-EN.pdf');
+    expect(screen.queryByRole('button', { name: 'Download CV' })).toBeNull();
   });
 
   it('shows the ScanHud, hidden from assistive technology', () => {
@@ -70,6 +101,14 @@ describe('AboutIntro', () => {
     expect(accentWords(container)).toContain('administration de la santé publique');
     expect(screen.getByRole('link', { name: 'Parlons-en' })).toHaveAttribute('href', '#contact');
     expect(screen.getByRole('button', { name: 'Télécharger mon CV' })).toBeDisabled();
+  });
+
+  it('in French, with a CV', () => {
+    cv.fr = '/cv/cv-fr.pdf';
+    render(<AboutIntro locale="fr" />);
+    const link = screen.getByRole('link', { name: 'Télécharger mon CV' });
+    expect(link).toHaveAttribute('href', '/cv/cv-fr.pdf');
+    expect(link).toHaveAttribute('download', 'Victor-Algranti-CV-FR.pdf');
   });
 });
 

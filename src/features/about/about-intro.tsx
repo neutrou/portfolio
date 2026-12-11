@@ -3,6 +3,7 @@ import { Eyebrow } from '@/components/ui/eyebrow';
 import { Highlight } from '@/components/ui/highlight';
 import { ArrowDownIcon, DownloadIcon } from '@/components/ui/icons';
 import { ScanHud } from '@/components/ui/scan-hud';
+import { cv } from '@/content';
 import type { Locale } from '@/i18n/config';
 import { getDictionary } from '@/i18n/get-dictionary';
 import { cx } from '@/lib/cx';
@@ -15,6 +16,17 @@ import { cx } from '@/lib/cx';
 
 export function AboutIntro({ locale }: { locale: Locale }) {
   const t = getDictionary(locale).about;
+  const cvPath = cv[locale];
+  const cvButtonClassName = cx(
+    'btn-h-56 md:btn-h-52',
+    'max-md:order-1 max-md:flex max-md:[&>span]:flex-1 max-md:[&>span]:justify-center',
+  );
+  const cvButtonContent = (
+    <>
+      {t.downloadCv}
+      <DownloadIcon size={16} />
+    </>
+  );
 
   return (
     <section
@@ -63,17 +75,20 @@ export function AboutIntro({ locale }: { locale: Locale }) {
               {t.talk}
               <ArrowDownIcon size={20} className="md:size-4.5" />
             </Button>
-            <Button
-              variant="secondary"
-              disabled
-              className={cx(
-                'btn-h-56 md:btn-h-52',
-                'max-md:order-1 max-md:flex max-md:[&>span]:flex-1 max-md:[&>span]:justify-center',
-              )}
-            >
-              {t.downloadCv}
-              <DownloadIcon size={16} />
-            </Button>
+            {cvPath ? (
+              <Button
+                variant="secondary"
+                href={cvPath}
+                download={`Victor-Algranti-CV-${locale.toUpperCase()}.pdf`}
+                className={cvButtonClassName}
+              >
+                {cvButtonContent}
+              </Button>
+            ) : (
+              <Button variant="secondary" disabled className={cvButtonClassName}>
+                {cvButtonContent}
+              </Button>
+            )}
           </div>
         </div>
         <div className="max-md:contents md:flex md:min-w-[min(320px,100%)] md:flex-[1_1_320px]">

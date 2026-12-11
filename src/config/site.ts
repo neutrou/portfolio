@@ -1,4 +1,7 @@
 import { type AvailabilityInput, availabilitySchema } from '@/content/schemas/availability';
+import type { CvInput } from '@/content/schemas/cv';
+
+const cv: CvInput = {};
 
 export const site = {
   name: 'Victor Algranti',
@@ -12,6 +15,7 @@ export const site = {
       url: 'https://www.linkedin.com/in/victor-algranti',
     },
   },
+  cv,
   availability: availabilitySchema.parse({
     status: 'open',
     role: {

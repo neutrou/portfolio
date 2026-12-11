@@ -1,4 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
+import { site } from '@/config/site';
 import { expect, test } from './fixtures';
 
 const ACCENT = 'rgb(245, 229, 10)';
@@ -52,6 +53,8 @@ const emailPanel = (page: Page) => page.locator('[data-anchor="contact-email"]')
 const mostUsed = (page: Page) => toolkit(page).locator('li[tabindex="0"]');
 const hud = (page: Page) =>
   page.locator('main [aria-hidden="true"]:has(> svg[viewBox="0 0 400 400"])');
+const cvButton = (scope: Page | Locator, locale: 'en' | 'fr') =>
+  scope.getByRole(site.cv[locale] ? 'link' : 'button', { name: COPY[locale].cv });
 const box = async (locator: Locator) => {
   const rect = await locator.boundingBox();
   if (!rect) throw new Error('not rendered');
@@ -71,7 +74,6 @@ for (const locale of ['en', 'fr'] as const) {
     await expect(section.getByRole('heading', { level: 1 })).toHaveText(t.title);
     await expect(section.getByText(t.highlight, { exact: true })).toHaveCSS('color', ACCENT);
     await expect(section.getByRole('link', { name: t.talk })).toHaveAttribute('href', '#contact');
-    await expect(section.getByRole('button', { name: t.cv })).toBeDisabled();
     const steps = page.getByRole('region', { name: t.process }).getByRole('heading', { level: 3 });
     await expect(steps).toHaveText([...t.steps]);
     const tools = page.getByRole('region', { name: t.toolkit });
@@ -83,6 +85,28 @@ for (const locale of ['en', 'fr'] as const) {
     const channels = page.getByRole('region', { name: t.contact }).getByRole('listitem');
     await expect(channels).toContainText([...t.channels]);
     expect((await makeAxeBuilder().analyze()).violations).toEqual([]);
+  });
+
+  test(`/${locale}/about: "Download CV" is disabled while there is no CV`, async ({ page }) => {
+    test.skip(Boolean(site.cv[locale]), 'a CV is set');
+    await page.goto(`/${locale}/about`);
+    await expect(cvButton(page.locator('main'), locale)).toBeDisabled();
+  });
+
+  test(`/${locale}/about: "Download CV" downloads the PDF`, async ({ page }) => {
+    const path = site.cv[locale];
+    if (!path) return test.skip(true, 'no CV yet');
+    await page.goto(`/${locale}/about`);
+    const link = cvButton(page.locator('main'), locale);
+    await expect(link).toHaveAttribute('href', path);
+
+    const response = await page.request.get(path);
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toBe('application/pdf');
+    expect((await response.body()).byteLength).toBeGreaterThan(0);
+
+    const [download] = await Promise.all([page.waitForEvent('download'), link.click()]);
+    expect(download.suggestedFilename()).toBe(`Victor-Algranti-CV-${locale.toUpperCase()}.pdf`);
   });
 
   test(`/${locale}/about: nothing overflows`, async ({ page }) => {
@@ -116,7 +140,7 @@ test('intro layout per breakpoint, as on the boards', async ({ page, isMobile })
   const text = await box(section.locator('p').first());
   const scan = await box(hud(page));
   const talk = await box(section.getByRole('link', { name: COPY.en.talk }));
-  const cv = await box(section.getByRole('button', { name: COPY.en.cv }));
+  const cv = await box(cvButton(section, 'en'));
 
   if (isMobile) {
     expect(scan.y).toBe(title.y + title.height + 22);
@@ -187,7 +211,10 @@ for (const locale of ['en', 'fr'] as const) {
     const items = page.locator('main li[tabindex="0"]');
     await expect(items).toHaveCount(6);
     const allItems = await items.all();
-    await page.getByRole('link', { name: COPY[locale].talk }).focus();
+    const lastIntroControl = site.cv[locale]
+      ? cvButton(page, locale)
+      : page.getByRole('link', { name: COPY[locale].talk });
+    await lastIntroControl.focus();
     for (const [index, item] of allItems.entries()) {
       await page.keyboard.press('Tab');
       await expect(item).toBeFocused();
