@@ -2,7 +2,12 @@
 
 export function Skyline({ className }: { className: string }) {
   return (
-    <svg preserveAspectRatio="xMidYMax slice" viewBox="0 0 1440 700" className={className}>
+    <svg
+      preserveAspectRatio="xMidYMax slice"
+      viewBox="0 0 1440 700"
+      aria-hidden="true"
+      className={className}
+    >
       <defs>
         <linearGradient id="sky3c" x1="0" x2="0" y1="0" y2="1">
           <stop offset="0" stopColor="#0a0b10" />

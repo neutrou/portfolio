@@ -4,10 +4,14 @@ import { NotFoundPage } from '@/features/not-found/not-found-page';
 import { isLocale } from '@/i18n/config';
 import { getDictionary } from '@/i18n/get-dictionary';
 
-/* not-found.tsx receives no params: the locale comes from the root layout's segment. */
+/*
+ * For a page's own notFound() (the kit in production). Unknown URLs never get
+ * here: the proxy sends them to the prerendered [locale]/404.
+ * not-found.tsx receives no params: the locale comes from the root layout's segment.
+ */
 async function notFoundLocale() {
   const value = await rootLocale();
-  if (!isLocale(value)) throw new Error(`not-found rendered for unknown locale "${value}"`);
+  if (!isLocale(value)) throw new Error(`no 404 page for the locale "${value}"`);
   return value;
 }
 

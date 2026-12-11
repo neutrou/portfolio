@@ -1,5 +1,11 @@
 // @vitest-environment node
-import { getRedirectUrl, unstable_doesMiddlewareMatch } from 'next/experimental/testing/server';
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import {
+  getRedirectUrl,
+  getRewrittenUrl,
+  unstable_doesMiddlewareMatch,
+} from 'next/experimental/testing/server';
 import { NextRequest } from 'next/server';
 import { describe, expect, it } from 'vitest';
 import { locales } from '@/i18n/config';
@@ -22,8 +28,26 @@ describe('proxy matcher', () => {
   );
 
   it.each([
-    ...locales.flatMap((locale) => [`/${locale}`, `/${locale}/`, `/${locale}/about`]),
-    '/en/kit',
+    '/en/nope',
+    '/fr/a/b',
+    '/en/about/x',
+    '/en/abouts',
+    '/en/404',
+    '/en/wp-login.php',
+    '/fr/nope.txt',
+  ])('runs on %s (an unknown localized path)', (url) => {
+    expect(runsOn(url)).toBe(true);
+  });
+
+  it.each([
+    ...locales.flatMap((locale) => [
+      `/${locale}`,
+      `/${locale}/`,
+      `/${locale}/about`,
+      `/${locale}/projects`,
+      `/${locale}/kit`,
+    ]),
+    '/en/projects/',
     '/_next/static/chunks/main.js',
     '/_next/static/media/font.woff2',
     '/_next/image',
@@ -41,6 +65,23 @@ describe('proxy matcher', () => {
   it('skips exactly the locales of i18n/config (the matcher has to repeat them)', () => {
     const skipped = (config.matcher[0] ?? '').match(/\(\?:([a-z|]+)\)/)?.[1]?.split('|');
     expect(skipped).toEqual([...locales]);
+  });
+
+  it('skips exactly the routes under src/app/[locale] (the matcher has to repeat them)', () => {
+    // Files that don't add a URL of their own; any other file (opengraph-image.tsx…) does.
+    const conventions = /^(page|layout|not-found|loading|error|template|default)\.tsx$/;
+    const segments = (dir: string): string[] =>
+      readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+        if (entry.isDirectory()) {
+          return entry.name.startsWith('(') ? segments(join(dir, entry.name)) : [entry.name];
+        }
+        return conventions.test(entry.name) ? [] : [entry.name.replace(/\.\w+$/, '')];
+      });
+    const routes = segments(join(import.meta.dirname, 'app/[locale]')).filter(
+      (segment) => segment !== '404',
+    );
+    const skipped = (config.matcher[0] ?? '').match(/\/\(\?:([a-z|-]+)\)/)?.[1]?.split('|');
+    expect(skipped).toEqual(routes.sort());
   });
 });
 
@@ -71,9 +112,14 @@ describe('proxy', () => {
     expect(proxy(request('/')).headers.get('vary')).toBe('Cookie, Accept-Language');
   });
 
-  it('lets already-localized paths through', () => {
-    const response = proxy(request('/fr/about'));
+  it.each([
+    ['/en/nope', `${ORIGIN}/en/404`],
+    ['/fr/a/b', `${ORIGIN}/fr/404`],
+    ['/en/404', `${ORIGIN}/en/404`],
+  ])('shows the localized 404 page on %s, with a 404 status', (path, target) => {
+    const response = proxy(request(path));
+    expect(response.status).toBe(404);
+    expect(getRewrittenUrl(response)).toBe(target);
     expect(getRedirectUrl(response)).toBeNull();
-    expect(response.headers.get('x-middleware-next')).toBe('1');
   });
 });

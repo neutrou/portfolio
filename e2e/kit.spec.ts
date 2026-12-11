@@ -32,7 +32,7 @@ test('the page never scrolls sideways (wide demos scroll inside their own box)',
 test('the reduce-motion toggle stops every animation demo', async ({ page }) => {
   const toggle = page.locator('#motion').getByRole('button', { name: /reduce motion/i });
   const demos = page.locator('[data-testid^="animate-"]');
-  await expect(demos).toHaveCount(14);
+  await expect(demos).toHaveCount(19);
   await expect(toggle).toHaveAttribute('aria-pressed', 'false');
 
   for (const demo of await demos.all()) {

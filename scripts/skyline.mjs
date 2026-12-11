@@ -73,7 +73,7 @@ const jsx = svg.replace(
     let props = [...attributes.matchAll(/([\w:-]+)="([^"]*)"/g)]
       .map(([, name, value]) => jsxAttribute(name, value))
       .join('');
-    if (tag === 'svg') props += ' className={className}';
+    if (tag === 'svg') props += ' aria-hidden="true" className={className}';
     return `<${tag}${props}${selfClosing ? ' /' : ''}>`;
   },
 );

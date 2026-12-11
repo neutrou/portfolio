@@ -8,8 +8,6 @@ import type { Locale } from '@/i18n/config';
 import { getDictionary } from '@/i18n/get-dictionary';
 import { cx } from '@/lib/cx';
 
-/* The markup follows the desktop order; `order-first` moves the chip and "Let's talk" up on mobile. */
-
 const FULL_WIDTH_ON_MOBILE = 'max-md:flex max-md:[&>span]:flex-1';
 
 export function Hero({ locale }: { locale: Locale }) {

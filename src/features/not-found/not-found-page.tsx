@@ -61,12 +61,12 @@ export function NotFoundPage({ locale }: { locale: Locale }) {
       <main
         id="main"
         tabIndex={-1}
-        className="relative z-1 mx-auto flex w-full max-w-page flex-1 px-4 py-10 md:min-h-0 md:px-8 md:py-12"
+        className="max-w-page relative z-1 mx-auto flex w-full flex-1 px-4 py-10 md:min-h-0 md:px-8 md:py-12"
       >
         <div className="flex flex-1 flex-col gap-9 md:justify-center md:gap-14">
           <div className="flex flex-col gap-4 md:gap-5.5">
             <Eyebrow className="text-12 md:text-13">{t.notFound.kicker}</Eyebrow>
-            <h1 className="flex flex-col gap-1 font-bold font-display text-34 uppercase leading-[1.02] md:gap-1.5 md:text-62">
+            <h1 className="font-display text-34 md:text-62 flex flex-col gap-1 leading-[1.02] font-bold uppercase md:gap-1.5">
               <span>{t.notFound.line1}</span>
               <span>
                 <Highlight text={t.notFound.line2} />
@@ -83,7 +83,7 @@ export function NotFoundPage({ locale }: { locale: Locale }) {
           >
             <span
               aria-hidden="true"
-              className="absolute top-6.5 left-2.25 h-46.5 w-1.5 bg-signal md:top-2.75 md:right-[14%] md:left-0 md:h-1.5 md:w-auto"
+              className="bg-signal absolute top-6.5 left-2.25 h-46.5 w-1.5 md:top-2.75 md:right-[14%] md:left-0 md:h-1.5 md:w-auto"
             />
             <span
               aria-hidden="true"
@@ -107,7 +107,7 @@ export function NotFoundPage({ locale }: { locale: Locale }) {
                 'md:absolute md:-top-1.5 md:left-[86%] md:min-h-0 md:-translate-x-1/2 md:flex-col md:gap-3',
               )}
             >
-              <span aria-hidden="true" className="h-2.5 w-6 flex-none bg-accent md:h-10 md:w-3.5" />
+              <span aria-hidden="true" className="bg-accent h-2.5 w-6 flex-none md:h-10 md:w-3.5" />
               <span className={STOP_LABEL}>{t.notFound.youAreHere}</span>
             </div>
           </nav>
@@ -124,7 +124,7 @@ export function NotFoundPage({ locale }: { locale: Locale }) {
               {t.notFound.keepRunning}
               <ArrowRightIcon size={18} />
             </Button>
-            <span className="font-mono text-12 text-fg-subtle uppercase tracking-8 md:w-50.5 md:text-center">
+            <span className="text-12 text-fg-subtle tracking-8 font-mono uppercase md:w-50.5 md:text-center">
               {t.notFound.keepRunningHint}
             </span>
           </div>
