@@ -67,7 +67,7 @@ const ICONS = [
   { name: 'ArrowRightIcon', node: <ArrowRightIcon size={18} />, use: 'primary, tertiary' },
   { name: 'ArrowDownIcon', node: <ArrowDownIcon size={18} />, use: 'scroll to #contact' },
   { name: 'DownloadIcon', node: <DownloadIcon size={16} />, use: 'Download CV' },
-  { name: 'ExternalLinkIcon', node: <ExternalLinkIcon size={14} />, use: 'project links' },
+  { name: 'ExternalLinkIcon', node: <ExternalLinkIcon size={22} />, use: 'contact channels' },
 ];
 
 export function PrimitivesSection() {

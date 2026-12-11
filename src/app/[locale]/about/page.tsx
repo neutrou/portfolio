@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Footer } from '@/components/layout/footer';
 import { Header } from '@/components/layout/header';
+import { AboutContact } from '@/features/about/about-contact';
 import { AboutExperience } from '@/features/about/about-experience';
 import { AboutIntro } from '@/features/about/about-intro';
 import { AboutProcess } from '@/features/about/about-process';
@@ -30,6 +31,7 @@ export default async function About({ params }: PageProps<'/[locale]/about'>) {
         <AboutProcess locale={locale} />
         <AboutToolkit locale={locale} />
         <AboutExperience locale={locale} />
+        <AboutContact locale={locale} />
       </main>
       <Footer locale={locale} />
     </>

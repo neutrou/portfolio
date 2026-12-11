@@ -79,6 +79,22 @@ export const fr = {
     experienceLabel: 'Expérience',
     experienceTitle: "Là où j'ai construit jusqu'ici.",
     present: 'présent',
+    contactLabel: 'Parlons-en',
+    contactTitle: 'Dites-moi ce dont vous avez [[besoin]].',
+    contactIntro:
+      'Un projet freelance, ou juste une idée dont vous voulez discuter. Écrivez-moi, je réponds en général sous un jour ou deux.',
+    fastestWay: 'Le moyen le plus rapide de me joindre',
+    copyEmail: {
+      copy: "Copier l'adresse",
+      copied: 'Copiée',
+      selectToCopy: 'Copiez à la main',
+      pressAndHoldToCopy: 'Appui long pour copier',
+    },
+    writeEmail: 'Écrire un e-mail',
+    elsewhere: 'Ailleurs',
+    coffee: 'Prendre un café',
+    coffeeWhere: 'En personne · Luxembourg',
+    coffeeSubject: 'Un café ?',
   },
   home: {
     kicker: 'Ingénieur logiciel fullstack',

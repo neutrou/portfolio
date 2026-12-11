@@ -1,5 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { AboutContact } from './about-contact';
 import { AboutExperience } from './about-experience';
 import { AboutIntro } from './about-intro';
 import { AboutProcess } from './about-process';
@@ -188,5 +189,60 @@ describe('AboutExperience', () => {
       screen.getByRole('region', { name: "Là où j'ai construit jusqu'ici." }),
     ).toBeInTheDocument();
     expect(dates()).toEqual(['04/2026 - 09/2026', '02/2024 - présent', '07/2024 - 07/2026']);
+  });
+});
+
+describe('AboutContact', () => {
+  const channels = () =>
+    within(screen.getByRole('list'))
+      .getAllByRole('link')
+      .map((link) => [link.textContent, link.getAttribute('href')]);
+
+  it('is the #contact section, named by its h2, under the "05 · Let\'s talk" label', () => {
+    const { container } = render(<AboutContact locale="en" />);
+    const section = screen.getByRole('region', { name: 'Tell me what you need.' });
+    expect(section).toHaveAttribute('id', 'contact');
+    expect(within(section).getByText("05 · Let's talk")).toBeInTheDocument();
+    expect(container.querySelector('h2 .text-accent')).toHaveTextContent('need');
+  });
+
+  it('shows the availability card', () => {
+    render(<AboutContact locale="en" />);
+    expect(screen.getByRole('heading', { level: 3, name: 'Open to work' })).toBeInTheDocument();
+  });
+
+  it('the address and "Write an email" both write to it', () => {
+    render(<AboutContact locale="en" />);
+    for (const name of ['victoralgranti@icloud.com', 'Write an email']) {
+      expect(screen.getByRole('link', { name })).toHaveAttribute(
+        'href',
+        'mailto:victoralgranti@icloud.com',
+      );
+    }
+    expect(screen.getByRole('button', { name: 'Copy address' })).toBeEnabled();
+  });
+
+  it('lists the other channels, numbered by position', () => {
+    render(<AboutContact locale="en" />);
+    expect(channels()).toEqual([
+      ['01LinkedIn/in/victor-algranti', 'https://www.linkedin.com/in/victor-algranti'],
+      ['02GitHub@neutrou', 'https://github.com/neutrou'],
+      [
+        '03Grab a coffeeIn person · Luxembourg',
+        'mailto:victoralgranti@icloud.com?subject=Coffee%3F',
+      ],
+    ]);
+  });
+
+  it('in French', () => {
+    render(<AboutContact locale="fr" />);
+    expect(
+      screen.getByRole('region', { name: 'Dites-moi ce dont vous avez besoin.' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: "Copier l'adresse" })).toBeInTheDocument();
+    expect(channels()[2]).toEqual([
+      '03Prendre un caféEn personne · Luxembourg',
+      'mailto:victoralgranti@icloud.com?subject=Un%20caf%C3%A9%20%3F',
+    ]);
   });
 });

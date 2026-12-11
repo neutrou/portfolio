@@ -78,6 +78,22 @@ export const en = {
     experienceLabel: 'Experience',
     experienceTitle: "Where I've built so far.",
     present: 'present',
+    contactLabel: "Let's talk",
+    contactTitle: 'Tell me what you [[need]].',
+    contactIntro:
+      'Freelance projects or just an idea you want to talk through. Send a message, I usually reply within a day or two.',
+    fastestWay: 'The fastest way to reach me',
+    copyEmail: {
+      copy: 'Copy address',
+      copied: 'Copied',
+      selectToCopy: 'Select to copy',
+      pressAndHoldToCopy: 'Press and hold to copy',
+    },
+    writeEmail: 'Write an email',
+    elsewhere: 'Elsewhere',
+    coffee: 'Grab a coffee',
+    coffeeWhere: 'In person · Luxembourg',
+    coffeeSubject: 'Coffee?',
   },
   /** `[[…]]` marks the accent words. */
   home: {

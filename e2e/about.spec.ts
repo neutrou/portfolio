@@ -16,6 +16,8 @@ const COPY = {
     legend: { hover: 'Most used · hover for details', tap: 'Most used · tap for details' },
     experience: "Where I've built so far.",
     dates: ['Apr 2026 - Sep 2026', 'Feb 2024 - present', 'Jul 2024 - Jul 2026'],
+    contact: 'Tell me what you need.',
+    channels: ['LinkedIn', 'GitHub', 'Grab a coffee'],
   },
   fr: {
     title: 'Du premier croquis au dernier déploiement.',
@@ -36,6 +38,8 @@ const COPY = {
     },
     experience: "Là où j'ai construit jusqu'ici.",
     dates: ['04/2026 - 09/2026', '02/2024 - présent', '07/2024 - 07/2026'],
+    contact: 'Dites-moi ce dont vous avez besoin.',
+    channels: ['LinkedIn', 'GitHub', 'Prendre un café'],
   },
 } as const;
 
@@ -43,6 +47,8 @@ const intro = (page: Page) => page.getByRole('region', { name: COPY.en.title });
 const process = (page: Page) => page.getByRole('region', { name: COPY.en.process });
 const toolkit = (page: Page) => page.getByRole('region', { name: COPY.en.toolkit });
 const experience = (page: Page) => page.getByRole('region', { name: COPY.en.experience });
+const contact = (page: Page) => page.getByRole('region', { name: COPY.en.contact });
+const emailPanel = (page: Page) => page.locator('[data-anchor="contact-email"]');
 const mostUsed = (page: Page) => toolkit(page).locator('li[tabindex="0"]');
 const hud = (page: Page) =>
   page.locator('main [aria-hidden="true"]:has(> svg[viewBox="0 0 400 400"])');
@@ -74,6 +80,8 @@ for (const locale of ['en', 'fr'] as const) {
     await expect(tools.getByText(t.legend.tap)).toBeVisible({ visible: isMobile });
     const entries = page.getByRole('region', { name: t.experience }).getByRole('listitem');
     await expect(entries.locator('> :first-child')).toHaveText([...t.dates]);
+    const channels = page.getByRole('region', { name: t.contact }).getByRole('listitem');
+    await expect(channels).toContainText([...t.channels]);
     expect((await makeAxeBuilder().analyze()).violations).toEqual([]);
   });
 
@@ -241,6 +249,121 @@ test('experience: dates beside the text on desktop, above it on mobile', async (
     expect([date.width, role.x]).toEqual([160, date.x + 160 + 32]);
   }
   await expect(entries.last()).toHaveCSS('border-bottom-width', isMobile ? '1px' : '0px');
+});
+
+test('"Let\'s talk" scrolls to the contact section, clear of the sticky header', async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto('/en/about');
+  await page.evaluate(() => document.fonts.ready);
+  await intro(page).getByRole('link', { name: COPY.en.talk }).click();
+  await expect(page).toHaveURL('/en/about#contact');
+  await expect.poll(async () => Math.round((await box(contact(page))).y)).toBe(isMobile ? 84 : 100);
+  const header = await box(page.getByRole('banner'));
+  expect(header.y + header.height).toBeLessThan(isMobile ? 84 : 100);
+});
+
+test('contact: the order of the blocks per breakpoint, as on the boards', async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto('/en/about');
+  await page.evaluate(() => document.fonts.ready);
+  const title = await box(contact(page).getByRole('heading', { level: 2 }));
+  const card = await box(contact(page).getByRole('heading', { name: 'Open to work' }));
+  const panel = await box(emailPanel(page));
+  const channels = await box(contact(page).getByRole('list'));
+  const copy = await box(contact(page).getByRole('button', { name: 'Copy address' }));
+  const write = await box(contact(page).getByRole('link', { name: 'Write an email' }));
+  expect([copy.height, write.height]).toEqual([56, 56]);
+  if (isMobile) {
+    expect(panel.y).toBeGreaterThan(title.y);
+    expect(card.y).toBeGreaterThan(panel.y + panel.height);
+    expect(channels.y).toBeGreaterThan(card.y);
+    expect(copy.y).toBe(write.y + 56 + 14);
+    expect(copy.width).toBe(write.width);
+  } else {
+    expect(card.x).toBeGreaterThan(title.x + title.width);
+    expect(panel.y).toBeGreaterThan(card.y);
+    expect(channels.y).toBeGreaterThan(panel.y + panel.height);
+    expect([write.x, write.y]).toEqual([copy.x + copy.width + 16, copy.y]);
+  }
+});
+
+test('channel cards: the arrow moves on hover, not under reduced motion', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'Hover needs a mouse');
+  await page.goto('/en/about');
+  const card = contact(page).getByRole('link', { name: 'GitHub' });
+  const arrow = card.locator('svg');
+  await card.hover();
+  await expect(card).toHaveCSS('border-color', 'rgb(74, 80, 104)');
+  await expect(card).toHaveCSS('background-color', 'rgb(21, 24, 35)');
+  await expect(arrow).toHaveCSS('color', ACCENT);
+  await expect(arrow).toHaveCSS('translate', '3px -3px');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(arrow).toHaveCSS('translate', 'none');
+});
+
+test('"Copy address" copies it, then resets', async ({ page, context, makeAxeBuilder }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/en/about');
+  await contact(page).getByRole('button', { name: 'Copy address' }).click();
+  await expect(contact(page).getByRole('button', { name: 'Copied' })).toBeVisible();
+  await expect(contact(page).getByRole('status')).toHaveText('Copied');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+    'victoralgranti@icloud.com',
+  );
+  expect((await makeAxeBuilder().include('#contact').analyze()).violations).toEqual([]);
+  await expect(contact(page).getByRole('button', { name: 'Copy address' })).toBeVisible();
+});
+
+test('"Copy address" says how to copy by hand when the browser refuses', async ({
+  page,
+  isMobile,
+}) => {
+  await page.addInitScript(() => {
+    navigator.clipboard.writeText = () => Promise.reject(new Error('denied'));
+  });
+  await page.goto('/en/about');
+  await contact(page).getByRole('button', { name: 'Copy address' }).click();
+  await expect(
+    contact(page).getByRole('button', {
+      name: isMobile ? 'Press and hold to copy' : 'Select to copy',
+      exact: true,
+    }),
+  ).toBeVisible();
+});
+
+test('a language switch keeps the scroll position and "Copied"', async ({
+  page,
+  context,
+  isMobile,
+}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/en/about');
+  await page.evaluate(() => document.fonts.ready);
+  // The content at the top of the viewport is what stays put: French text is longer below it.
+  const section = page.locator('#contact');
+  await section.evaluate((el) => window.scrollBy(0, el.getBoundingClientRect().top));
+  await contact(page).getByRole('button', { name: 'Copy address' }).click();
+  await expect(contact(page).getByRole('button', { name: 'Copied' })).toBeVisible();
+  const before = (await box(section)).y;
+  expect(Math.abs(before)).toBeLessThanOrEqual(1);
+
+  if (isMobile) {
+    await page.getByRole('button', { name: 'Language: English' }).click();
+    await page.getByRole('menuitemradio', { name: 'Français' }).click();
+  } else {
+    await page.getByRole('link', { name: 'FR Français' }).click();
+  }
+
+  await expect(page).toHaveURL('/fr/about');
+  await expect(page.getByRole('button', { name: 'Copiée' })).toBeVisible();
+  await expect.poll(async () => Math.abs((await box(section)).y - before)).toBeLessThanOrEqual(1);
 });
 
 test('ScanHud: stops moving under reduced motion', async ({ page }) => {

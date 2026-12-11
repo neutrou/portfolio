@@ -5,8 +5,12 @@ export const site = {
   copyrightYear: 2026,
   email: 'victoralgranti@icloud.com',
   socials: {
-    github: { label: 'GitHub', url: 'https://github.com/neutrou' },
-    linkedin: { label: 'LinkedIn', url: 'https://www.linkedin.com/in/victor-algranti' },
+    github: { label: 'GitHub', handle: '@neutrou', url: 'https://github.com/neutrou' },
+    linkedin: {
+      label: 'LinkedIn',
+      handle: '/in/victor-algranti',
+      url: 'https://www.linkedin.com/in/victor-algranti',
+    },
   },
   availability: availabilitySchema.parse({
     status: 'open',
