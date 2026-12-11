@@ -14,10 +14,9 @@ const LINK = cx(
 type FooterProps = {
   locale: Locale;
   topBorder?: boolean;
-  compact?: boolean;
 };
 
-export function Footer({ locale, topBorder = true, compact = false }: FooterProps) {
+export function Footer({ locale, topBorder = true }: FooterProps) {
   const t = getDictionary(locale);
   const links = [
     { href: site.socials.github.url, label: site.socials.github.label },
@@ -28,8 +27,7 @@ export function Footer({ locale, topBorder = true, compact = false }: FooterProp
   return (
     <footer
       className={cx(
-        'relative z-1 mx-auto w-full max-w-page px-4 pt-5 pb-7 md:px-8',
-        compact ? 'md:pt-5 md:pb-6' : 'md:pt-6 md:pb-8',
+        'relative z-1 mx-auto w-full max-w-page px-4 pt-5 pb-7 md:px-8 md:pt-6 md:pb-8',
         topBorder && 'border-line-subtle border-t',
       )}
     >

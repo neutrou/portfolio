@@ -124,8 +124,8 @@ test.describe('desktop', () => {
     expect(footerBottom).toBe(900);
     await expect(tablist(page)).toHaveCSS('overflow-y', 'auto');
     await expect(tablist(page)).toHaveCSS('overscroll-behavior-y', 'contain');
-    await expect(page.getByRole('contentinfo')).toHaveCSS('padding-top', '20px');
-    await expect(page.getByRole('contentinfo')).toHaveCSS('padding-bottom', '24px');
+    await expect(page.getByRole('contentinfo')).toHaveCSS('padding-top', '24px');
+    await expect(page.getByRole('contentinfo')).toHaveCSS('padding-bottom', '32px');
   });
 
   test('the preview fills the height, its width following it (board formula)', async ({ page }) => {

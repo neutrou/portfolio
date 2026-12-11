@@ -63,7 +63,7 @@ export default async function Projects({ params }: PageProps<'/[locale]/projects
         <ProjectCards projects={views} noMatchLabel={t.noMatch} />
         <ProjectsCta locale={locale} />
       </main>
-      <Footer locale={locale} topBorder={false} compact />
+      <Footer locale={locale} topBorder={false} />
     </div>
   );
 }

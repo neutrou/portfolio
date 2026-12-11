@@ -98,6 +98,30 @@ test.describe('footer', () => {
     }
   });
 
+  test('the same height and padding on every page', async ({ page, isMobile }) => {
+    const boxes = [];
+    for (const path of ['/en', '/en/projects', '/en/about', '/en/nope']) {
+      await page.goto(path);
+      boxes.push(
+        await footer(page).evaluate((el) => {
+          const style = getComputedStyle(el);
+          return {
+            height: el.getBoundingClientRect().height - Number.parseFloat(style.borderTopWidth),
+            padding: style.padding,
+          };
+        }),
+      );
+    }
+    expect(boxes[0]).toEqual(
+      isMobile
+        ? { height: 116, padding: '20px 16px 28px' }
+        : { height: 72, padding: '24px 32px 32px' },
+    );
+    for (const box of boxes.slice(1)) {
+      expect(box).toEqual(boxes[0]);
+    }
+  });
+
   for (const path of ['/en', '/en/projects', '/en/about']) {
     test(`${path}: ends the page, at the bottom of the viewport when the page is short`, async ({
       page,

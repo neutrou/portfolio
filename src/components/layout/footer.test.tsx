@@ -30,11 +30,10 @@ describe('Footer', () => {
     expect(footer()).not.toHaveClass('border-t');
   });
 
-  it('uses the compact desktop padding when asked (Projects)', () => {
+  it('has the same desktop padding with or without its top border', () => {
     const { rerender } = render(<Footer locale="en" />);
     expect(footer()).toHaveClass('md:pt-6', 'md:pb-8');
-    rerender(<Footer locale="en" compact />);
-    expect(footer()).toHaveClass('md:pt-5', 'md:pb-6');
-    expect(footer()).not.toHaveClass('md:pt-6');
+    rerender(<Footer locale="en" topBorder={false} />);
+    expect(footer()).toHaveClass('md:pt-6', 'md:pb-8');
   });
 });
