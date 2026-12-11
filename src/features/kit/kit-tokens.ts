@@ -114,8 +114,10 @@ export const textSizes = [
   { className: 'text-34', px: 34 },
   { className: 'text-36', px: 36 },
   { className: 'text-42', px: 42 },
+  { className: 'text-44', px: 44 },
   { className: 'text-46', px: 46 },
   { className: 'text-48', px: 48 },
+  { className: 'text-52', px: 52 },
   { className: 'text-56', px: 56 },
   { className: 'text-62', px: 62 },
 ] as const;

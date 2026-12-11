@@ -12,11 +12,27 @@ const entry = (overrides: Record<string, unknown> = {}) => ({
   ...overrides,
 });
 
+const quote = (overrides: Record<string, unknown> = {}) => ({
+  text: enFr('A real contribution.', 'Une vraie contribution.'),
+  relation: enFr('Supervisor', 'Responsable de stage'),
+  name: 'Jane Doe',
+  role: enFr('Head of IT', 'Responsable informatique'),
+  org: enFr('Direction de la santé', 'Direction de la santé'),
+  translationNote: { en: 'Translated from French' },
+  ...overrides,
+});
+
 describe('experienceSchema', () => {
   it('accepts valid entries, including an ongoing one', () => {
     const { end: _, ...ongoing } = entry({ id: 'school', start: '2024-02' });
     const sameMonth = entry({ id: 'short', start: '2025-01', end: '2025-01' });
     expect(issuePaths(experienceSchema, [entry(), ongoing, sameMonth])).toEqual([]);
+  });
+
+  it('accepts a quote, with or without a translation note', () => {
+    const withNote = entry({ quote: quote() });
+    const withoutNote = entry({ id: 'other', quote: quote({ translationNote: {} }) });
+    expect(issuePaths(experienceSchema, [withNote, withoutNote])).toEqual([]);
   });
 
   it.each([
@@ -32,6 +48,17 @@ describe('experienceSchema', () => {
       '0.summary.en',
     ],
     ['an empty highlight', [entry({ summary: enFr('Ok.', 'Appris [[]].') })], '0.summary.fr'],
+    [
+      'a quote without its French text',
+      [entry({ quote: quote({ text: { en: 'A real contribution.' } }) })],
+      '0.quote.text.fr',
+    ],
+    ['a quote with a blank name', [entry({ quote: quote({ name: ' ' }) })], '0.quote.name'],
+    [
+      'a translation note for an unknown locale',
+      [entry({ quote: quote({ translationNote: { de: 'Aus dem Französischen' } }) })],
+      '0.quote.translationNote',
+    ],
   ])('rejects %s', (_label, input, path) => {
     expect(issuePaths(experienceSchema, input)).toContain(path);
   });

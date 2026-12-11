@@ -204,7 +204,7 @@ describe('AboutExperience', () => {
 
   it('lists the entries in order: dates, role and organization, summary', () => {
     const { container } = render(<AboutExperience locale="en" />);
-    expect(dates()).toEqual(['Apr 2026 - Sep 2026', 'Feb 2024 - present', 'Jul 2024 - Jul 2026']);
+    expect(dates()).toEqual(['04/2026 - 09/2026', '02/2024 - present', '07/2024 - 07/2026']);
     expect(
       screen.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent),
     ).toEqual([
@@ -222,12 +222,43 @@ describe('AboutExperience', () => {
     ]);
   });
 
-  it('in French, with numeric months', () => {
+  it('in French', () => {
     render(<AboutExperience locale="fr" />);
     expect(
       screen.getByRole('region', { name: "Là où j'ai construit jusqu'ici." }),
     ).toBeInTheDocument();
     expect(dates()).toEqual(['04/2026 - 09/2026', '02/2024 - présent', '07/2024 - 07/2026']);
+  });
+
+  it('quotes the supervisor under the internship, the mark hidden from screen readers', () => {
+    render(<AboutExperience locale="en" />);
+    const [internship, ...others] = screen.getAllByRole('listitem');
+    if (!internship) throw new Error('no entries');
+    const figure = within(internship).getByRole('figure');
+    expect(within(figure).getByRole('blockquote')).toHaveTextContent(
+      /^Victor made a real contribution to the team,/,
+    );
+    expect(figure.querySelector('[aria-hidden="true"]')).toHaveTextContent('“');
+    expect(
+      [...(figure.querySelector('figcaption')?.children ?? [])].map((line) => line.textContent),
+    ).toEqual([
+      'Supervisor',
+      'Damien Heckler',
+      'Fullstack Developer .Net/Angular · Direction de la santé',
+    ]);
+    expect(figure.querySelector('blockquote + span')).toHaveTextContent('Translated from French');
+    for (const entry of others) expect(within(entry).queryByRole('figure')).toBeNull();
+  });
+
+  it('in French, the original quote has no translation note', () => {
+    render(<AboutExperience locale="fr" />);
+    expect(screen.getByRole('figure').querySelector('blockquote + span')).toBeNull();
+    const caption = screen.getByRole('figure').querySelector('figcaption');
+    expect([...(caption?.children ?? [])].map((line) => line.textContent)).toEqual([
+      'Responsable de stage',
+      'Damien Heckler',
+      'Développeur Fullstack .Net/Angular · Direction de la santé',
+    ]);
   });
 });
 

@@ -16,7 +16,7 @@ const COPY = {
     columns: ['Languages', 'Frontend', 'Backend', 'Infra'],
     legend: { hover: 'Most used · hover for details', tap: 'Most used · tap for details' },
     experience: "Where I've built so far.",
-    dates: ['Apr 2026 - Sep 2026', 'Feb 2024 - present', 'Jul 2024 - Jul 2026'],
+    dates: ['04/2026 - 09/2026', '02/2024 - present', '07/2024 - 07/2026'],
     contact: 'Tell me what you need.',
     channels: ['LinkedIn', 'GitHub', 'Grab a coffee'],
   },
@@ -273,9 +273,40 @@ test('experience: dates beside the text on desktop, above it on mobile', async (
     expect(role.x).toBe(date.x);
     expect(role.y).toBe(date.y + date.height + 6);
   } else {
-    expect([date.width, role.x]).toEqual([160, date.x + 160 + 32]);
+    expect([date.width, role.x]).toEqual([160, date.x + 160 + 12]);
   }
   await expect(entries.last()).toHaveCSS('border-bottom-width', isMobile ? '1px' : '0px');
+});
+
+test('experience: the supervisor quote, caption beside it on desktop, below it on mobile', async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto('/en/about');
+  await page.evaluate(() => document.fonts.ready);
+  const figure = experience(page).getByRole('listitem').first().getByRole('figure');
+  const card = await box(figure);
+  const summary = await box(experience(page).getByRole('listitem').first().locator('p'));
+  const quote = await box(figure.getByRole('blockquote'));
+  const caption = await box(figure.locator('figcaption'));
+  const offset = (inner: { x: number; y: number }) => [
+    Math.round(inner.x - card.x),
+    Math.round(inner.y - card.y),
+  ];
+  expect(card.x).toBe(summary.x);
+  if (isMobile) {
+    expect([card.width, Math.round(card.y - summary.y - summary.height)]).toEqual([358, 6 + 12]);
+    expect([...offset(caption), caption.width]).toEqual([1, 216, 356]);
+    expect([...offset(quote), quote.width]).toEqual([21, 49, 316]);
+  } else {
+    expect([card.width, Math.round(card.y - summary.y - summary.height)]).toEqual([902, 6 + 16]);
+    expect([...offset(caption), caption.width]).toEqual([640, 1, 261]);
+    expect([...offset(quote), quote.width]).toEqual([60, 25, 560]);
+  }
+  const note = await box(figure.getByText('Translated from French'));
+  expect([note.x, Math.round(note.y - quote.y - quote.height)]).toEqual([quote.x, 10]);
+  await expect(figure).toHaveCSS('background-color', 'rgb(16, 18, 26)');
+  await expect(figure.locator('[aria-hidden="true"]')).toHaveCSS('color', 'rgb(45, 226, 230)');
 });
 
 test('"Let\'s talk" scrolls to the contact section, clear of the sticky header', async ({

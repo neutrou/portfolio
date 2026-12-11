@@ -13,6 +13,17 @@ export const experience = [
       en: "Learned [[Angular]] and [[.NET]] on the job, then built an internal dashboard on my own, from the first need to the final release. It became the team's foundation for every new need that comes up.",
       fr: "J'ai appris [[Angular]] et [[.NET]] sur le terrain, puis construit seul un tableau de bord interne, du premier besoin jusqu'à la mise en production. Il est devenu la base de l'équipe pour chaque nouveau besoin.",
     },
+    quote: {
+      text: {
+        en: 'Victor made a real contribution to the team, while showing very good technical skills, good autonomy and a real ability to work in a professional environment, with all its constraints.',
+        fr: 'Victor a apporté une réelle contribution à l’équipe, tout en montrant de très bonnes capacités techniques, une bonne autonomie et une réelle aptitude à travailler dans un environnement professionnel avec ses contraintes.',
+      },
+      relation: { en: 'Supervisor', fr: 'Responsable de stage' },
+      name: 'Damien Heckler',
+      role: { en: 'Fullstack Developer .Net/Angular', fr: 'Développeur Fullstack .Net/Angular' },
+      org: { en: 'Direction de la santé', fr: 'Direction de la santé' },
+      translationNote: { en: 'Translated from French' },
+    },
   },
   {
     id: '42-luxembourg',
