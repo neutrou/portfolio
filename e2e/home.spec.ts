@@ -13,8 +13,8 @@ const COPY = {
     talk: "Let's talk",
   },
   fr: {
-    title: 'Votre problème est mon prochain projet.',
-    highlight: 'prochain projet',
+    title: 'Votre problème, mon projet.',
+    highlight: 'projet',
     kicker: 'Ingénieur logiciel fullstack',
     chip: 'Ouvert aux missions',
     work: 'Voir mes projets',
