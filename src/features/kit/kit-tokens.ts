@@ -144,4 +144,9 @@ export const animations = [
   { className: 'animate-hud-pulse', value: '2.4s, ease-in-out', demoShape: 'square' },
   { className: 'animate-blink', value: '1.2s, steps(2)', demoShape: 'glyph' },
   { className: 'animate-shot-in', value: '0.18s, ease-out, once (fade in)', demoShape: 'square' },
+  { className: 'animate-blink-track', value: '1.1s, steps(2)', demoShape: 'glyph' },
+  { className: 'animate-holo', value: '4s, ease-in-out (flicker)', demoShape: 'square' },
+  { className: 'animate-beacon-1', value: '1.6s, steps(1)', demoShape: 'dot' },
+  { className: 'animate-beacon-2', value: '2.1s, steps(1), 0.4s delay', demoShape: 'dot' },
+  { className: 'animate-beacon-3', value: '2.7s, steps(1), 0.9s delay', demoShape: 'dot' },
 ] as const;

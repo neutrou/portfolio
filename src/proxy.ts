@@ -10,7 +10,12 @@ import { negotiateLocale } from '@/i18n/negotiate-locale';
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   // The matcher already skips /en… and /fr…; this keeps the proxy safe on its own.
-  if (isLocale(pathname.split('/')[1])) return NextResponse.next();
+  const first = pathname.split('/')[1];
+  if (isLocale(first)) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/${first}/zz404`;
+    return NextResponse.rewrite(url, { status: 404 });
+  }
 
   const locale = negotiateLocale({
     localeCookie: request.cookies.get(LOCALE_COOKIE)?.value,
@@ -35,5 +40,5 @@ export const config = {
    *                   (kept in sync with i18n/config by proxy.test.ts)
    *   anything with a dot: public files and metadata (favicon.ico, robots.txt…)
    */
-  matcher: ['/((?!_next/|(?:en|fr)(?:/|$)|.*\\.).*)'],
+  matcher: ['/((?!_next/|(?:en|fr)(?:/(?:projects|about|kit|zz404))?/?$|.*\\.).*)'],
 };

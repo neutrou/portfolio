@@ -104,4 +104,15 @@ export const fr = {
     work: 'Voir mes projets',
     talk: 'Parlons-en',
   },
+  notFound: {
+    pageTitle: '404 · Fin de la ligne',
+    kicker: 'Erreur · 404 · Terminus',
+    line1: 'Ça y est.',
+    line2: "C'est la fin de la ligne [[pour moi]].",
+    line3: 'Mais [[pas pour vous]].',
+    stopsAriaLabel: 'Choisissez un arrêt',
+    youAreHere: 'Vous êtes ici',
+    keepRunning: 'Reprendre la route',
+    keepRunningHint: "Retour à l'accueil",
+  },
 } satisfies Dictionary;

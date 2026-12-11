@@ -104,6 +104,18 @@ export const en = {
     work: 'See my work',
     talk: "Let's talk",
   },
+  /** `[[…]]` marks the accent words in `line2`, the signal words in `line3`. */
+  notFound: {
+    pageTitle: '404 · End of the line',
+    kicker: 'Error · 404 · Last stop',
+    line1: 'This is it.',
+    line2: "It's the end of the line [[for me]].",
+    line3: 'But [[not for you]].',
+    stopsAriaLabel: 'Pick a stop',
+    youAreHere: 'You are here',
+    keepRunning: "Keep runnin'",
+    keepRunningHint: 'Back to the home page',
+  },
 };
 
 export type Dictionary = typeof en;

@@ -38,6 +38,17 @@ describe('Highlight', () => {
     expect(container.querySelector('p')?.innerHTML).toBe(html);
   });
 
+  it('colors the marked words in signal with tone="signal"', () => {
+    const { container } = render(
+      <p>
+        <Highlight text="But [[not for you]]." tone="signal" />
+      </p>,
+    );
+    expect(container.querySelector('p')?.innerHTML).toBe(
+      'But <span class="text-signal">not for you</span>.',
+    );
+  });
+
   it('adds extra classes to every highlighted word', () => {
     const { container } = render(
       <p>

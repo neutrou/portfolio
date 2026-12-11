@@ -103,6 +103,11 @@
   --animate-hud-pulse: hud-pulse 2.4s ease-in-out infinite;
   --animate-blink: blink 1.2s steps(2, start) infinite;
   --animate-shot-in: shot-in 0.18s ease-out;
+  --animate-blink-track: blink 1.1s steps(2, start) infinite;
+  --animate-holo: holo 4s ease-in-out infinite;
+  --animate-beacon-1: beacon 1.6s steps(1) infinite;
+  --animate-beacon-2: beacon 2.1s steps(1) 0.4s infinite;
+  --animate-beacon-3: beacon 2.7s steps(1) 0.9s infinite;
 
   @keyframes pulse-ring {
     0% {
@@ -152,6 +157,24 @@
   @keyframes blink {
     to {
       visibility: hidden;
+    }
+  }
+
+  @keyframes holo {
+    0%,
+    48%,
+    52%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.35;
+    }
+  }
+
+  @keyframes beacon {
+    50% {
+      opacity: 0.15;
     }
   }
 }

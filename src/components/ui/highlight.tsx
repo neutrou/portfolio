@@ -19,15 +19,21 @@ function splitHighlights(source: string) {
   return parts;
 }
 
+const TONE = {
+  accent: 'text-accent',
+  signal: 'text-signal',
+} as const;
+
 type HighlightProps = {
   text: string;
+  tone?: keyof typeof TONE;
   highlightClassName?: string;
 };
 
-export function Highlight({ text, highlightClassName }: HighlightProps) {
+export function Highlight({ text, tone = 'accent', highlightClassName }: HighlightProps) {
   return splitHighlights(text).map((part) =>
     part.highlight ? (
-      <span key={part.start} className={cx('text-accent', highlightClassName)}>
+      <span key={part.start} className={cx(TONE[tone], highlightClassName)}>
         {part.text}
       </span>
     ) : (
