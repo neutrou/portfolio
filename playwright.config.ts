@@ -50,7 +50,7 @@ export default defineConfig({
       },
     },
     {
-      // Screenshot comparisons (*.visual.ts). Report-only in CI for now.
+      // Screenshot comparisons (*.visual.ts), blocking in CI.
       // Each test picks its viewport; desktop is the default.
       name: 'visual',
       testMatch: /.*\.visual\.ts$/,
