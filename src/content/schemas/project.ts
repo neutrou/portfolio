@@ -1,19 +1,20 @@
 import { z } from 'zod';
-import { checkUnique, localized, slug, staticImage, text, webUrl } from './fields';
+import { checkUnique, localized, slug, staticImage, text } from './fields';
+import { projectContexts } from './project-contexts';
 
-/** Filter categories, in the order the Projects page lists them. */
-export const projectCategories = ['web-app', 'interface', 'open-source'] as const;
+const projectCategories = ['web-app', 'interface', 'open-source'] as const;
 
-export const projectSchema = z
+const projectSchema = z
   .strictObject({
     slug,
     number: z.int().positive(),
     category: z.enum(projectCategories),
+    context: z.enum(projectContexts),
+    year: z.int().min(2000).max(2100),
+    teamSize: z.int().positive(),
     title: localized(text),
     description: localized(text),
     stack: z.array(text).min(1),
-    liveUrl: webUrl.optional(),
-    sourceUrl: webUrl.optional(),
     image: staticImage.optional(),
   })
   .superRefine((project, ctx) => {
@@ -43,5 +44,4 @@ export const projectsSchema = z.array(projectSchema).superRefine((projects, ctx)
   );
 });
 
-export type ProjectCategory = (typeof projectCategories)[number];
 export type Project = z.infer<typeof projectSchema>;

@@ -1,6 +1,5 @@
 import { expect, test } from './fixtures';
 
-/** CSS variable set by next/font on <html> → family that must load from it. */
 const FONTS = [
   { variable: '--font-chakra-petch', family: 'Chakra Petch', weights: ['600', '700'] },
   { variable: '--font-inter', family: 'Inter', weights: ['400'] },

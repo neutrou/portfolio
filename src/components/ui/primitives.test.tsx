@@ -5,7 +5,7 @@ import { Eyebrow } from './eyebrow';
 import { ExternalLinkIcon } from './icons';
 import { Panel } from './panel';
 import { SectionHeader } from './section-header';
-import { Tag } from './tag';
+import { StackTag } from './stack-tag';
 
 describe('CornerBrackets', () => {
   it.each([
@@ -21,20 +21,13 @@ describe('CornerBrackets', () => {
 });
 
 describe('Tag', () => {
-  it('renders stack tags as list items when asked', () => {
+  it('renders a stack tag as a list item', () => {
     render(
       <ul aria-label="Tech stack">
-        <Tag variant="stack" as="li">
-          TypeScript
-        </Tag>
+        <StackTag>TypeScript</StackTag>
       </ul>,
     );
     expect(screen.getByRole('listitem')).toHaveTextContent('TypeScript');
-  });
-
-  it('renders a category badge as a span by default', () => {
-    render(<Tag variant="category">Web app</Tag>);
-    expect(screen.getByText('Web app').tagName).toBe('SPAN');
   });
 });
 

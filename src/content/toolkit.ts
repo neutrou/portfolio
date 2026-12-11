@@ -1,11 +1,6 @@
 import type { z } from 'zod';
 import type { toolkitSchema } from './schemas/toolkit';
 
-/*
- * The About toolkit, one group per column. A `highlight` marks a "most used"
- * item: its accessible name must start with the visible name.
- * Checked by `content/index.ts` at build time.
- */
 export const toolkit = [
   {
     id: 'languages',
@@ -13,9 +8,12 @@ export const toolkit = [
     items: [
       {
         name: 'TypeScript',
-        highlight: {
-          label: { en: 'TypeScript, my daily driver', fr: 'TypeScript, mon outil du quotidien' },
-          tip: {
+        mostUsed: {
+          ariaLabel: {
+            en: 'TypeScript, my daily driver',
+            fr: 'TypeScript, mon outil du quotidien',
+          },
+          tooltip: {
             en: 'My daily driver. Typed end to end, from the interface to the API.',
             fr: "Mon outil du quotidien. Typé de bout en bout, de l'interface à l'API.",
           },
@@ -23,9 +21,9 @@ export const toolkit = [
       },
       {
         name: 'C#',
-        highlight: {
-          label: { en: 'C#, a core language', fr: 'C#, un langage central' },
-          tip: {
+        mostUsed: {
+          ariaLabel: { en: 'C#, a core language', fr: 'C#, un langage central' },
+          tooltip: {
             en: 'Strongly typed, structured backends I know inside out.',
             fr: 'Des backends structurés et fortement typés, que je connais sur le bout des doigts.',
           },
@@ -41,12 +39,12 @@ export const toolkit = [
     items: [
       {
         name: 'Angular',
-        highlight: {
-          label: {
+        mostUsed: {
+          ariaLabel: {
             en: 'Angular, my main frontend framework',
             fr: 'Angular, mon framework frontend principal',
           },
-          tip: {
+          tooltip: {
             en: 'Large, structured frontends: modules, services, RxJS and forms that scale.',
             fr: 'Des frontends vastes et structurés : modules, services, RxJS et formulaires qui tiennent la charge.',
           },
@@ -63,9 +61,9 @@ export const toolkit = [
     items: [
       {
         name: '.NET',
-        highlight: {
-          label: { en: '.NET, my go-to backend', fr: '.NET, mon backend de prédilection' },
-          tip: {
+        mostUsed: {
+          ariaLabel: { en: '.NET, my go-to backend', fr: '.NET, mon backend de prédilection' },
+          tooltip: {
             en: 'My go-to backend. Clean APIs, auth and data access, built to hold up in production.',
             fr: "Mon backend de prédilection. Des API propres, l'authentification et l'accès aux données, pensés pour tenir en production.",
           },
@@ -82,9 +80,9 @@ export const toolkit = [
     items: [
       {
         name: 'Docker',
-        highlight: {
-          label: { en: 'Docker, used on every project', fr: 'Docker, sur chaque projet' },
-          tip: {
+        mostUsed: {
+          ariaLabel: { en: 'Docker, used on every project', fr: 'Docker, sur chaque projet' },
+          tooltip: {
             en: 'Everything I ship runs in containers, from local dev to deploy.',
             fr: 'Tout ce que je livre tourne dans des conteneurs, du développement local au déploiement.',
           },
@@ -92,12 +90,12 @@ export const toolkit = [
       },
       {
         name: 'PostgreSQL',
-        highlight: {
-          label: {
+        mostUsed: {
+          ariaLabel: {
             en: 'PostgreSQL, my default database',
             fr: 'PostgreSQL, ma base de données par défaut',
           },
-          tip: {
+          tooltip: {
             en: 'My default database. Schemas, queries and migrations I can reason about.',
             fr: 'Ma base de données par défaut. Des schémas, des requêtes et des migrations que je maîtrise.',
           },

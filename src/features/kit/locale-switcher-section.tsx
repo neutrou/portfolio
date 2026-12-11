@@ -19,13 +19,23 @@ export function LocaleSwitcherSection({ locale }: { locale: Locale }) {
     >
       <KitGroup title="Desktop (md and up)">
         <div className="flex items-center gap-7">
-          <LocaleSwitcher locale={locale} labels={labels} variant="desktop" scope="kit-desktop" />
+          <LocaleSwitcher
+            locale={locale}
+            labels={labels}
+            variant="desktop"
+            focusKeyPrefix="kit-desktop"
+          />
         </div>
         <KitCaption name="variant='desktop'" detail="current language fg, aria-current" />
       </KitGroup>
       <KitGroup title="Mobile (below md)">
-        <div className="border-line-subtle relative flex max-w-[390px] justify-end border-b px-4 py-3.5">
-          <LocaleSwitcher locale={locale} labels={labels} variant="mobile" scope="kit-mobile" />
+        <div className="border-line-subtle relative flex max-w-97.5 justify-end border-b px-4 py-3.5">
+          <LocaleSwitcher
+            locale={locale}
+            labels={labels}
+            variant="mobile"
+            focusKeyPrefix="kit-mobile"
+          />
         </div>
         <KitCaption name="variant='mobile'" detail="menu opens under its positioned parent" />
       </KitGroup>

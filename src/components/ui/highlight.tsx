@@ -1,23 +1,39 @@
 import { Fragment } from 'react';
 import { cx } from '@/lib/cx';
-import { splitHighlights } from '@/lib/highlight';
 
-/*
- * Renders content text with its `[[…]]` words in the accent color, as in the
- * About prose and timeline. Some highlights must not wrap (e.g. "web apps",
- * "low-level" in the timeline): pass `whitespace-nowrap` through className.
- */
+const MARKER = /\[\[([^[\]]+)\]\]/g;
+
+function splitHighlights(source: string) {
+  const parts: { text: string; highlight: boolean; start: number }[] = [];
+  let last = 0;
+  for (const match of source.matchAll(MARKER)) {
+    if (match.index > last) {
+      parts.push({ text: source.slice(last, match.index), highlight: false, start: last });
+    }
+    parts.push({ text: match[1] ?? '', highlight: true, start: match.index });
+    last = match.index + match[0].length;
+  }
+  if (last < source.length) {
+    parts.push({ text: source.slice(last), highlight: false, start: last });
+  }
+  return parts;
+}
+
+const TONE = {
+  accent: 'text-accent',
+  signal: 'text-signal',
+} as const;
 
 type HighlightProps = {
   text: string;
-  /** Extra classes for every highlighted word. */
-  className?: string;
+  tone?: keyof typeof TONE;
+  highlightClassName?: string;
 };
 
-export function Highlight({ text, className }: HighlightProps) {
+export function Highlight({ text, tone = 'accent', highlightClassName }: HighlightProps) {
   return splitHighlights(text).map((part) =>
     part.highlight ? (
-      <span key={part.start} className={cx('text-accent', className)}>
+      <span key={part.start} className={cx(TONE[tone], highlightClassName)}>
         {part.text}
       </span>
     ) : (

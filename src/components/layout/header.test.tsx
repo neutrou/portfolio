@@ -17,7 +17,7 @@ const navLinks = () =>
 
 describe('Header', () => {
   it('is the banner landmark with a labelled main nav', () => {
-    render(<Header locale="en" current="home" />);
+    render(<Header locale="en" currentPage="home" />);
     expect(screen.getByRole('banner')).toContainElement(nav());
     expect(nav()).toHaveAccessibleName('Main');
   });
@@ -32,7 +32,7 @@ describe('Header', () => {
   });
 
   it.each(['home', 'projects', 'about'] as const)('marks only %s as the current page', (page) => {
-    render(<Header locale="en" current={page} />);
+    render(<Header locale="en" currentPage={page} />);
     const current = navLinks().filter((link) => link.getAttribute('aria-current') === 'page');
     expect(current).toHaveLength(1);
     expect(current[0]).toHaveAttribute('href', page === 'home' ? '/en' : `/en/${page}`);

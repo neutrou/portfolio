@@ -32,7 +32,7 @@ test('the page never scrolls sideways (wide demos scroll inside their own box)',
 test('the reduce-motion toggle stops every animation demo', async ({ page }) => {
   const toggle = page.locator('#motion').getByRole('button', { name: /reduce motion/i });
   const demos = page.locator('[data-testid^="animate-"]');
-  await expect(demos).toHaveCount(13);
+  await expect(demos).toHaveCount(19);
   await expect(toggle).toHaveAttribute('aria-pressed', 'false');
 
   for (const demo of await demos.all()) {
@@ -118,7 +118,7 @@ test.describe('primitives', () => {
     const section = page.locator('#primitives');
     const hero = section.locator('[data-corner="top-left"]').first();
     await expect(hero).toHaveCSS('width', '28px');
-    // Content-box, as on the boards: the 3px lines add to the 28px.
+    // The 3px lines add to the 28px.
     expect((await hero.boundingBox())?.width).toBe(31);
     await expect(hero).toHaveCSS('border-top-width', '3px');
     await expect(hero).toHaveCSS('border-left-width', '3px');
@@ -249,11 +249,9 @@ test.describe('availability', () => {
     );
     const [first, second] = boxes;
     if (isMobile) {
-      // Label and value on one line; rows stacked.
       for (const box of boxes) expect(box.valueTop).toBe(box.termTop);
       expect(second?.rowTop).toBeGreaterThan(first?.rowTop ?? 0);
     } else {
-      // Value under its label; columns side by side.
       for (const box of boxes) expect(box.valueTop).toBeGreaterThan(box.termBottom ?? 0);
       expect(second?.rowTop).toBe(first?.rowTop);
     }
@@ -282,49 +280,24 @@ test.describe('availability', () => {
 });
 
 test.describe('project card', () => {
-  const LINE = 'rgb(42, 46, 61)';
-  const LINE_STRONG = 'rgb(74, 80, 104)';
   const card = (page: import('@playwright/test').Page, slug: string) =>
     page.getByTestId(slug).getByRole('article');
 
-  test.describe('hover', () => {
-    test.skip(({ isMobile }) => isMobile, 'Desktop board only, mouse only');
-
-    test('lifts the card 3px and brightens its border', async ({ page }) => {
-      const article = card(page, 'kit-both-links');
-      await expect(article).toHaveCSS('border-top-color', LINE);
-      await article.hover();
-      await expect(article).toHaveCSS('border-top-color', LINE_STRONG);
-      // Tailwind's translate utilities set the `translate` property.
-      await expect(article).toHaveCSS('translate', '0px -3px');
-      await expect(article).toHaveCSS('transition-property', 'border-color, translate');
-    });
-
-    test('reduced motion: the border still brightens, the card does not move', async ({ page }) => {
-      await page.emulateMedia({ reducedMotion: 'reduce' });
-      const article = card(page, 'kit-both-links');
-      await article.hover();
-      await expect(article).toHaveCSS('border-top-color', LINE_STRONG);
-      await expect(article).toHaveCSS('translate', 'none');
-    });
-  });
-
-  test('links: 44px text links on desktop, 50px bordered buttons on mobile', async ({
+  test('preview (desktop): name, key facts, stack; no number, no category, no links', async ({
     page,
-    isMobile,
   }) => {
-    const links = card(page, 'kit-both-links').getByRole('link');
-    await expect(links).toHaveCount(2);
-    for (const link of await links.all()) {
-      const box = await link.boundingBox();
-      // Mobile: 48px plus the 1px borders, as the content-box board renders it.
-      expect(box?.height).toBe(isMobile ? 50 : 44);
-      await expect(link).toHaveCSS('border-top-width', isMobile ? '1px' : '0px');
-    }
+    const article = card(page, 'kit-solo');
+    await expect(article.getByRole('heading', { level: 2 })).toHaveText('[Project name]');
+    await expect(article.getByText('In production · 2026 · Solo')).toBeVisible();
+    await expect(article.getByText('01', { exact: true })).toHaveCount(0);
+    await expect(article.getByText('Web app')).toHaveCount(0);
+    await expect(article.getByRole('link')).toHaveCount(0);
+    await expect(article.getByText('[Screenshot 01]')).toBeVisible();
   });
 
-  test('a project without links has no link row', async ({ page }) => {
-    await expect(card(page, 'kit-no-links').getByRole('link')).toHaveCount(0);
-    await expect(card(page, 'kit-live-only').getByRole('link')).toHaveCount(1);
+  test('card (mobile): the number before the name, a team', async ({ page }) => {
+    const article = card(page, 'kit-team');
+    await expect(article.getByText('06', { exact: true })).toBeVisible();
+    await expect(article.getByText('From scratch · 2024 · Team of 3')).toBeVisible();
   });
 });

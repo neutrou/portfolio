@@ -18,7 +18,8 @@
     "check": "npm run typecheck && npm run lint && npm run test",
     "e2e": "playwright test --project=desktop --project=mobile",
     "e2e:visual": "node scripts/playwright-docker.mjs",
-    "e2e:update": "node scripts/playwright-docker.mjs --update-snapshots"
+    "e2e:update": "node scripts/playwright-docker.mjs --update-snapshots",
+    "skyline": "node scripts/skyline.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "2.0.1",
@@ -41,6 +42,7 @@
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "jsdom": "31.0.1",
+    "svgo": "4.1.0",
     "tailwindcss": "4.3.5",
     "typescript": "7.0.2",
     "vite": "8.4.0",

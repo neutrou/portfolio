@@ -15,11 +15,10 @@ import {
 } from '@/components/ui/icons';
 import { Panel } from '@/components/ui/panel';
 import { SectionHeader } from '@/components/ui/section-header';
-import { Tag } from '@/components/ui/tag';
+import { StackTag } from '@/components/ui/stack-tag';
 import { CornerBracketsPlayground } from './corner-brackets-playground';
 import { KitCaption, KitGroup, KitSection } from './kit-section';
 
-/** Corner-bracket combinations as they appear on the pages. */
 const BRACKET_USES: {
   where: string;
   corners: readonly Corner[];
@@ -68,7 +67,7 @@ const ICONS = [
   { name: 'ArrowRightIcon', node: <ArrowRightIcon size={18} />, use: 'primary, tertiary' },
   { name: 'ArrowDownIcon', node: <ArrowDownIcon size={18} />, use: 'scroll to #contact' },
   { name: 'DownloadIcon', node: <DownloadIcon size={16} />, use: 'Download CV' },
-  { name: 'ExternalLinkIcon', node: <ExternalLinkIcon size={14} />, use: 'project links' },
+  { name: 'ExternalLinkIcon', node: <ExternalLinkIcon size={22} />, use: 'contact channels' },
 ];
 
 export function PrimitivesSection() {
@@ -141,33 +140,19 @@ export function PrimitivesSection() {
       </KitGroup>
 
       <KitGroup title="Tags">
-        <div className="flex flex-wrap items-start gap-12">
-          <div>
-            <ul aria-label="Tech stack" className="flex flex-wrap gap-2">
-              {['TypeScript', 'Next.js', 'PostgreSQL'].map((label) => (
-                <Tag key={label} variant="stack" as="li">
-                  {label}
-                </Tag>
-              ))}
-            </ul>
-            <KitCaption name="variant='stack'" detail="project technologies" />
-          </div>
-          <div>
-            <div className="hatch border-line bg-surface-2 relative h-24 w-64 border">
-              <Tag variant="category" className="absolute top-3.5 left-3.5">
-                Web app
-              </Tag>
-            </div>
-            <KitCaption name="variant='category'" detail="on the project screenshot" />
-          </div>
-        </div>
+        <ul aria-label="Tech stack" className="flex flex-wrap gap-2">
+          {['TypeScript', 'Next.js', 'PostgreSQL'].map((label) => (
+            <StackTag key={label}>{label}</StackTag>
+          ))}
+        </ul>
+        <KitCaption name="<StackTag>" detail="project technologies" />
       </KitGroup>
 
       <KitGroup title="Highlight">
         <p className="text-fg-muted text-15 max-w-xl leading-[1.6]">
           <Highlight
             text="Everything from [[web apps]] to [[low-level]] work, like rewriting malloc."
-            className="whitespace-nowrap"
+            highlightClassName="whitespace-nowrap"
           />
         </p>
         <KitCaption

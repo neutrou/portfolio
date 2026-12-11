@@ -1,14 +1,7 @@
+import { site } from '@/config/site';
 import { cx } from '@/lib/cx';
 
-/*
- * Logo from the header (/design): a yellow square with a cut corner holding a
- * dark "V", then the name in Chakra Petch 600 18px. The mark is 36px on
- * desktop and 32px on mobile, where the name is hidden (the link is labelled
- * "Home" instead): set those with markClassName / nameClassName.
- */
-
 type LogoProps = {
-  name?: string;
   markClassName?: string;
   nameClassName?: string;
 };
@@ -29,12 +22,12 @@ export function LogoMark({ className = 'size-9' }: { className?: string | undefi
   );
 }
 
-export function Logo({ name = 'Victor Algranti', markClassName, nameClassName }: LogoProps) {
+export function Logo({ markClassName, nameClassName }: LogoProps) {
   return (
     <span className="flex items-center gap-3">
       <LogoMark className={markClassName} />
       <span className={cx('font-display font-semibold text-18 tracking-2', nameClassName)}>
-        {name}
+        {site.name}
       </span>
     </span>
   );

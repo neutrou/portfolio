@@ -1,6 +1,5 @@
 import { expect, test } from './fixtures';
 
-/** Token values as the browser reports them. */
 const BG = 'rgb(10, 11, 16)';
 const FG = 'rgb(232, 230, 227)';
 const ACCENT = 'rgb(245, 229, 10)';

@@ -71,14 +71,12 @@ test('sticky, translucent and blurred, as on the boards', async ({ page, isMobil
   const header = banner(page);
   await expect(header).toHaveCSS('position', 'sticky');
   await expect(header).toHaveCSS('backdrop-filter', 'blur(10px)');
-  // The boards: rgba(10,11,16,.92) on mobile, .88 on desktop.
   const background = await header.evaluate((el) => getComputedStyle(el).backgroundColor);
   expect(await painted(page, background)).toEqual(
     await painted(page, `rgba(10, 11, 16, ${isMobile ? 0.92 : 0.88})`),
   );
   await expect(header).toHaveCSS('border-bottom', '1px solid rgb(30, 33, 48)');
 
-  // Still pinned to the top after scrolling a long page.
   await page.evaluate(() => {
     const filler = document.createElement('div');
     filler.style.height = '3000px';

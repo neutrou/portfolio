@@ -4,10 +4,10 @@ import { experience, processSteps, projects, toolkit } from './index';
 /* The real content parses (importing `./index` would throw otherwise). */
 
 describe('content', () => {
-  it('projects are sorted by number, from 01', () => {
-    expect(projects.map((project) => project.number)).toEqual(
-      projects.map((_, index) => index + 1),
-    );
+  it('projects: production first, then by number', () => {
+    const order = projects.map((p) => [p.context === 'production' ? 0 : 1, p.number] as const);
+    const sorted = [...order].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    expect(order).toEqual(sorted);
   });
 
   it('has every section of the About page', () => {
@@ -17,7 +17,7 @@ describe('content', () => {
   });
 
   it('marks "most used" toolkit items with a tooltip', () => {
-    const highlighted = toolkit.flatMap((group) => group.items).filter((item) => item.highlight);
-    expect(highlighted.length).toBeGreaterThan(0);
+    const mostUsed = toolkit.flatMap((group) => group.items).filter((item) => item.mostUsed);
+    expect(mostUsed.length).toBeGreaterThan(0);
   });
 });

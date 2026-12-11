@@ -16,10 +16,43 @@ describe('Highlight', () => {
     );
   });
 
+  it.each([
+    [
+      'adjacent highlights, no empty parts',
+      '[[20+]][[150]]',
+      '<span class="text-accent">20+</span><span class="text-accent">150</span>',
+    ],
+    ['plain text only', 'No markers.', 'No markers.'],
+    ['an empty string', '', ''],
+    [
+      'spaces inside a highlight',
+      'From [[web apps]].',
+      'From <span class="text-accent">web apps</span>.',
+    ],
+  ])('%s', (_case, text, html) => {
+    const { container } = render(
+      <p>
+        <Highlight text={text} />
+      </p>,
+    );
+    expect(container.querySelector('p')?.innerHTML).toBe(html);
+  });
+
+  it('colors the marked words in signal with tone="signal"', () => {
+    const { container } = render(
+      <p>
+        <Highlight text="But [[not for you]]." tone="signal" />
+      </p>,
+    );
+    expect(container.querySelector('p')?.innerHTML).toBe(
+      'But <span class="text-signal">not for you</span>.',
+    );
+  });
+
   it('adds extra classes to every highlighted word', () => {
     const { container } = render(
       <p>
-        <Highlight text="[[web apps]] to [[low-level]]" className="whitespace-nowrap" />
+        <Highlight text="[[web apps]] to [[low-level]]" highlightClassName="whitespace-nowrap" />
       </p>,
     );
     for (const word of container.querySelectorAll('span')) {

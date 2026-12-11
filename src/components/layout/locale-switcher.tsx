@@ -3,51 +3,23 @@
 import type { Route } from 'next';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import {
-  type KeyboardEvent,
-  type MouseEvent,
-  useCallback,
-  useEffect,
-  useId,
-  useRef,
-  useState,
-} from 'react';
+import { type KeyboardEvent, type MouseEvent, useEffect, useId, useRef, useState } from 'react';
 import { CornerBrackets, DIAGONAL_CORNERS } from '@/components/ui/corner-brackets';
 import { type Locale, localeNames } from '@/i18n/config';
 import { localizedPath } from '@/i18n/localized-path';
 import { cx } from '@/lib/cx';
 import { rememberLocale, restoreHandoff, saveHandoff, takeHandoff } from './locale-handoff';
 
-/*
- * Language switcher, at the end of the header nav (/design header boards).
- *   Desktop (md): a thin divider, then "FR / EN" links to the same page in
- *     each language. The current one is fg with aria-current="true".
- *   Mobile: a globe button opening a small menu of two menuitemradio links
- *     (WAI-ARIA menu button: arrows move, Escape / outside click / Tab close,
- *     focus returns to the button).
- * A switch is a client-side navigation that keeps the path, query and hash,
- * saves the choice in the NEXT_LOCALE cookie and hands scroll and focus over
- * to the new page (locale-handoff.ts).
- */
-
-/** As designed: FR first. */
 const ORDER: readonly Locale[] = ['fr', 'en'];
 
 type LocaleSwitcherProps = {
   locale: Locale;
-  labels: {
-    /** Names the link group and the menu ("Language"). */
-    label: string;
-    /** The globe button ("Language: English"). */
-    button: string;
-  };
-  /** Which layout to render. The header uses both, split at md; the kit shows each. */
+  labels: { ariaLabel: string; globeButtonAriaLabel: string };
   variant?: 'responsive' | 'desktop' | 'mobile';
-  /** Prefix of the focus keys, unique per switcher on a page. */
-  scope?: string;
+  /** Unique per switcher on a page. */
+  focusKeyPrefix?: string;
 };
 
-/** The menu's items, in order. */
 const menuItems = (menu: HTMLElement | null) => [
   ...(menu?.querySelectorAll<HTMLElement>('[role="menuitemradio"]') ?? []),
 ];
@@ -59,41 +31,36 @@ export function LocaleSwitcher({
   locale,
   labels,
   variant = 'responsive',
-  scope = 'header',
+  focusKeyPrefix = 'header',
 }: LocaleSwitcherProps) {
   const router = useRouter();
   const pathname = usePathname();
   const hrefFor = (target: Locale) => localizedPath(pathname, target) as Route;
 
-  // The page we just switched to: put scroll and focus back. Once per page.
   useEffect(() => {
     const handoff = takeHandoff(locale);
     if (handoff) restoreHandoff(handoff);
   }, [locale]);
 
-  /** Follows a language link; `focusKey` is the control that gets focus back. */
-  const switchTo = useCallback(
-    (target: Locale, focusKey: string, event: MouseEvent<HTMLAnchorElement>) => {
-      if (target === locale) {
-        event.preventDefault();
-        return;
-      }
-      const url = `${localizedPath(pathname, target)}${window.location.search}${window.location.hash}`;
-      rememberLocale(target);
-      if (isModifiedClick(event)) {
-        // New tab or window: let the browser open the full URL, no hand-off.
-        event.currentTarget.href = url;
-        return;
-      }
+  const switchTo = (target: Locale, focusKey: string, event: MouseEvent<HTMLAnchorElement>) => {
+    if (target === locale) {
       event.preventDefault();
-      const hadFocus = event.currentTarget
-        .closest('[data-locale-switcher]')
-        ?.contains(document.activeElement);
-      saveHandoff(target, hadFocus ? focusKey : undefined);
-      router.push(url as Route, { scroll: false });
-    },
-    [locale, pathname, router],
-  );
+      return;
+    }
+    const url = `${localizedPath(pathname, target)}${window.location.search}${window.location.hash}`;
+    rememberLocale(target);
+    if (isModifiedClick(event)) {
+      // New tab or window: let the browser open the full URL, no hand-off.
+      event.currentTarget.href = url;
+      return;
+    }
+    event.preventDefault();
+    const hadFocus = event.currentTarget
+      .closest('[data-locale-switcher]')
+      ?.contains(document.activeElement);
+    saveHandoff(target, hadFocus ? focusKey : undefined);
+    router.push(url as Route, { scroll: false });
+  };
 
   const showDesktop = variant !== 'mobile';
   const showMobile = variant !== 'desktop';
@@ -110,7 +77,7 @@ export function LocaleSwitcher({
           {/* biome-ignore lint/a11y/useSemanticElements: the board's markup; a <fieldset> brings UA layout quirks (min-inline-size, legend slot) the design doesn't have */}
           <div
             role="group"
-            aria-label={labels.label}
+            aria-label={labels.ariaLabel}
             data-locale-switcher=""
             className={cx(
               'items-center gap-1 font-mono text-13 uppercase tracking-8',
@@ -123,7 +90,7 @@ export function LocaleSwitcher({
                 target={target}
                 current={target === locale}
                 href={hrefFor(target)}
-                focusKey={`${scope}:${target}`}
+                focusKey={`${focusKeyPrefix}:${target}`}
                 separator={index > 0}
                 onSwitch={switchTo}
               />
@@ -136,7 +103,7 @@ export function LocaleSwitcher({
           locale={locale}
           labels={labels}
           hrefFor={hrefFor}
-          focusKey={`${scope}:globe`}
+          focusKey={`${focusKeyPrefix}:globe`}
           className={responsive ? 'md:hidden' : undefined}
           onSwitch={switchTo}
         />
@@ -184,7 +151,7 @@ function DesktopLink({
         data-locale-focus={focusKey}
         onClick={(event) => onSwitch(target, focusKey, event)}
         className={cx(
-          'inline-flex min-h-11 items-center px-1 transition-[color] duration-150 ease-[ease]',
+          'inline-flex min-h-11 items-center px-1 transition-[color]',
           current ? 'text-fg hover:text-fg' : 'text-fg-subtle hover:text-fg focus-visible:text-fg',
         )}
       >
@@ -213,27 +180,26 @@ function GlobeMenu({
   const menuId = useId();
   const buttonRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
-  /** Which item to focus once the menu has rendered open. */
-  const pendingFocus = useRef<'checked' | 'last' | null>(null);
+  const itemToFocusOnOpen = useRef<'checked' | 'last' | null>(null);
 
   const openMenu = (focus: 'checked' | 'last') => {
-    pendingFocus.current = focus;
+    itemToFocusOnOpen.current = focus;
     setOpen(true);
   };
 
-  const close = useCallback((returnFocus: boolean) => {
+  const close = (returnFocus: boolean) => {
     setOpen(false);
     if (returnFocus) buttonRef.current?.focus();
-  }, []);
+  };
 
   useEffect(() => {
-    if (!open || !pendingFocus.current) return;
+    if (!open || !itemToFocusOnOpen.current) return;
     const all = menuItems(menuRef.current);
     const target =
-      pendingFocus.current === 'last'
+      itemToFocusOnOpen.current === 'last'
         ? all.at(-1)
         : (all.find((item) => item.getAttribute('aria-checked') === 'true') ?? all[0]);
-    pendingFocus.current = null;
+    itemToFocusOnOpen.current = null;
     target?.focus();
   }, [open]);
 
@@ -243,11 +209,11 @@ function GlobeMenu({
     const onPointerDown = (event: PointerEvent) => {
       const target = event.target as Node;
       if (menuRef.current?.contains(target) || buttonRef.current?.contains(target)) return;
-      close(false);
+      setOpen(false);
     };
     document.addEventListener('pointerdown', onPointerDown);
     return () => document.removeEventListener('pointerdown', onPointerDown);
-  }, [open, close]);
+  }, [open]);
 
   const onButtonKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
@@ -296,7 +262,7 @@ function GlobeMenu({
         aria-haspopup="true"
         aria-expanded={open}
         aria-controls={menuId}
-        aria-label={labels.button}
+        aria-label={labels.globeButtonAriaLabel}
         data-locale-focus={focusKey}
         onClick={() => (open ? close(false) : openMenu('checked'))}
         onKeyDown={onButtonKeyDown}
@@ -312,13 +278,12 @@ function GlobeMenu({
         ref={menuRef}
         id={menuId}
         role="menu"
-        aria-label={labels.label}
+        aria-label={labels.ariaLabel}
         hidden={!open}
         data-locale-switcher=""
         onKeyDown={onMenuKeyDown}
         className={cx(
-          // content-box, as on the boards: 180px of content + padding + border = 194px wide.
-          'absolute top-[calc(100%+8px)] right-4 z-60 box-content flex min-w-[180px] flex-col',
+          'absolute top-[calc(100%+8px)] right-4 z-60 box-content flex min-w-45 flex-col',
           'border border-line bg-surface p-1.5 shadow-menu',
           className,
         )}
@@ -371,7 +336,6 @@ function GlobeMenu({
   );
 }
 
-/** Line globe from the mobile header boards: circle, equator, two meridians. */
 function GlobeIcon() {
   return (
     <svg

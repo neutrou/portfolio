@@ -3,31 +3,20 @@ import type { Locale } from '@/i18n/config';
 import { getDictionary } from '@/i18n/get-dictionary';
 import { cx } from '@/lib/cx';
 
-/*
- * Site footer, from the Projects / About / 404 boards. Rendered by each page,
- * like the header. Home uses it too, without the top border.
- *
- * Mobile: links on top (44px targets), copyright centered below.
- * Desktop (md): copyright left, links right, in the 1280px column; links
- * turn fg on hover/focus.
- */
-
-/** Fixed year, as designed. */
-const COPYRIGHT = `© 2026 ${site.name}`;
+const COPYRIGHT = `© ${site.copyrightYear} ${site.name}`;
 
 const LINK = cx(
   'inline-flex min-h-11 items-center px-2.5 text-fg-subtle hover:text-fg-subtle',
   'md:inline md:min-h-0 md:px-0 md:hover:text-fg md:focus-visible:text-fg',
-  'md:transition-[color] md:duration-150 md:ease-[ease]',
+  'md:transition-[color]',
 );
 
 type FooterProps = {
   locale: Locale;
-  /** Top border. Home and Projects have none. */
-  border?: boolean;
+  topBorder?: boolean;
 };
 
-export function Footer({ locale, border = true }: FooterProps) {
+export function Footer({ locale, topBorder = true }: FooterProps) {
   const t = getDictionary(locale);
   const links = [
     { href: site.socials.github.url, label: site.socials.github.label },
@@ -39,7 +28,7 @@ export function Footer({ locale, border = true }: FooterProps) {
     <footer
       className={cx(
         'relative z-1 mx-auto w-full max-w-page px-4 pt-5 pb-7 md:px-8 md:pt-6 md:pb-8',
-        border && 'border-line-subtle border-t',
+        topBorder && 'border-line-subtle border-t',
       )}
     >
       <div
@@ -49,8 +38,7 @@ export function Footer({ locale, border = true }: FooterProps) {
         )}
       >
         <span>{COPYRIGHT}</span>
-        {/* First on mobile, after the copyright from md (as on the boards). */}
-        <div className="order-first flex gap-2 md:order-none md:flex-wrap md:gap-6">
+        <div className="order-first flex gap-2 md:order-0 md:flex-wrap md:gap-6">
           {links.map(({ href, label }) => (
             <a key={href} href={href} className={LINK}>
               {label}

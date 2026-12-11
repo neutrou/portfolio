@@ -1,16 +1,9 @@
 import { cx } from '@/lib/cx';
 
 /*
- * Thick L-shaped marks on the corners of a box (hero, ScanHud, toolkit panel,
- * availability cards). From /design: 3px lines sitting 1px outside the box,
- * over its 1px border. The parent must be positioned (`relative`).
- * Sized like the boards: width/height are the content box and the lines add
- * to it (a 28px bracket with 3px lines is 31px across).
- * The language menu uses a lighter 2px version (`weight={2}`), 14px.
- *
- * Size is the --corner variable (default 22px), so it can change per
- * breakpoint: className="[--corner:20px] md:[--corner:28px]". The design uses
- * 18, 20, 22 and 28px.
+ * The parent must be positioned. The lines add to the size: a 28px bracket
+ * with 3px lines is 31px across. Set the size per breakpoint with
+ * className="[--corner:20px] md:[--corner:28px]".
  */
 
 export type Corner = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
@@ -46,12 +39,10 @@ const COLOR = {
 type CornerBracketsProps = {
   corners: readonly Corner[];
   color: keyof typeof COLOR;
-  /** Line thickness in px. */
   weight?: 2 | 3;
   className?: string;
 };
 
-/** The corner sets the design uses. */
 export const ALL_CORNERS = ['top-left', 'top-right', 'bottom-left', 'bottom-right'] as const;
 export const DIAGONAL_CORNERS = ['top-left', 'bottom-right'] as const;
 

@@ -2,12 +2,6 @@
 
 import { type ReactNode, useState } from 'react';
 
-/**
- * Wraps animated demos with a "Reduce motion" toggle. When on, every element
- * inside stops (`**:animate-none`), mirroring the global
- * prefers-reduced-motion rule (utilities.css), which also applies here when
- * the OS setting is on.
- */
 export function MotionPreview({ children }: { children: ReactNode }) {
   const [reduced, setReduced] = useState(false);
 

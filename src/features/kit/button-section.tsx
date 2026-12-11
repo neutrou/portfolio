@@ -25,7 +25,6 @@ const STATES: { title: string; state?: ButtonForcedState; disabled?: boolean }[]
   { title: 'Disabled', disabled: true },
 ];
 
-/** Board copy and icons: arrow 18px on primary, none on secondary, arrow 14px on tertiary. */
 function Sample({ variant, label }: { variant: ButtonVariant; label: string }) {
   if (variant === 'primary') {
     return (
@@ -46,8 +45,7 @@ function Sample({ variant, label }: { variant: ButtonVariant; label: string }) {
   return label;
 }
 
-/** Size combinations used by the pages, set through the CSS variables. */
-const PAGE_SIZES = [
+const SIZES_USED_BY_PAGES = [
   {
     where: 'Projects, About: primary at 52px',
     className: '[--btn-h:52px] [--btn-px:28px]',
@@ -70,9 +68,9 @@ const PAGE_SIZES = [
   },
   {
     where: 'Home hero: secondary at 56px',
-    className: '[--btn-h:56px] [--btn-px:38px] [--btn-fs:17px]',
+    className: 'btn-h-56 [--btn-px:38px] [--btn-fs:17px]',
     node: (
-      <Button variant="secondary" className="[--btn-fs:17px] [--btn-h:56px] [--btn-px:38px]">
+      <Button variant="secondary" className="btn-h-56 [--btn-fs:17px] [--btn-px:38px]">
         See my work
       </Button>
     ),
@@ -94,10 +92,9 @@ export function ButtonSection() {
     <KitSection
       id="buttons"
       title="Buttons"
-      description="components/ui/button.tsx. One primary per screen. The board's sizes are the defaults; pages override them with CSS variables (--btn-h, --btn-px, --btn-fs, --btn-gap, --notch)."
+      description="components/ui/button.tsx. One primary per screen. The board's sizes are the defaults; pages override them with CSS variables (--btn-h, --btn-px, --btn-fs, --btn-gap, --notch). Secondary heights from the design use btn-h-52 / btn-h-56, which also pick the brackets drawn for that height."
     >
       <KitGroup title="States">
-        {/* Kept at desktop width; scrolls sideways on small screens. */}
         <div className="overflow-x-auto">
           <div className="grid min-w-[1180px] grid-cols-5 items-center gap-x-6">
             {STATES.map(({ title }) => (
@@ -136,7 +133,7 @@ export function ButtonSection() {
 
       <KitGroup title="Sizes used on pages">
         <ul className="flex flex-wrap items-end gap-10">
-          {PAGE_SIZES.map(({ where, className, node }) => (
+          {SIZES_USED_BY_PAGES.map(({ where, className, node }) => (
             <li key={where}>
               {node}
               <KitCaption name={className} detail={where} />

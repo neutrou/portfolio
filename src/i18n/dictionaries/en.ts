@@ -1,30 +1,21 @@
-/**
- * UI strings, English. This object is the source shape: every other locale
- * must match it key for key (`satisfies Dictionary`), so a missing or extra
- * key fails `tsc`. Copy is taken from /design as written.
- */
+/* The source shape: every other locale must match it key for key (`satisfies Dictionary`). */
 export const en = {
   skipLink: 'Skip to content',
   nav: {
-    /** Accessible name of the main <nav> ("Main navigation"). */
-    label: 'Main',
+    ariaLabel: 'Main',
     home: 'Home',
     projects: 'Projects',
     about: 'About',
   },
   language: {
-    /** Names the language links (desktop) and the menu (mobile). */
-    label: 'Language',
-    /** The mobile globe button: names the current language. */
-    button: 'Language: English',
+    ariaLabel: 'Language',
+    globeButtonAriaLabel: 'Language: English',
   },
   footer: {
     email: 'Email',
   },
-  /** The hero chip and the contact card; the values come from config/site.ts. */
   availability: {
     open: {
-      /** Chip label and card heading. */
       title: 'Open to work',
       status: 'Available',
       where: 'Where',
@@ -32,7 +23,6 @@ export const en = {
       languages: 'Languages',
     },
     booked: {
-      /** Chip label and card heading. */
       title: 'Currently booked',
       status: 'Booked',
       message: "Reach out anyway, we'll figure out how I can help.",
@@ -40,21 +30,90 @@ export const en = {
       replyWithin: 'Reply within',
     },
   },
-  /** Project cards. */
   projects: {
     categories: {
       'web-app': 'Web app',
       interface: 'Interface',
       'open-source': 'Open source',
     },
-    /** Shown where a project has no screenshot yet. */
-    screenshotPlaceholder: '[Screenshot]',
-    /** Accessible name of the technology list. */
-    stack: 'Tech stack',
-    live: 'Live site',
-    source: 'Source',
+    contexts: {
+      production: 'In production',
+      scratch: 'From scratch',
+    },
+    screenshotPlaceholder: '[Screenshot {number}]',
+    stackAriaLabel: 'Tech stack',
+    solo: 'Solo',
+    team: 'Team of {count}',
+  },
+  projectsPage: {
+    kicker: 'Selected work',
+    title: 'Projects',
+    filterAriaLabel: 'Filter projects',
+    filterAll: 'All',
+    noMatch: 'No projects here yet',
+    shownCount: '{count} projects',
+    shownCountOne: '1 project',
+    ctaTitle: 'Have a project in mind?',
+    cta: 'Get in touch',
+  },
+  about: {
+    whoLabel: 'Who I am',
+    whoTitle: 'From the first sketch to the last deploy.',
+    introSchool:
+      "I'm a fullstack engineer trained at [[42]], a school with no teachers and no lectures, where you learn by building [[real projects]]. That's still how I work: hands-on, curious, and always learning whatever the project needs next.",
+    introTeamwork:
+      "Most of my work has been built in [[teams]], from group projects at 42 to [[production code]] during my internship in Luxembourg's [[public health administration]].",
+    introExplaining:
+      'I like explaining technical choices in plain words, and [[helping]] the people around me grow while we build.',
+    introOffTheClock:
+      "Off the clock, you'll probably find me [[climbing]], trying a new [[coffee]] spot, or anywhere with [[good music]] playing.",
+    talk: "Let's talk",
+    downloadCv: 'Download CV',
+    howLabel: 'How I work',
+    howTitle: 'One step at a time.',
+    toolkitLabel: 'Toolkit',
+    toolkitTitle: 'What I build with.',
+    mostUsedHover: 'Most used · hover for details',
+    mostUsedTap: 'Most used · tap for details',
+    experienceLabel: 'Experience',
+    experienceTitle: "Where I've built so far.",
+    present: 'present',
+    contactLabel: "Let's talk",
+    contactTitle: 'Tell me what you [[need]].',
+    contactIntro:
+      'Freelance projects or just an idea you want to talk through. Send a message, I usually reply within a day or two.',
+    fastestWay: 'The fastest way to reach me',
+    copyEmail: {
+      copy: 'Copy address',
+      copied: 'Copied',
+      selectToCopy: 'Select to copy',
+      pressAndHoldToCopy: 'Press and hold to copy',
+    },
+    writeEmail: 'Write an email',
+    elsewhere: 'Elsewhere',
+    coffee: 'Grab a coffee',
+    coffeeWhere: 'In person · Luxembourg',
+    coffeeSubject: 'Coffee?',
+  },
+  home: {
+    kicker: 'Fullstack software engineer',
+    headline: 'Your problem is my [[next project]].',
+    intro:
+      "I'm Victor, a fullstack engineer. From the first conversation to the final deployment, I design and build the whole product, and keep you in the loop along the way.",
+    work: 'See my work',
+    talk: "Let's talk",
+  },
+  notFound: {
+    pageTitle: '404 · End of the line',
+    kicker: 'Error · 404 · Last stop',
+    line1: 'This is it.',
+    line2: "It's the end of the line [[for me]].",
+    line3: 'But [[not for you]].',
+    stopsAriaLabel: 'Pick a stop',
+    youAreHere: 'You are here',
+    keepRunning: "Keep runnin'",
+    keepRunningHint: 'Back to the home page',
   },
 };
 
-/** Same keys as `en`, any string values. */
 export type Dictionary = typeof en;

@@ -4,7 +4,6 @@ import { type Dictionary, en } from './dictionaries/en';
 import { fr } from './dictionaries/fr';
 import { getDictionary } from './get-dictionary';
 
-/** Every key path, e.g. `nav.home`, sorted. */
 function keyPaths(value: object, prefix = ''): string[] {
   return Object.entries(value)
     .flatMap(([key, child]) =>
@@ -39,7 +38,7 @@ describe('getDictionary', () => {
 const _missingKey = {
   skipLink: 'Aller au contenu',
   // @ts-expect-error: `about` is missing, so this isn't a Dictionary.
-  nav: { label: 'Principale', home: 'Accueil', projects: 'Projets' },
+  nav: { ariaLabel: 'Principale', home: 'Accueil', projects: 'Projets' },
   language: fr.language,
   footer: fr.footer,
 } satisfies Dictionary;

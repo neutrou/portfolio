@@ -24,8 +24,7 @@ const SECTIONS = [
   { id: 'project-card', title: 'Project card' },
 ] as const;
 
-/** Exercises every glyph family the site needs, French included. */
-const SAMPLE = 'Victor Algranti · Àéèêç œ 0123';
+const GLYPH_SAMPLE = 'Victor Algranti · Àéèêç œ 0123';
 
 export function KitPage({ locale }: { locale: Locale }) {
   return (
@@ -102,7 +101,7 @@ function TypographySection() {
             <li key={family.name}>
               {family.weights.map((weight) => (
                 <p key={weight.label} className={cx(family.className, weight.className, 'text-28')}>
-                  {SAMPLE}
+                  {GLYPH_SAMPLE}
                 </p>
               ))}
               <KitCaption
@@ -119,7 +118,7 @@ function TypographySection() {
           {textSizes.map(({ className, px }) => (
             <li key={className} className="flex items-baseline gap-6">
               <span className="text-12 text-fg-subtle w-20 shrink-0 font-mono">{px}px</span>
-              <span className={cx(className, 'truncate')}>{SAMPLE}</span>
+              <span className={cx(className, 'truncate')}>{GLYPH_SAMPLE}</span>
             </li>
           ))}
         </ul>
@@ -163,15 +162,15 @@ function UtilitiesSection() {
       <KitGroup title="Shapes">
         <ul className="flex flex-wrap gap-10">
           <li>
-            <div className="clip-notch-14 bg-accent h-[52px] w-56" />
-            <KitCaption name="clip-notch-14" detail="primary button" />
+            <div className="clip-notch bg-accent h-13 w-56" />
+            <KitCaption name="clip-notch" detail="primary button (--notch: 14px)" />
           </li>
           <li>
-            <div className="clip-notch-16 bg-accent h-14 w-56" />
-            <KitCaption name="clip-notch-16" detail="56px CTA" />
+            <div className="clip-notch bg-accent h-14 w-56 [--notch:16px]" />
+            <KitCaption name="clip-notch [--notch:16px]" detail="56px CTA" />
           </li>
           <li>
-            <div className="clip-hex bg-signal h-[52px] w-56" />
+            <div className="clip-hex bg-signal h-13 w-56" />
             <KitCaption name="clip-hex" detail="secondary button" />
           </li>
         </ul>
@@ -209,22 +208,22 @@ function MotionSection() {
     >
       <MotionPreview>
         <ul className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:grid-cols-7">
-          {animations.map(({ className, value, shape }) => (
+          {animations.map(({ className, value, demoShape }) => (
             <li key={className}>
               <div className="flex size-16 items-center justify-center">
-                {shape === 'dot' ? (
+                {demoShape === 'dot' ? (
                   <span
                     data-testid={className}
                     className={cx('size-2.5 rounded-full bg-signal', className)}
                   />
                 ) : null}
-                {shape === 'square' ? (
+                {demoShape === 'square' ? (
                   <span
                     data-testid={className}
                     className={cx('size-10 border border-signal', className)}
                   />
                 ) : null}
-                {shape === 'glyph' ? (
+                {demoShape === 'glyph' ? (
                   <span
                     data-testid={className}
                     className={cx('font-mono text-16 text-accent', className)}

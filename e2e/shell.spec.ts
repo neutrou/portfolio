@@ -98,12 +98,73 @@ test.describe('footer', () => {
     }
   });
 
-  for (const path of ['/en', '/en/projects', '/en/about']) {
-    test(`${path}: sits at the bottom of the viewport on a short page`, async ({ page }) => {
+  test('the same height and padding on every page', async ({ page, isMobile }) => {
+    const boxes = [];
+    for (const path of ['/en', '/en/projects', '/en/about', '/en/nope']) {
       await page.goto(path);
-      const box = await footer(page).boundingBox();
-      const viewport = page.viewportSize();
-      expect(Math.round((box?.y ?? 0) + (box?.height ?? 0))).toBe(viewport?.height);
+      boxes.push(
+        await footer(page).evaluate((el) => {
+          const style = getComputedStyle(el);
+          return {
+            height: el.getBoundingClientRect().height - Number.parseFloat(style.borderTopWidth),
+            padding: style.padding,
+          };
+        }),
+      );
+    }
+    expect(boxes[0]).toEqual(
+      isMobile
+        ? { height: 116, padding: '20px 16px 28px' }
+        : { height: 72, padding: '24px 32px 32px' },
+    );
+    for (const box of boxes.slice(1)) {
+      expect(box).toEqual(boxes[0]);
+    }
+  });
+
+  for (const path of ['/en', '/en/projects', '/en/about']) {
+    test(`${path}: ends the page, at the bottom of the viewport when the page is short`, async ({
+      page,
+    }) => {
+      await page.goto(path);
+      const { bottom, page: pageHeight } = await footer(page).evaluate((el) => ({
+        bottom: el.getBoundingClientRect().bottom + window.scrollY,
+        page: document.documentElement.scrollHeight,
+      }));
+      expect(Math.round(bottom)).toBe(pageHeight);
+      expect(pageHeight).toBeGreaterThanOrEqual(page.viewportSize()?.height ?? 0);
     });
   }
+});
+
+test.describe('classic scrollbars', () => {
+  test.skip(({ isMobile }) => isMobile, 'Mobile scrollbars overlay the page');
+
+  test('the header and footer content stay put between pages that scroll and pages that do not', async ({
+    playwright,
+    baseURL,
+  }) => {
+    // Playwright's headless Chromium hides scrollbars; this flag brings back the classic ones.
+    const browser = await playwright.chromium.launch({ ignoreDefaultArgs: ['--hide-scrollbars'] });
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    const boxes = [];
+    for (const path of ['/en', '/en/projects', '/en/about', '/en/nope']) {
+      await page.goto(new URL(path, baseURL).href);
+      boxes.push(
+        await page.evaluate(() => ({
+          nav: document.querySelector('header nav')?.getBoundingClientRect().toJSON(),
+          logo: document.querySelector('header a')?.getBoundingClientRect().toJSON(),
+          footer: document.querySelector('footer')?.getBoundingClientRect().x,
+        })),
+      );
+    }
+    await page.goto(new URL('/en/about', baseURL).href);
+    const scrollbar = await page.evaluate(() => innerWidth - document.documentElement.clientWidth);
+    await browser.close();
+
+    expect(scrollbar).toBeGreaterThan(0);
+    for (const box of boxes.slice(1)) {
+      expect(box).toEqual(boxes[0]);
+    }
+  });
 });

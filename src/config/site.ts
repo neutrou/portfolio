@@ -1,22 +1,21 @@
 import { type AvailabilityInput, availabilitySchema } from '@/content/schemas/availability';
+import type { CvInput } from '@/content/schemas/cv';
 
-/*
- * Site identity: the one place for the name, email, social links and
- * availability.
- */
+const cv: CvInput = {};
+
 export const site = {
   name: 'Victor Algranti',
+  copyrightYear: 2026,
   email: 'victoralgranti@icloud.com',
   socials: {
-    github: { label: 'GitHub', url: 'https://github.com/neutrou' },
-    linkedin: { label: 'LinkedIn', url: 'https://www.linkedin.com/in/victor-algranti' },
+    github: { label: 'GitHub', handle: '@neutrou', url: 'https://github.com/neutrou' },
+    linkedin: {
+      label: 'LinkedIn',
+      handle: '/in/victor-algranti',
+      url: 'https://www.linkedin.com/in/victor-algranti',
+    },
   },
-  /**
-   * The availability switch: the hero chip, the contact card and the share
-   * image all follow it on the next deploy. Checked at load, so a bad value
-   * fails the build. When booked:
-   *   { status: 'booked', nextOpening: '2027-03', replyWithin: { en: '1-2 days', fr: '1 à 2 jours' } }
-   */
+  cv,
   availability: availabilitySchema.parse({
     status: 'open',
     role: {

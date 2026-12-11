@@ -4,33 +4,17 @@ import type { ComponentPropsWithoutRef, CSSProperties, ReactNode } from 'react';
 import { cx } from '@/lib/cx';
 
 /*
- * Button, from the Buttons board (/design). Three variants:
- *   primary    yellow fill, cut corners (Chakra Petch 700)
- *   secondary  cyan hexagon between two angled brackets (Chakra Petch 600)
- *   tertiary   quiet mono link, yellow underline on hover
- *
- * Renders <a> when given `href` (next/link for site pages, plain <a> for
- * external, mailto:, in-page #hash and file downloads), otherwise <button>.
- * `disabled` exists only on the <button> form.
- *
- * Sizing: the board's values are the defaults. Pages that use other sizes set
- * CSS variables through `className`, per breakpoint if needed, without
- * fighting the defaults:
- *   --btn-h     min height        primary 56px · secondary 52px · tertiary 44px
- *   --btn-px    horizontal pad    26px · 36px · 4px
- *   --btn-fs    font size         16px · 16px · 13px
- *   --btn-gap   label-icon gap    12px · 10px · 8px
- *   --notch     corner cut        14px (primary only)
- * e.g. className="[--btn-px:22px] md:[--btn-h:52px] md:[--btn-px:28px]".
- * Icons (components/ui/icons.tsx) are passed as children, after the label.
+ * Sizes other than the defaults are CSS variables set through `className`, so
+ * they can change per breakpoint without fighting the defaults: --btn-h,
+ * --btn-px, --btn-fs, --btn-gap and --notch (primary).
+ * e.g. className="[--btn-px:22px] md:[--btn-h:52px]".
+ * Secondary buttons take `btn-h-56` / `btn-h-52` instead of --btn-h, so the
+ * brackets are drawn for that height (see Bracket below).
  */
 
 export type ButtonVariant = 'primary' | 'secondary' | 'tertiary';
 
-/**
- * Forces the look of an interaction state. Only for the dev kit's state matrix
- * (and its visual tests); never set it on site pages.
- */
+/** Forces the look of an interaction state, for the kit's state matrix only. */
 export type ButtonForcedState = 'hover' | 'active' | 'focus';
 
 type ExternalHref = `http://${string}` | `https://${string}` | `mailto:${string}` | `#${string}`;
@@ -48,33 +32,29 @@ type CommonProps = {
  * bare `Route` only matches static routes, and every page is under /[locale].
  */
 type LinkTarget<T extends string> =
-  /** A page of the site: rendered with next/link (typed routes). */
   | { href: Route<T>; download?: never }
-  /** External page, email, or an anchor on the same page: plain <a>. */
   | { href: ExternalHref; download?: never }
-  /** A static file to download (e.g. /cv/…pdf): <a download>. */
   | { href: `/${string}`; download: string | true };
 
-export type ButtonAsLink<T extends string = string> = CommonProps &
+type ButtonAsLink<T extends string = string> = CommonProps &
   LinkTarget<T> &
   Pick<ComponentPropsWithoutRef<'a'>, 'target' | 'rel' | 'aria-label' | 'id'>;
 
-export type ButtonAsButton = CommonProps &
+type ButtonAsButton = CommonProps &
   Omit<ComponentPropsWithoutRef<'button'>, keyof CommonProps | 'href'> & { href?: never };
 
-export type ButtonProps<T extends string = string> = ButtonAsLink<T> | ButtonAsButton;
+type ButtonProps<T extends string = string> = ButtonAsLink<T> | ButtonAsButton;
 
 const BASE = 'cursor-pointer disabled:cursor-not-allowed';
 
 /*
- * Primary: the clip-path would also clip the focus outline (the design's own
- * CSS has this problem). So the root stays unclipped and carries the shift
- * and the 4px-offset ring (as in the design's CSS); the inner face
- * carries the clip, the fill and the type.
+ * Primary: the clip-path would also clip the focus outline, so the root stays
+ * unclipped and carries the shift and the ring; the inner face carries the
+ * clip, the fill and the type.
  */
 const PRIMARY = cx(
   'group/button inline-flex no-underline',
-  'transition-[transform] duration-150 ease-[ease]',
+  'transition-[transform]',
   'hover:[transform:translate(2px,-2px)] data-[state=hover]:[transform:translate(2px,-2px)]',
   'active:[transform:none] data-[state=active]:[transform:none]',
   'motion-reduce:hover:[transform:none] motion-reduce:data-[state=hover]:[transform:none]',
@@ -85,7 +65,7 @@ const PRIMARY = cx(
 const PRIMARY_FACE = cx(
   'clip-notch inline-flex items-center gap-[var(--btn-gap,12px)] px-[var(--btn-px,26px)] min-h-[var(--btn-h,56px)]',
   'bg-accent font-bold font-display text-[length:var(--btn-fs,16px)] text-bg uppercase tracking-6',
-  'transition-[background-color] duration-150 ease-[ease]',
+  'transition-[background-color]',
   'group-hover/button:bg-accent-hover group-data-[state=hover]/button:bg-accent-hover',
   'group-active/button:bg-accent-active group-data-[state=active]/button:bg-accent-active',
   'group-disabled/button:bg-line group-disabled/button:text-fg-disabled',
@@ -99,7 +79,7 @@ const SECONDARY = cx(
 const SECONDARY_FACE = cx(
   'clip-hex inline-flex items-center gap-[var(--btn-gap,10px)] px-[var(--btn-px,36px)] min-h-[var(--btn-h,52px)]',
   'bg-signal/10 font-display font-semibold text-[length:var(--btn-fs,16px)] text-signal uppercase tracking-6',
-  'transition-[background-color] duration-150 ease-[ease]',
+  'transition-[background-color]',
   'group-hover/button:bg-signal-hover group-data-[state=hover]/button:bg-signal-hover',
   'group-active/button:bg-signal-active group-data-[state=active]/button:bg-signal-active',
   'group-disabled/button:bg-surface-disabled group-disabled/button:text-fg-disabled',
@@ -109,7 +89,7 @@ const TERTIARY = cx(
   'inline-flex items-center gap-[var(--btn-gap,8px)] px-[var(--btn-px,4px)] min-h-[var(--btn-h,44px)]',
   'font-mono text-[length:var(--btn-fs,13px)] text-fg-muted uppercase tracking-6',
   'underline decoration-2 decoration-transparent underline-offset-6',
-  'transition-[color,text-decoration-color] duration-150 ease-[ease]',
+  'transition-[color,text-decoration-color]',
   'hover:text-fg hover:decoration-accent data-[state=hover]:text-fg data-[state=hover]:decoration-accent',
   'active:text-fg-subtle data-[state=active]:text-fg-subtle',
   'disabled:text-fg-faint disabled:no-underline',
@@ -127,29 +107,38 @@ const ROOT: Record<ButtonVariant, string> = {
 };
 
 /**
- * One angled bracket of the secondary button. The design draws them for a
- * 52px button (and redraws them for 56px); here the drawing is stretched
- * vertically between its stroke centres (1.5px from top and bottom), which
- * reproduces the design's points exactly at any height. The stroke stays 3px.
+ * One drawing per designed height (52px, 56px): a stretched drawing, even with
+ * the same points, renders its edges slightly differently. Both are in the
+ * markup; `btn-h-56` / `btn-h-52` show the matching one. Any other height
+ * stretches the 52px drawing.
  */
-function Bracket({ side }: { side: 'left' | 'right' }) {
+const BRACKET_POINTS = {
+  52: {
+    left: '28,1.5 16.6,1.5 1.5,26 16.6,50.5 28,50.5',
+    right: '2,1.5 13.4,1.5 28.5,26 13.4,50.5 2,50.5',
+  },
+  56: {
+    left: '28,1.5 16.6,1.5 1.5,28 16.6,54.5 28,54.5',
+    right: '2,1.5 13.4,1.5 28.5,28 13.4,54.5 2,54.5',
+  },
+} as const;
+
+function Bracket({ side, height }: { side: 'left' | 'right'; height: 52 | 56 }) {
   return (
     <svg
       width="30"
-      viewBox="0 1.5 30 49"
+      viewBox={`0 0 30 ${height}`}
       preserveAspectRatio="none"
       aria-hidden="true"
+      data-bracket={height}
       className={cx(
-        'absolute top-[1.5px] z-1 h-[calc(100%-3px)] overflow-visible stroke-signal group-disabled/button:stroke-line',
+        'absolute top-0 z-1 h-full overflow-visible stroke-signal group-disabled/button:stroke-line',
         side === 'left' ? 'left-0' : 'right-0',
+        height === 56 && 'hidden',
       )}
     >
       <polyline
-        points={
-          side === 'left'
-            ? '28,1.5 16.6,1.5 1.5,26 16.6,50.5 28,50.5'
-            : '2,1.5 13.4,1.5 28.5,26 13.4,50.5 2,50.5'
-        }
+        points={BRACKET_POINTS[height][side]}
         fill="none"
         strokeWidth="3"
         strokeLinejoin="miter"
@@ -164,9 +153,11 @@ function Content({ variant, children }: { variant: ButtonVariant; children: Reac
   if (variant === 'primary') return <span className={PRIMARY_FACE}>{children}</span>;
   return (
     <>
-      <Bracket side="left" />
+      <Bracket side="left" height={52} />
+      <Bracket side="left" height={56} />
       <span className={SECONDARY_FACE}>{children}</span>
-      <Bracket side="right" />
+      <Bracket side="right" height={52} />
+      <Bracket side="right" height={56} />
     </>
   );
 }
