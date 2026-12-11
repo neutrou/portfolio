@@ -95,7 +95,6 @@ export const en = {
     coffeeWhere: 'In person · Luxembourg',
     coffeeSubject: 'Coffee?',
   },
-  /** `[[…]]` marks the accent words. */
   home: {
     kicker: 'Fullstack software engineer',
     headline: 'Your problem is my [[next project]].',
@@ -104,7 +103,6 @@ export const en = {
     work: 'See my work',
     talk: "Let's talk",
   },
-  /** `[[…]]` marks the accent words in `line2`, the signal words in `line3`. */
   notFound: {
     pageTitle: '404 · End of the line',
     kicker: 'Error · 404 · Last stop',
