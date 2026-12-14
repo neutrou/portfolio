@@ -2,6 +2,13 @@ import type { Dictionary } from './en';
 
 export const fr = {
   skipLink: 'Aller au contenu',
+  metaDescriptions: {
+    home: 'Victor Algranti, ingénieur logiciel fullstack au Luxembourg. De la première conversation au déploiement final, je conçois et développe tout le produit.',
+    projects:
+      "Travaux sélectionnés de Victor Algranti, ingénieur fullstack : ce que fait chaque projet, son contexte, l'équipe derrière et la stack technique.",
+    about:
+      "Ingénieur fullstack formé à 42, avec du code en production à l'administration de la santé publique du Luxembourg. Ma méthode, mes outils, et comment me joindre.",
+  },
   nav: {
     ariaLabel: 'Principale',
     home: 'Accueil',

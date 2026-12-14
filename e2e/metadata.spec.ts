@@ -34,8 +34,60 @@ test.describe('page metadata', () => {
           ['x-default', `${SITE}/en${path}`],
         ]);
       });
+
+      test(`/${locale}${path}: Open Graph and Twitter card repeat the title and description`, async ({
+        page,
+      }) => {
+        await page.goto(`/${locale}${path}`);
+        const description = await page.locator('meta[name="description"]').getAttribute('content');
+        const content = (selector: string) =>
+          page
+            .locator(`meta[${selector}]`)
+            .evaluateAll((metas) => metas.map((meta) => meta.getAttribute('content')));
+        const otherLocale = { en: 'fr_FR', fr: 'en_US' }[locale];
+        expect({
+          'og:title': await content('property="og:title"'),
+          'og:description': await content('property="og:description"'),
+          'og:url': await content('property="og:url"'),
+          'og:site_name': await content('property="og:site_name"'),
+          'og:type': await content('property="og:type"'),
+          'og:locale': await content('property="og:locale"'),
+          'og:locale:alternate': await content('property="og:locale:alternate"'),
+          'twitter:card': await content('name="twitter:card"'),
+          'twitter:title': await content('name="twitter:title"'),
+          'twitter:description': await content('name="twitter:description"'),
+        }).toEqual({
+          'og:title': [title[locale]],
+          'og:description': [description],
+          'og:url': [`${SITE}/${locale}${path}`],
+          'og:site_name': ['Victor Algranti'],
+          'og:type': ['website'],
+          'og:locale': [{ en: 'en_US', fr: 'fr_FR' }[locale]],
+          'og:locale:alternate': [otherLocale],
+          'twitter:card': ['summary_large_image'],
+          'twitter:title': [title[locale]],
+          'twitter:description': [description],
+        });
+      });
     }
   }
+
+  test('every page has its own title within a locale, and its own description in every locale', async ({
+    page,
+  }) => {
+    const descriptions: (string | null)[] = [];
+    for (const locale of ['en', 'fr'] as const) {
+      const titles: string[] = [];
+      for (const { path } of pages) {
+        await page.goto(`/${locale}${path}`);
+        titles.push(await page.title());
+        descriptions.push(await page.locator('meta[name="description"]').getAttribute('content'));
+      }
+      expect(new Set(titles).size, locale).toBe(pages.length);
+    }
+    for (const description of descriptions) expect(description?.trim()).toBeTruthy();
+    expect(new Set(descriptions).size).toBe(descriptions.length);
+  });
 
   test('no analytics outside the live site (the script exists only on Vercel)', async ({
     page,

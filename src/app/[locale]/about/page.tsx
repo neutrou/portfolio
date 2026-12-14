@@ -14,7 +14,13 @@ export async function generateMetadata({
   params,
 }: PageProps<'/[locale]/about'>): Promise<Metadata> {
   const locale = await localeParam(params);
-  return buildMetadata({ locale, path: '/about', title: getDictionary(locale).nav.about });
+  const dictionary = getDictionary(locale);
+  return buildMetadata({
+    locale,
+    path: '/about',
+    title: dictionary.nav.about,
+    description: dictionary.metaDescriptions.about,
+  });
 }
 
 export default async function About({ params }: PageProps<'/[locale]/about'>) {

@@ -20,7 +20,7 @@ describe('buildMetadata', () => {
   ] as const)(
     '%s "%s": canonical %s, alternates for every locale',
     (locale, path, canonical, fr, xDefault) => {
-      const { alternates } = buildMetadata({ locale, path });
+      const { alternates } = buildMetadata({ locale, path, description: 'Description' });
       expect(alternates).toEqual({
         canonical,
         languages: { en: xDefault, fr, 'x-default': xDefault },
@@ -28,9 +28,10 @@ describe('buildMetadata', () => {
     },
   );
 
-  it('sets the title and description only when given', () => {
-    expect(buildMetadata({ locale: 'en', path: '' })).not.toHaveProperty('title');
-    expect(buildMetadata({ locale: 'en', path: '' })).not.toHaveProperty('description');
+  it('sets the title only when given, the description always', () => {
+    const home = buildMetadata({ locale: 'en', path: '', description: 'Home' });
+    expect(home).not.toHaveProperty('title');
+    expect(home.description).toBe('Home');
     expect(
       buildMetadata({
         locale: 'fr',
@@ -39,5 +40,27 @@ describe('buildMetadata', () => {
         description: 'Les projets',
       }),
     ).toMatchObject({ title: 'Projets', description: 'Les projets' });
+  });
+
+  it.each([
+    ['en', '/about', 'en_US', ['fr_FR']],
+    ['fr', '/about', 'fr_FR', ['en_US']],
+  ] as const)(
+    '%s: Open Graph in %s, the other locale as alternate',
+    (locale, path, ogLocale, alternate) => {
+      const { openGraph } = buildMetadata({ locale, path, description: 'Description' });
+      expect(openGraph).toEqual({
+        type: 'website',
+        siteName: 'Victor Algranti',
+        url: `/${locale}${path}`,
+        locale: ogLocale,
+        alternateLocale: alternate,
+      });
+    },
+  );
+
+  it('asks for the large-image Twitter card', () => {
+    const { twitter } = buildMetadata({ locale: 'en', path: '', description: 'Home' });
+    expect(twitter).toEqual({ card: 'summary_large_image' });
   });
 });
