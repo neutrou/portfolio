@@ -50,3 +50,70 @@ test.describe('page metadata', () => {
     expect(insights).toEqual([]);
   });
 });
+
+test.describe('icons and web manifest', () => {
+  test.skip(({ isMobile }) => isMobile, 'Same document on every viewport');
+
+  for (const path of ['/en', '/fr/about', '/en/nope']) {
+    test(`${path}: links the favicon, SVG icon, Apple touch icon and manifest, each served with its type`, async ({
+      page,
+      request,
+    }) => {
+      await page.goto(path);
+      const links = await page
+        .locator(
+          'head link[rel="icon"], head link[rel="apple-touch-icon"], head link[rel="manifest"]',
+        )
+        .evaluateAll((elements) =>
+          elements.map((link) => ({
+            rel: link.getAttribute('rel'),
+            href: link.getAttribute('href') ?? '',
+            sizes: link.getAttribute('sizes'),
+          })),
+        );
+      expect(links.map(({ rel, href, sizes }) => [rel, href.split('?')[0], sizes])).toEqual([
+        ['manifest', '/manifest.webmanifest', null],
+        ['icon', '/favicon.ico', '48x48'],
+        ['icon', '/icon.svg', 'any'],
+        ['apple-touch-icon', '/apple-icon.png', '180x180'],
+      ]);
+
+      const types = await Promise.all(
+        links.map(async ({ href }) => {
+          const response = await request.get(href);
+          expect(response.status(), href).toBe(200);
+          expect((await response.body()).length, href).toBeGreaterThan(0);
+          return response.headers()['content-type'];
+        }),
+      );
+      expect(types).toEqual([
+        'application/manifest+json',
+        'image/x-icon',
+        'image/svg+xml',
+        'image/png',
+      ]);
+    });
+  }
+
+  test('the manifest is valid JSON and its icons are served as PNG', async ({ request }) => {
+    const response = await request.get('/manifest.webmanifest');
+    expect(response.status()).toBe(200);
+    const manifest = await response.json();
+    expect(manifest).toMatchObject({
+      name: 'Victor Algranti',
+      start_url: '/',
+      display: 'standalone',
+      background_color: '#0a0b10',
+      theme_color: '#0a0b10',
+    });
+    expect(manifest.icons.map((icon: { sizes: string }) => icon.sizes)).toEqual([
+      '192x192',
+      '512x512',
+    ]);
+    for (const icon of manifest.icons) {
+      const image = await request.get(icon.src);
+      expect(image.status(), icon.src).toBe(200);
+      expect(image.headers()['content-type'], icon.src).toBe('image/png');
+    }
+  });
+});
