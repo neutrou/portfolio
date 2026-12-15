@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, ResolvingMetadata } from 'next';
 import { Footer } from '@/components/layout/footer';
 import { Header } from '@/components/layout/header';
 import { projects } from '@/content';
@@ -13,9 +13,10 @@ import { getDictionary } from '@/i18n/get-dictionary';
 import { localeParam } from '@/i18n/locale-param';
 import { buildMetadata } from '@/lib/metadata';
 
-export async function generateMetadata({
-  params,
-}: PageProps<'/[locale]/projects'>): Promise<Metadata> {
+export async function generateMetadata(
+  { params }: PageProps<'/[locale]/projects'>,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const locale = await localeParam(params);
   const dictionary = getDictionary(locale);
   return buildMetadata({
@@ -23,6 +24,7 @@ export async function generateMetadata({
     path: '/projects',
     title: dictionary.nav.projects,
     description: dictionary.metaDescriptions.projects,
+    inherited: await parent,
   });
 }
 

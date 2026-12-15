@@ -111,6 +111,9 @@ export const fr = {
     work: 'Voir mes projets',
     talk: 'Parlons-en',
   },
+  ogImage: {
+    tagline: 'Ingénieur fullstack · Luxembourg',
+  },
   notFound: {
     pageTitle: '404 · Fin de la ligne',
     kicker: 'Erreur · 404 · Terminus',

@@ -110,6 +110,9 @@ export const en = {
     work: 'See my work',
     talk: "Let's talk",
   },
+  ogImage: {
+    tagline: 'Fullstack engineer · Luxembourg',
+  },
   notFound: {
     pageTitle: '404 · End of the line',
     kicker: 'Error · 404 · Last stop',

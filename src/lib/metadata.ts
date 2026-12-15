@@ -1,5 +1,5 @@
 import 'server-only';
-import type { Metadata } from 'next';
+import type { Metadata, ResolvedMetadata } from 'next';
 import { env } from '@/config/env';
 import { site } from '@/config/site';
 import { defaultLocale, type Locale, locales } from '@/i18n/config';
@@ -18,9 +18,21 @@ type PageMetadata = {
   path: PagePath;
   title?: string;
   description: string;
+  /* What the parent segments resolved, for the [locale] share image. */
+  inherited: Pick<ResolvedMetadata, 'openGraph' | 'twitter'>;
 };
 
-export function buildMetadata({ locale, path, title, description }: PageMetadata): Metadata {
+/*
+ * A page's own `openGraph` / `twitter` replace its parents' whole objects,
+ * image included, so the share image is carried over explicitly.
+ */
+export function buildMetadata({
+  locale,
+  path,
+  title,
+  description,
+  inherited,
+}: PageMetadata): Metadata {
   const url = (target: Locale) => `/${target}${path}`;
   const languages = {
     ...Object.fromEntries(locales.map((target) => [target, url(target)])),
@@ -38,7 +50,8 @@ export function buildMetadata({ locale, path, title, description }: PageMetadata
       alternateLocale: locales
         .filter((target) => target !== locale)
         .map((target) => openGraphLocales[target]),
+      images: inherited.openGraph?.images,
     },
-    twitter: { card: 'summary_large_image' },
+    twitter: { card: 'summary_large_image', images: inherited.twitter?.images },
   };
 }

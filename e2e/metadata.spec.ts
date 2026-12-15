@@ -169,3 +169,45 @@ test.describe('icons and web manifest', () => {
     }
   });
 });
+
+test.describe('share image', () => {
+  test.skip(({ isMobile }) => isMobile, 'Same document on every viewport');
+
+  for (const { path } of pages) {
+    for (const locale of ['en', 'fr'] as const) {
+      test(`/${locale}${path}: Open Graph and Twitter point to the ${locale} image`, async ({
+        page,
+      }) => {
+        await page.goto(`/${locale}${path}`);
+        const content = async (selector: string) =>
+          page.locator(`meta[${selector}]`).getAttribute('content');
+        const image = await content('property="og:image"');
+        expect(image).toMatch(new RegExp(`^${SITE}/${locale}/opengraph-image\\?\\w+$`));
+        expect({
+          type: await content('property="og:image:type"'),
+          width: await content('property="og:image:width"'),
+          height: await content('property="og:image:height"'),
+          alt: await content('property="og:image:alt"'),
+          twitter: await content('name="twitter:image"'),
+        }).toEqual({
+          type: 'image/png',
+          width: '1200',
+          height: '630',
+          alt: 'Victor Algranti',
+          twitter: image,
+        });
+      });
+    }
+  }
+
+  for (const locale of ['en', 'fr']) {
+    test(`/${locale}/opengraph-image: a 1200x630 PNG`, async ({ request }) => {
+      const response = await request.get(`/${locale}/opengraph-image`);
+      expect(response.status()).toBe(200);
+      expect(response.headers()['content-type']).toBe('image/png');
+      const png = await response.body();
+      // Width and height: the two big-endian 32-bit words after the IHDR tag.
+      expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+    });
+  }
+});
