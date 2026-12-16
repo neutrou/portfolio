@@ -3,7 +3,7 @@ import { cx } from '@/lib/cx';
 
 const MARKER = /\[\[([^[\]]+)\]\]/g;
 
-function splitHighlights(source: string) {
+export function splitHighlights(source: string) {
   const parts: { text: string; highlight: boolean; start: number }[] = [];
   let last = 0;
   for (const match of source.matchAll(MARKER)) {

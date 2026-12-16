@@ -24,6 +24,7 @@ const schema = z.object({
 
 type Env = {
   isProduction: boolean;
+  isPreview: boolean;
   siteUrl: URL;
 };
 
@@ -44,6 +45,7 @@ export function parseEnv(source: Record<string, string | undefined>): Env {
   const deployedHost = isProduction ? vars.VERCEL_PROJECT_PRODUCTION_URL : vars.VERCEL_URL;
   return {
     isProduction,
+    isPreview: vars.VERCEL_ENV === 'preview',
     siteUrl: new URL(deployedHost ? `https://${deployedHost}` : DEFAULT_SITE_URL),
   };
 }

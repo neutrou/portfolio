@@ -39,11 +39,13 @@ export const config = {
   /*
    * Skipped (must be literals: the matcher is read at build time):
    *   _next/          build assets and image optimization
-   *   the localized pages, so they stay purely static
+   *   the localized pages and their share image, so they stay purely static
    *                   (kept in sync with i18n/config and src/app by proxy.test.ts)
    *   a dot outside a locale: public files and metadata (favicon.ico, robots.txt,
    *                   /cv/…pdf); under a locale, `/en/nope.php` is still a 404
    * The 404 page itself (`/en/404`) isn't skipped: it always answers 404.
    */
-  matcher: ['/((?!_next/|(?:en|fr)(?:/(?:about|kit|projects))?/?$|(?!(?:en|fr)/).*\\.).*)'],
+  matcher: [
+    '/((?!_next/|(?:en|fr)(?:/(?:about|kit|opengraph-image|projects))?/?$|(?!(?:en|fr)/).*\\.).*)',
+  ],
 };

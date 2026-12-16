@@ -1,6 +1,13 @@
 /* The source shape: every other locale must match it key for key (`satisfies Dictionary`). */
 export const en = {
   skipLink: 'Skip to content',
+  metaDescriptions: {
+    home: 'Victor Algranti, fullstack software engineer in Luxembourg. From the first conversation to the final deployment, I design and build the whole product.',
+    projects:
+      'Selected work by Victor Algranti, fullstack engineer: what each project does, the context it was built in, the team behind it and the tech stack.',
+    about:
+      "Fullstack engineer trained at 42, with production code in Luxembourg's public health administration. How I work, what I build with, and how to reach me.",
+  },
   nav: {
     ariaLabel: 'Main',
     home: 'Home',
@@ -102,6 +109,9 @@ export const en = {
       "I'm Victor, a fullstack engineer. From the first conversation to the final deployment, I design and build the whole product, and keep you in the loop along the way.",
     work: 'See my work',
     talk: "Let's talk",
+  },
+  ogImage: {
+    tagline: 'Fullstack engineer · Luxembourg',
   },
   notFound: {
     pageTitle: '404 · End of the line',

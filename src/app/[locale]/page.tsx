@@ -1,13 +1,22 @@
-import type { Metadata } from 'next';
+import type { Metadata, ResolvingMetadata } from 'next';
 import { Footer } from '@/components/layout/footer';
 import { Header } from '@/components/layout/header';
 import { Hero } from '@/features/home/hero';
+import { getDictionary } from '@/i18n/get-dictionary';
 import { localeParam } from '@/i18n/locale-param';
 import { buildMetadata } from '@/lib/metadata';
 
-export async function generateMetadata({ params }: PageProps<'/[locale]'>): Promise<Metadata> {
+export async function generateMetadata(
+  { params }: PageProps<'/[locale]'>,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const locale = await localeParam(params);
-  return buildMetadata({ locale, path: '' });
+  return buildMetadata({
+    locale,
+    path: '',
+    description: getDictionary(locale).metaDescriptions.home,
+    inherited: await parent,
+  });
 }
 
 export default async function Home({ params }: PageProps<'/[locale]'>) {

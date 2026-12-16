@@ -1,7 +1,7 @@
 /**
  * TS mirror of the color tokens in tokens.css, for places that can't read CSS
- * variables (next/og). tokens.test.ts keeps it identical to tokens.css: change
- * both together.
+ * variables (next/og, the web manifest). tokens.test.ts keeps it identical to
+ * tokens.css: change both together.
  */
 export const colors = {
   bg: '#0a0b10',

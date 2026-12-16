@@ -57,8 +57,8 @@ test.describe('left alone', () => {
 
   test('assets: public files and build output', async ({ page, request }) => {
     expect((await head(request, '/favicon.ico')).status).toBe(200);
-    // Not created yet, but must 404 rather than redirect to /en/robots.txt.
-    expect((await head(request, '/robots.txt')).status).toBe(404);
+    expect((await head(request, '/robots.txt')).status).toBe(200);
+    expect((await head(request, '/sitemap.xml')).status).toBe(200);
 
     await page.goto('/en');
     const assets = await page.evaluate(() =>
