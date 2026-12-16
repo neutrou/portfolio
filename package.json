@@ -19,6 +19,7 @@
     "e2e": "playwright test --project=desktop --project=mobile",
     "e2e:visual": "node scripts/playwright-docker.mjs",
     "e2e:update": "node scripts/playwright-docker.mjs --update-snapshots",
+    "lhci": "node scripts/lhci.mjs",
     "skyline": "node scripts/skyline.mjs"
   },
   "dependencies": {
@@ -32,6 +33,7 @@
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@biomejs/biome": "2.6.9",
+    "@lhci/cli": "0.17.0",
     "@playwright/test": "1.65.1",
     "@tailwindcss/postcss": "4.3.5",
     "@testing-library/dom": "10.4.2",

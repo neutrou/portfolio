@@ -43,7 +43,7 @@ jobs:
   e2e:
     name: E2E (Playwright)
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     # Browsers come preinstalled, and screenshots render the same on every run.
     # The tag must match the pinned @playwright/test version.
     container:
@@ -67,15 +67,19 @@ jobs:
             nextjs-${{ hashFiles('package-lock.json') }}-
 
       - name: Build
+        id: build
         run: npm run build
 
-      # playwright.config.ts starts `next start` on the build above when CI is set.
       - name: E2E tests
         run: npm run e2e
 
       - name: Visual tests
         id: visual
         run: npx playwright test --project=visual
+
+      - name: Lighthouse
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: npm run lhci
 
       - name: Summarize visual diffs
         if: failure() && steps.visual.outcome == 'failure'

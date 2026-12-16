@@ -137,7 +137,7 @@ export function ProjectIndex({ projects: all, ariaLabel, noMatchLabel }: Project
         })}
       </ol>
 
-      <aside
+      <div
         id="preview"
         role="tabpanel"
         aria-labelledby={tabId(current)}
@@ -150,7 +150,7 @@ export function ProjectIndex({ projects: all, ariaLabel, noMatchLabel }: Project
           fadeIn
           imageSizes={IMAGE_SIZES}
         />
-      </aside>
+      </div>
     </div>
   );
 }
