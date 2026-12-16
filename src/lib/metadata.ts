@@ -4,12 +4,26 @@ import { env } from '@/config/env';
 import { site } from '@/config/site';
 import { defaultLocale, type Locale, locales } from '@/i18n/config';
 
-type PagePath = '' | '/projects' | '/about';
+export const pagePaths = ['', '/projects', '/about'] as const;
+
+type PagePath = (typeof pagePaths)[number];
 
 export const rootMetadata = {
   metadataBase: env.siteUrl,
   title: { default: site.name, template: `%s · ${site.name}` },
 } satisfies Metadata;
+
+const pageUrl = (locale: Locale, path: PagePath) => new URL(`/${locale}${path}`, env.siteUrl).href;
+
+export function pageAlternates(locale: Locale, path: PagePath) {
+  return {
+    canonical: pageUrl(locale, path),
+    languages: {
+      ...Object.fromEntries(locales.map((target) => [target, pageUrl(target, path)])),
+      'x-default': pageUrl(defaultLocale, path),
+    },
+  };
+}
 
 const openGraphLocales: Record<Locale, string> = { en: 'en_US', fr: 'fr_FR' };
 
@@ -33,19 +47,15 @@ export function buildMetadata({
   description,
   inherited,
 }: PageMetadata): Metadata {
-  const url = (target: Locale) => `/${target}${path}`;
-  const languages = {
-    ...Object.fromEntries(locales.map((target) => [target, url(target)])),
-    'x-default': url(defaultLocale),
-  };
+  const alternates = pageAlternates(locale, path);
   return {
     ...(title !== undefined && { title }),
     description,
-    alternates: { canonical: url(locale), languages },
+    alternates,
     openGraph: {
       type: 'website',
       siteName: site.name,
-      url: url(locale),
+      url: alternates.canonical,
       locale: openGraphLocales[locale],
       alternateLocale: locales
         .filter((target) => target !== locale)

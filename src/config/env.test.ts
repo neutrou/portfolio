@@ -5,6 +5,7 @@ describe('parseEnv', () => {
   it('builds as the production domain when nothing is set (local, CI)', () => {
     const env = parseEnv({});
     expect(env.isProduction).toBe(false);
+    expect(env.isPreview).toBe(false);
     expect(env.siteUrl.href).toBe('https://valgrant.dev/');
   });
 
@@ -15,6 +16,7 @@ describe('parseEnv', () => {
       VERCEL_URL: 'portfolio-abc123.vercel.app',
     });
     expect(env.isProduction).toBe(true);
+    expect(env.isPreview).toBe(false);
     expect(env.siteUrl.href).toBe('https://valgrant.dev/');
   });
 
@@ -25,6 +27,7 @@ describe('parseEnv', () => {
       VERCEL_URL: 'portfolio-git-dev-neutrou.vercel.app',
     });
     expect(env.isProduction).toBe(false);
+    expect(env.isPreview).toBe(true);
     expect(env.siteUrl.href).toBe('https://portfolio-git-dev-neutrou.vercel.app/');
   });
 

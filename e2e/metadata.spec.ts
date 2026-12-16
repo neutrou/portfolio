@@ -211,3 +211,78 @@ test.describe('share image', () => {
     });
   }
 });
+
+test.describe('search engines', () => {
+  test.skip(({ isMobile }) => isMobile, 'Same document on every viewport');
+
+  test('/robots.txt lets crawlers in and points to the sitemap', async ({ request }) => {
+    const response = await request.get('/robots.txt');
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toContain('text/plain');
+    const lines = (await response.text()).split('\n').filter(Boolean);
+    expect(lines).toEqual(['User-Agent: *', 'Allow: /', `Sitemap: ${SITE}/sitemap.xml`]);
+  });
+
+  test('/sitemap.xml lists each page in each locale, with its translations', async ({
+    page,
+    request,
+  }) => {
+    const response = await request.get('/sitemap.xml');
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toContain('application/xml');
+    const xml = await response.text();
+
+    await page.goto('/en');
+    const entries = await page.evaluate((source) => {
+      const sitemap = new DOMParser().parseFromString(source, 'application/xml');
+      return [...sitemap.querySelectorAll('url')].map((url) => ({
+        loc: url.querySelector('loc')?.textContent,
+        alternates: [...url.getElementsByTagNameNS('http://www.w3.org/1999/xhtml', 'link')].map(
+          (link) => [link.getAttribute('hreflang'), link.getAttribute('href')],
+        ),
+      }));
+    }, xml);
+    expect(entries).toEqual(
+      pages.flatMap(({ path }) =>
+        ['en', 'fr'].map((locale) => ({
+          loc: `${SITE}/${locale}${path}`,
+          alternates: [
+            ['en', `${SITE}/en${path}`],
+            ['fr', `${SITE}/fr${path}`],
+            ['x-default', `${SITE}/en${path}`],
+          ],
+        })),
+      ),
+    );
+
+    for (const { loc } of entries) {
+      const { pathname } = new URL(loc ?? '');
+      expect((await request.get(pathname, { maxRedirects: 0 })).status(), pathname).toBe(200);
+    }
+  });
+
+  for (const [locale, jobTitle] of [
+    ['en', 'Fullstack software engineer'],
+    ['fr', 'Ingénieur logiciel fullstack'],
+  ]) {
+    for (const { path } of pages) {
+      test(`/${locale}${path}: describes the person as JSON-LD`, async ({ page }) => {
+        await page.goto(`/${locale}${path}`);
+        const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+        expect(blocks.map((block) => JSON.parse(block))).toEqual([
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Person',
+            name: 'Victor Algranti',
+            url: `${SITE}/`,
+            jobTitle,
+            sameAs: ['https://github.com/neutrou', 'https://www.linkedin.com/in/victor-algranti'],
+            knowsLanguage: ['fr', 'en'],
+            address: { '@type': 'PostalAddress', addressCountry: 'LU' },
+            affiliation: { '@type': 'EducationalOrganization', name: '42 Luxembourg' },
+          },
+        ]);
+      });
+    }
+  }
+});

@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { buildMetadata, rootMetadata } from './metadata';
 
+const SITE = 'https://valgrant.dev';
+
 describe('rootMetadata', () => {
   it('resolves URLs against the site and names every page after the site', () => {
     expect(rootMetadata.metadataBase.href).toBe('https://valgrant.dev/');
@@ -29,8 +31,12 @@ describe('buildMetadata', () => {
         inherited: nothingInherited,
       });
       expect(alternates).toEqual({
-        canonical,
-        languages: { en: xDefault, fr, 'x-default': xDefault },
+        canonical: `${SITE}${canonical}`,
+        languages: {
+          en: `${SITE}${xDefault}`,
+          fr: `${SITE}${fr}`,
+          'x-default': `${SITE}${xDefault}`,
+        },
       });
     },
   );
@@ -70,7 +76,7 @@ describe('buildMetadata', () => {
       expect(openGraph).toEqual({
         type: 'website',
         siteName: 'Victor Algranti',
-        url: `/${locale}${path}`,
+        url: `${SITE}/${locale}${path}`,
         locale: ogLocale,
         alternateLocale: alternate,
       });
@@ -108,7 +114,7 @@ describe('buildMetadata', () => {
         },
       },
     });
-    expect(openGraph).toMatchObject({ url: '/en/about', images: [image] });
+    expect(openGraph).toMatchObject({ url: `${SITE}/en/about`, images: [image] });
     expect(twitter).toEqual({ card: 'summary_large_image', images: [image] });
   });
 });
