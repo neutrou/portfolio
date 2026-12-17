@@ -4,14 +4,14 @@ import type { processSchema } from './schemas/process';
 /* Numbered by position. Titles are shown in capitals by CSS. */
 export const processSteps = [
   {
-    title: { en: 'I listen to your story first.', fr: "J'écoute d'abord votre histoire." },
+    title: { en: 'I listen to your story first.', fr: "J'écoute votre histoire." },
     body: {
       en: "Every project starts with a conversation about what you're trying to achieve, not about technology. My job is to turn what you tell me into a plan we both agree on.",
       fr: "Chaque projet commence par une conversation sur ce que vous voulez accomplir, pas sur la technique. Mon rôle est de transformer ce que vous me dites en un plan sur lequel nous sommes tous les deux d'accord.",
     },
   },
   {
-    title: { en: 'You watch it take shape.', fr: 'Vous le voyez prendre forme.' },
+    title: { en: 'You watch it take shape.', fr: 'Le projet prend forme.' },
     body: {
       en: "From rough sketches to polished designs, from first working pages to the finished product: you see every stage, and your feedback shapes it while it's still easy to change.",
       fr: "Des premières esquisses aux maquettes abouties, des premières pages fonctionnelles au produit fini : vous voyez chaque étape, et vos retours le façonnent tant qu'il est encore facile de le modifier.",

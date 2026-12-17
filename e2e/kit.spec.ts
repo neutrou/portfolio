@@ -292,7 +292,7 @@ test.describe('project card', () => {
     await expect(article.getByText('01', { exact: true })).toHaveCount(0);
     await expect(article.getByText('Web app')).toHaveCount(0);
     await expect(article.getByRole('link')).toHaveCount(0);
-    await expect(article.getByText('[Screenshot 01]')).toBeVisible();
+    await expect(article.getByText('[no screenshot]')).toBeVisible();
   });
 
   test('card (mobile): the number before the name, a team', async ({ page }) => {

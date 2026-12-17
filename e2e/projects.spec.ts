@@ -1,10 +1,23 @@
 import type { Locator, Page } from '@playwright/test';
-import { expect, test } from './fixtures';
+import { expect, serveNoScratchProjects, test } from './fixtures';
 
 const FG = 'rgb(232, 230, 227)';
 const FG_SUBTLE = 'rgb(144, 150, 168)';
 const FG_HOVER = 'rgb(201, 205, 216)';
 const SIGNAL = 'rgb(45, 226, 230)';
+
+const NAMES = [
+  'Digital Transformatioun',
+  'Portfolio',
+  'Red Tetris',
+  'Gomoku',
+  'Multilayer Perceptron',
+  'Expert System',
+  'Malloc',
+  'Transcendence',
+  'Webserv',
+  'Cub3D',
+];
 
 const COPY = {
   en: {
@@ -12,7 +25,6 @@ const COPY = {
     title: 'Projects',
     cta: 'Get in touch',
     ctaTitle: 'Have a project in mind?',
-    names: ['Digital Transformatioun', 'Portfolio'],
     facts: ['In production · 2026 · Solo', 'In production · 2027 · Solo'],
   },
   fr: {
@@ -20,7 +32,6 @@ const COPY = {
     title: 'Projets',
     cta: 'Me contacter',
     ctaTitle: 'Un projet en tête ?',
-    names: ['Digital Transformatioun', 'Portfolio'],
     facts: ['En production · 2026 · Solo', 'En production · 2027 · Solo'],
   },
 } as const;
@@ -69,15 +80,17 @@ for (const locale of ['en', 'fr'] as const) {
 
     if (isMobile) {
       const cards = main(page).getByRole('article');
-      await expect(cards.getByRole('heading', { level: 2 })).toHaveText([...t.names]);
+      await expect(cards.getByRole('heading', { level: 2 })).toHaveText(NAMES);
       await expect(cards.first()).toContainText(t.facts[0]);
       await expect(tablist(page)).toBeHidden();
     } else {
       await expect(tablist(page)).toHaveAccessibleName(t.title);
-      await expect(tabs(page).locator('span:nth-child(2)')).toHaveText([...t.names], {
+      await expect(tabs(page).locator('span:nth-child(2)')).toHaveText(NAMES, {
         ignoreCase: true,
       });
-      await expect(preview(page).getByRole('heading', { level: 2 })).toHaveText(t.names[0]);
+      await expect(preview(page).getByRole('heading', { level: 2 })).toHaveText(
+        'Digital Transformatioun',
+      );
       await expect(preview(page)).toContainText(t.facts[0]);
     }
 
@@ -128,17 +141,42 @@ test.describe('desktop', () => {
     await expect(page.getByRole('contentinfo')).toHaveCSS('padding-bottom', '32px');
   });
 
-  test('the preview fills the height, its width following it (board formula)', async ({ page }) => {
+  test('the preview fills the height, its width following it', async ({ page }) => {
     await page.goto('/en/projects');
     const list = await box(tablist(page));
     const card = await box(preview(page));
     expect(card.height).toBe(list.height);
-    const expected = Math.min(Math.max(280, ((list.height - 220) * 16) / 9), 0.58 * 1216) + 2;
+    const expected = Math.min(Math.max(440, ((list.height - 220) * 16) / 9), 0.58 * 1216) + 2;
     expect(card.width).toBeCloseTo(expected, 0);
     expect(card.x - (list.x + list.width)).toBeCloseTo(80, 0);
     const shot = await box(preview(page).locator(':scope > div').first());
     expect((shot.width / 16) * 9 + 1).toBeCloseTo(shot.height, 1);
   });
+
+  for (const viewport of [
+    { width: 1280, height: 621 },
+    { width: 1366, height: 720 },
+    { width: 1041, height: 720 },
+  ]) {
+    test(`${viewport.width}x${viewport.height}: the screenshot shrinks, the text stays in the preview`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport);
+      for (const locale of ['en', 'fr']) {
+        await page.goto(`/${locale}/projects`);
+        await page.evaluate(() => document.fonts.ready);
+        for (const index of NAMES.keys()) {
+          await tabs(page).nth(index).click();
+          await expect(tabs(page).nth(index)).toHaveAttribute('aria-selected', 'true');
+          const card = await box(preview(page));
+          const stack = await box(preview(page).getByRole('list'));
+          expect(stack.y + stack.height, `${locale}, ${NAMES[index]}`).toBeLessThan(
+            card.y + card.height,
+          );
+        }
+      }
+    });
+  }
 
   test('when the list needs room, the preview narrows (down to 280px), the rows never do', async ({
     page,
@@ -164,7 +202,7 @@ test.describe('desktop', () => {
       await expect(tablist(page)).toBeHidden();
       await expect(preview(page)).toBeHidden();
       const cards = main(page).getByRole('article');
-      await expect(cards).toHaveCount(2);
+      await expect(cards).toHaveCount(NAMES.length);
       const [a, b] = [await box(cards.nth(0)), await box(cards.nth(1))];
       expect(a.width).toBe(Math.min(viewport.width - 64, 1216));
       expect(b.y - (a.y + a.height)).toBe(20);
@@ -220,19 +258,19 @@ test.describe('desktop', () => {
     await expect(tabs(page).nth(1)).toHaveAttribute('aria-selected', 'true');
     await expect(tabs(page).nth(1)).toHaveCSS('outline', `2px solid ${SIGNAL}`);
     await expect(tabs(page).nth(1)).toHaveCSS('outline-offset', '4px');
-    await page.keyboard.press('ArrowDown');
-    await expect(tabs(page).nth(0)).toBeFocused();
-    await page.keyboard.press('ArrowUp');
-    await expect(tabs(page).nth(1)).toBeFocused();
     await page.keyboard.press('Home');
     await expect(tabs(page).nth(0)).toBeFocused();
+    await page.keyboard.press('ArrowUp');
+    await expect(tabs(page).last()).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    await expect(tabs(page).nth(0)).toBeFocused();
     await page.keyboard.press('End');
-    await expect(tabs(page).nth(1)).toBeFocused();
-    await expect(preview(page)).toHaveAttribute('aria-labelledby', 'project-tab-02');
+    await expect(tabs(page).last()).toBeFocused();
+    await expect(tabs(page).last()).toBeInViewport({ ratio: 0.99 });
+    await expect(preview(page)).toHaveAttribute('aria-labelledby', 'project-tab-10');
     // The list is a single Tab stop: Tab leaves it.
     await page.keyboard.press('Tab');
-    await expect(tabs(page).nth(0)).not.toBeFocused();
-    await expect(tabs(page).nth(1)).not.toBeFocused();
+    await expect(tablist(page).locator(':focus')).toHaveCount(0);
   });
 
   test('the selected project survives a language switch and a refresh', async ({ page }) => {
@@ -278,11 +316,10 @@ test.describe('desktop', () => {
   });
 
   test('the list fades its last 48px while more rows are below', async ({ page }) => {
-    await page.goto('/en/projects');
+    await page.goto('/en/projects?context=production');
+    await expect(tabs(page)).toHaveCount(2);
     await expect(tablist(page)).toHaveCSS('mask-image', 'none');
-    // Two projects fit; taller rows make the list overflow.
-    await page.addStyleTag({ content: '[role="tab"] { min-height: 400px !important; }' });
-    await page.evaluate(() => window.dispatchEvent(new Event('resize')));
+    await page.goto('/en/projects');
     await expect(tablist(page)).not.toHaveCSS('mask-image', 'none');
     await tablist(page).evaluate((el) => el.scrollTo(0, el.scrollHeight));
     await expect(tablist(page)).toHaveCSS('mask-image', 'none');
@@ -301,7 +338,7 @@ test.describe('mobile', () => {
   test('cards: numbered, key facts, no category badge, no links, 20px apart', async ({ page }) => {
     await page.goto('/en/projects');
     const cards = main(page).getByRole('article');
-    await expect(cards).toHaveCount(2);
+    await expect(cards).toHaveCount(NAMES.length);
     const first = cards.first();
     await expect(first.getByText('01', { exact: true })).toBeVisible();
     await expect(first.getByText('Web app')).toHaveCount(0);
@@ -348,6 +385,24 @@ test('screenshot areas are sized by the layout, not by the images (no layout shi
   await page.goto('/en/projects');
   await page.waitForLoadState('networkidle');
   expect(await boxes()).toEqual(blocked);
+});
+
+test('cards: only the first image loads right away, and barely weighs anything when hidden', async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto('/en/projects');
+  const images = main(page).locator('article img');
+  await expect(images.first()).toHaveAttribute('loading', 'eager');
+  await expect(images.nth(1)).toHaveAttribute('loading', 'lazy');
+  await expect(images.first()).toHaveJSProperty('complete', true);
+  const width = await images
+    .first()
+    .evaluate((el) =>
+      el instanceof HTMLImageElement ? el.currentSrc.match(/[?&]w=(\d+)/)?.[1] : null,
+    );
+  if (isMobile) expect(Number(width)).toBeGreaterThanOrEqual(640);
+  else expect(Number(width)).toBeLessThanOrEqual(64);
 });
 
 test.describe('filter', () => {
@@ -408,14 +463,12 @@ test.describe('filter', () => {
     await expect(page).toHaveURL('/en/projects?context=scratch');
     await expect(chip(page, 'From scratch')).toHaveAttribute('aria-pressed', 'true');
     await expect(chip(page, 'All')).toHaveAttribute('aria-pressed', 'false');
-    await expect(projects).toHaveCount(0);
-    await expect(emptyLine(page, 'No projects here yet')).toBeVisible();
-    await expect(status(page)).toHaveText('No projects here yet');
-    await expect(preview(page)).toHaveCount(0);
+    await expect(projects).toHaveText(NAMES.slice(2), { ignoreCase: true });
+    await expect(status(page)).toHaveText('8 projects');
 
     await page.reload();
     await expect(chip(page, 'From scratch')).toHaveAttribute('aria-pressed', 'true');
-    await expect(emptyLine(page, 'No projects here yet')).toBeVisible();
+    await expect(projects).toHaveText(NAMES.slice(2), { ignoreCase: true });
 
     await chip(page, 'In production').click();
     await expect(page).toHaveURL('/en/projects?context=production');
@@ -424,16 +477,20 @@ test.describe('filter', () => {
 
     await chip(page, 'All').click();
     await expect(page).toHaveURL('/en/projects');
-    await expect(projects).toHaveCount(2);
+    await expect(projects).toHaveCount(NAMES.length);
   });
 
   test('the empty line: one row-height line, mono, uppercase, subtle; no WCAG A/AA violations', async ({
     page,
     makeAxeBuilder,
   }) => {
+    await serveNoScratchProjects(page);
     await page.goto('/en/projects?context=scratch');
     const line = emptyLine(page, 'No projects here yet');
     await expect(line).toBeVisible();
+    await expect(status(page)).toHaveText('No projects here yet');
+    await expect(preview(page)).toHaveCount(0);
+    await expect(main(page).getByRole('article')).toHaveCount(0);
     expect((await box(line)).height).toBe(76);
     await expect(line).toHaveCSS('font-size', '12px');
     await expect(line).toHaveCSS('text-transform', 'uppercase');
@@ -456,7 +513,7 @@ test.describe('filter', () => {
     }
     await expect(page).toHaveURL('/fr/projects?context=scratch');
     await expect(chip(page, 'De zéro')).toHaveAttribute('aria-pressed', 'true');
-    await expect(emptyLine(page, "Aucun projet pour l'instant")).toBeVisible();
+    await expect(status(page)).toHaveText('8 projets');
   });
 
   test('picking a filter selects its first project', async ({ page, isMobile }) => {

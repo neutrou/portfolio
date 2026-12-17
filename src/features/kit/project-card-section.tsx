@@ -28,7 +28,7 @@ export function ProjectCardSection({ locale }: { locale: Locale }) {
     <KitSection
       id="project-card"
       title="Project card"
-      description="features/projects/project-details.tsx, from content/projects.ts. The desktop preview (no number) and the mobile card (number before the name). Without a screenshot, the hatched placeholder with the project number. Key facts: context · year · Solo / Team of N."
+      description="features/projects/project-details.tsx, from content/projects.ts. The desktop preview (no number) and the mobile card (number before the name). Without a screenshot, the hatched placeholder. Key facts: context · year · Solo / Team of N."
     >
       <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,360px),1fr))] gap-5 md:gap-7">
         {[

@@ -37,10 +37,10 @@ describe('toProjectView', () => {
     expect(toProjectView(project('a', 1, { teamSize: team }), locale).facts).toBe(facts);
   });
 
-  it('pads the number and puts it in the placeholder', () => {
+  it('pads the number, localizes the category and the placeholder', () => {
     const view = toProjectView(project('a', 7), 'fr');
     expect(view.number).toBe('07');
-    expect(view.placeholder).toBe("[Capture d'écran 07]");
+    expect(view.placeholder).toBe("[aucune capture d'écran]");
     expect(view.category).toBe('Application web');
   });
 });

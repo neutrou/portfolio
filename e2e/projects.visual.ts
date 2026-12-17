@@ -1,4 +1,5 @@
-import { expect, test } from './fixtures';
+import type { Page } from '@playwright/test';
+import { expect, serveNoScratchProjects, test } from './fixtures';
 
 const MOBILE = {
   viewport: { width: 390, height: 844 },
@@ -6,6 +7,17 @@ const MOBILE = {
   isMobile: true,
   hasTouch: true,
 };
+
+// Off-screen screenshots load lazily: a full-page capture would miss them.
+const loadImages = (page: Page) =>
+  page.evaluate(() =>
+    Promise.all(
+      [...document.images].map((image) => {
+        image.loading = 'eager';
+        return image.decode();
+      }),
+    ),
+  );
 
 for (const locale of ['en', 'fr']) {
   for (const index of [0, 1]) {
@@ -22,10 +34,12 @@ for (const locale of ['en', 'fr']) {
     await page.setViewportSize({ width: 1040, height: 900 });
     await page.goto(`/${locale}/projects`);
     await page.evaluate(() => document.fonts.ready);
+    await loadImages(page);
     await expect(page).toHaveScreenshot(`projects-${locale}-cards.png`, { fullPage: true });
   });
 
   test(`projects ${locale}, nothing matching the filter`, async ({ page }) => {
+    await serveNoScratchProjects(page);
     await page.goto(`/${locale}/projects?context=scratch`);
     await page.evaluate(() => document.fonts.ready);
     await expect(page).toHaveScreenshot(`projects-${locale}-empty.png`);
@@ -35,6 +49,7 @@ for (const locale of ['en', 'fr']) {
     test.use(MOBILE);
 
     test(`projects ${locale}, nothing matching the filter`, async ({ page }) => {
+      await serveNoScratchProjects(page);
       await page.goto(`/${locale}/projects?context=scratch`);
       await page.evaluate(() => document.fonts.ready);
       await expect(page).toHaveScreenshot(`projects-${locale}-empty-mobile.png`, {
@@ -45,6 +60,7 @@ for (const locale of ['en', 'fr']) {
     test(`projects ${locale}`, async ({ page }) => {
       await page.goto(`/${locale}/projects`);
       await page.evaluate(() => document.fonts.ready);
+      await loadImages(page);
       await expect(page).toHaveScreenshot(`projects-${locale}-mobile.png`, { fullPage: true });
     });
   });

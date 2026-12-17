@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+import { site } from '@/config/site';
 import { expect, test } from './fixtures';
 
 const header = (isMobile: boolean) => [
@@ -17,6 +18,7 @@ const tabStops = [
     path: '/en/about',
     stops: [
       "Let's talk",
+      ...(site.cv.en ? ['Download CV'] : []),
       'TypeScript, my daily driver',
       'C#, a core language',
       'Angular, my main frontend framework',
@@ -48,7 +50,7 @@ async function focusedStop(page: Page) {
         : 0;
     return {
       ring: getComputedStyle(element).outlineStyle,
-      hidden: top < coveredUpTo || bottom > window.innerHeight,
+      hidden: Math.round(top) < coveredUpTo || Math.round(bottom) > window.innerHeight,
     };
   });
   return { name, ...state };

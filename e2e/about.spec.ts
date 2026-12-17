@@ -26,11 +26,7 @@ const COPY = {
     talk: 'Parlons-en',
     cv: 'Télécharger mon CV',
     process: 'Une étape à la fois.',
-    steps: [
-      "J'écoute d'abord votre histoire.",
-      'Vous le voyez prendre forme.',
-      'Jamais dans le flou.',
-    ],
+    steps: ["J'écoute votre histoire.", 'Le projet prend forme.', 'Jamais dans le flou.'],
     toolkit: 'Avec quoi je construis.',
     columns: ['Langages', 'Frontend', 'Backend', 'Infra'],
     legend: {
