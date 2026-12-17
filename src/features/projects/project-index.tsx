@@ -137,11 +137,11 @@ export function ProjectIndex({ projects: all, ariaLabel, noMatchLabel }: Project
         })}
       </ol>
 
-      <aside
+      <div
         id="preview"
         role="tabpanel"
         aria-labelledby={tabId(current)}
-        className="border-line bg-surface relative box-content flex min-h-0 w-[clamp(280px,calc((100cqh-220px)*16/9),58%)] min-w-70 flex-[0_1_auto] flex-col self-stretch border"
+        className="border-line bg-surface relative box-content flex min-h-0 w-[clamp(440px,calc((100cqh-220px)*16/9),58%)] min-w-70 flex-[0_1_auto] flex-col self-stretch border"
       >
         {/* Remounted on each selection, so the screenshot fades in again. */}
         <ProjectDetails
@@ -150,7 +150,7 @@ export function ProjectIndex({ projects: all, ariaLabel, noMatchLabel }: Project
           fadeIn
           imageSizes={IMAGE_SIZES}
         />
-      </aside>
+      </div>
     </div>
   );
 }

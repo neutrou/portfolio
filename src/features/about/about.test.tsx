@@ -138,7 +138,7 @@ describe('AboutProcess', () => {
     expect(screen.getByRole('region', { name: 'Une étape à la fois.' })).toBeInTheDocument();
     expect(screen.getByText('02 · Ma façon de travailler')).toBeInTheDocument();
     expect(screen.getAllByRole('heading', { level: 3 })[0]).toHaveTextContent(
-      "J'écoute d'abord votre histoire.",
+      "J'écoute votre histoire.",
     );
   });
 });

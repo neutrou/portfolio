@@ -35,6 +35,6 @@ export function toProjectView(project: Project, locale: Locale): ProjectView {
     stack: project.stack,
     stackAriaLabel: t.stackAriaLabel,
     image: project.image,
-    placeholder: t.screenshotPlaceholder.replace('{number}', number),
+    placeholder: t.screenshotPlaceholder,
   };
 }

@@ -18,10 +18,20 @@ type HeaderProps = {
 };
 
 const LINK = cx(
-  'flex min-h-12 items-center px-2.5 font-mono text-12 uppercase tracking-10',
+  'flex min-h-12 items-center whitespace-nowrap font-mono text-12 uppercase tracking-10',
   'md:min-h-0 md:px-0 md:text-13 md:tracking-8',
   'md:transition-[color]',
 );
+
+/* The French labels are wider than the boards' 390px leaves room for on narrower
+   phones: their spacing shrinks with the screen, down to 320px. */
+const SPACING = {
+  en: { header: 'gap-3', link: 'px-2.5' },
+  fr: {
+    header: 'gap-[clamp(3px,16vw_-_48px,12px)]',
+    link: 'px-[clamp(2px,14vw_-_42.5px,10px)]',
+  },
+} satisfies Record<Locale, { header: string; link: string }>;
 
 const LINK_IDLE = 'text-fg-subtle hover:text-fg-subtle md:hover:text-fg md:focus-visible:text-fg';
 const LINK_CURRENT = 'text-accent hover:text-accent';
@@ -37,8 +47,9 @@ export function Header({ locale, currentPage }: HeaderProps) {
   return (
     <header
       className={cx(
-        'sticky top-0 z-50 flex items-center justify-between gap-3 border-line-subtle border-b',
+        'sticky top-0 z-50 flex items-center justify-between border-line-subtle border-b',
         'bg-bg/92 px-4 py-3.5 backdrop-blur-[10px]',
+        SPACING[locale].header,
         'md:flex-wrap md:gap-5 md:bg-bg/88 md:px-[max(32px,calc((100%-1216px)/2))] md:py-5',
       )}
     >
@@ -57,7 +68,11 @@ export function Header({ locale, currentPage }: HeaderProps) {
             href={href}
             // Only on the current link (next/link's types refuse an explicit undefined).
             {...(page === currentPage && { 'aria-current': 'page' as const })}
-            className={cx(LINK, page === currentPage ? LINK_CURRENT : LINK_IDLE)}
+            className={cx(
+              LINK,
+              SPACING[locale].link,
+              page === currentPage ? LINK_CURRENT : LINK_IDLE,
+            )}
           >
             {label}
           </Link>

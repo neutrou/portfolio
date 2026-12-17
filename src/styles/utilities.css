@@ -84,6 +84,14 @@
     outline: 2px solid var(--color-signal);
     outline-offset: 4px;
   }
+
+  :where(main, footer) :where(a, button, [tabindex]):where(:not([role="tab"])) {
+    scroll-margin-top: --spacing(21);
+
+    @variant md {
+      scroll-margin-top: --spacing(25);
+    }
+  }
 }
 
 /*

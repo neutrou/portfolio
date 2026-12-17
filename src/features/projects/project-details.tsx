@@ -5,7 +5,8 @@ import type { ProjectView } from './project-view';
 
 /*
  * The screenshot area is sized by its 16:9 box, never by the image, so nothing
- * moves when an image loads.
+ * moves when an image loads. In a short window it gives its height to the text,
+ * which would otherwise run past the card.
  */
 
 type ProjectDetailsProps = {
@@ -13,6 +14,7 @@ type ProjectDetailsProps = {
   numbered?: boolean;
   fadeIn?: boolean;
   imageSizes: string;
+  eagerImage?: boolean;
 };
 
 export function ProjectDetails({
@@ -20,6 +22,7 @@ export function ProjectDetails({
   numbered = false,
   fadeIn = false,
   imageSizes,
+  eagerImage = false,
 }: ProjectDetailsProps) {
   const title = (
     <h2 className="font-display text-22 leading-[1.2] font-semibold">{project.title}</h2>
@@ -27,7 +30,7 @@ export function ProjectDetails({
 
   return (
     <>
-      <div className="hatch border-line bg-surface-2 relative box-content aspect-16/9 flex-none border-b">
+      <div className="hatch border-line bg-surface-2 relative box-content aspect-16/9 min-h-0 flex-initial border-b">
         <div
           className={cx(
             'absolute inset-0 flex items-center justify-center',
@@ -40,6 +43,8 @@ export function ProjectDetails({
               alt=""
               fill
               sizes={imageSizes}
+              loading={eagerImage ? 'eager' : 'lazy'}
+              fetchPriority={eagerImage ? 'high' : 'auto'}
               placeholder={project.image.blurDataURL ? 'blur' : 'empty'}
               className="object-cover"
             />

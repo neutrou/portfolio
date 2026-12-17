@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { checkUnique, localized, slug, staticImage, text } from './fields';
 import { projectContexts } from './project-contexts';
 
-const projectCategories = ['web-app', 'interface', 'open-source'] as const;
+const projectCategories = ['web-app', 'interface', 'open-source', 'system', 'ai'] as const;
 
 const projectSchema = z
   .strictObject({

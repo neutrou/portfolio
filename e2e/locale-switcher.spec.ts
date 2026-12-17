@@ -150,12 +150,22 @@ test.describe('mobile: globe menu', () => {
   });
 
   for (const locale of ['en', 'fr']) {
-    test(`/${locale}: the header still fits on one line at 390px`, async ({ page }) => {
-      await page.goto(`/${locale}`);
-      const overflow = await page
-        .getByRole('banner')
-        .evaluate((header) => header.scrollWidth - header.clientWidth);
-      expect(overflow).toBe(0);
-    });
+    for (const width of [320, 360, 390]) {
+      test(`/${locale}: the header fits on one line at ${width}px`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 844 });
+        await page.goto(`/${locale}`);
+        await page.evaluate(() => document.fonts.ready);
+        const header = page.getByRole('banner');
+        expect(await header.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0);
+        const linesPerLink = await header.locator('nav > a:visible').evaluateAll((links) =>
+          links.map((link) => {
+            const text = document.createRange();
+            text.selectNodeContents(link);
+            return text.getClientRects().length;
+          }),
+        );
+        expect(linesPerLink).toEqual([1, 1, 1]);
+      });
+    }
   }
 });
