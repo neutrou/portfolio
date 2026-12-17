@@ -1,0 +1,151 @@
+@utility clip-notch {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--notch, 14px)) 0,
+    100% var(--notch, 14px),
+    100% 100%,
+    var(--notch, 14px) 100%,
+    0 calc(100% - var(--notch, 14px))
+  );
+}
+
+@utility clip-hex {
+  clip-path: polygon(
+    16px 0,
+    calc(100% - 16px) 0,
+    100% 50%,
+    calc(100% - 16px) 100%,
+    16px 100%,
+    0 50%
+  );
+}
+
+/* Line alpha is the boards' .07 as the browser stores it: 8 bits (18/255). */
+@utility grid-bg {
+  background-image:
+    linear-gradient(rgb(from var(--color-fg-subtle) r g b / calc(18 / 255)) 1px, transparent 1px),
+    linear-gradient(
+      90deg,
+      rgb(from var(--color-fg-subtle) r g b / calc(18 / 255)) 1px,
+      transparent 1px
+    );
+  background-size: --theme(--grid-cell-mobile) --theme(--grid-cell-mobile);
+
+  @variant md {
+    background-size: --theme(--grid-cell) --theme(--grid-cell);
+  }
+}
+
+/*
+ * The boards' stripe alpha .06 is stored by the browser as 8 bits (15/255);
+ * `/ 6%` would keep the exact 0.06 and land 1 unit off the boards.
+ */
+@utility hatch {
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgb(from var(--color-fg-subtle) r g b / calc(15 / 255)) 0 2px,
+    transparent 2px 14px
+  );
+}
+
+@utility eyebrow {
+  font-family: --theme(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: --theme(--tracking-10);
+}
+
+@layer base {
+  body {
+    /* A classic scrollbar takes room only on pages that scroll, which moved the centered
+       header and footer between pages: the same width on the left keeps them put. It's 0
+       with overlay scrollbars (macOS, mobile). Not `scrollbar-gutter`, which headless
+       Chromium reserves even with hidden scrollbars. */
+    padding-left: calc(100vw - 100%);
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    -webkit-font-smoothing: antialiased;
+    /* The design sets no line height on body, so text without one uses the
+       browser's `normal`; Tailwind's preflight would make it 1.5. */
+    line-height: normal;
+  }
+
+  a {
+    color: var(--color-fg);
+  }
+
+  /* Hover only where a pointer can hover, like Tailwind's hover: variant (no sticky hover after a tap). */
+  @media (hover: hover) {
+    a:hover {
+      color: var(--color-accent);
+    }
+  }
+
+  :where(a, button, [tabindex]:not(main)):focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 4px;
+  }
+
+  :where(main, footer) :where(a, button, [tabindex]):where(:not([role="tab"])) {
+    scroll-margin-top: --spacing(21);
+
+    @variant md {
+      scroll-margin-top: --spacing(25);
+    }
+  }
+}
+
+/*
+ * Reduced motion: every animate-* token stops. Unlayered and !important so it
+ * beats any utility or variant (`md:animate-spin-5`).
+ */
+@media (prefers-reduced-motion: reduce) {
+  [class*="animate-"] {
+    /* biome-ignore lint/complexity/noImportantStyles: must beat every animate-* utility and variant, whatever its layer or specificity */
+    animation: none !important;
+  }
+}
+
+@utility btn-h-52 {
+  --btn-h: 52px;
+
+  & [data-bracket="52"] {
+    display: block;
+  }
+
+  & [data-bracket="56"] {
+    display: none;
+  }
+}
+
+@utility btn-h-56 {
+  --btn-h: 56px;
+
+  & [data-bracket="52"] {
+    display: none;
+  }
+
+  & [data-bracket="56"] {
+    display: block;
+  }
+}
+
+/* 1040px keeps the longest project row on one line beside a preview at its 280px minimum. */
+@custom-variant fit (@media (width > 1040px) and (height > 620px));
+
+@utility scrollbar-thin-line {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--color-line);
+  }
+}
+
+/* A mask: any opaque color works, only its alpha counts. */
+@utility fade-bottom-48 {
+  mask-image: linear-gradient(to bottom, var(--color-bg) calc(100% - 48px), transparent);
+}
